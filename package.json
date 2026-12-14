@@ -1,0 +1,15 @@
+{
+  "name": "delhi-ncr-prewedding-shoot-planner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 3000 --host 0.0.0.0",
+    "build": "vite build && mkdir -p dist/src/assets/images && cp -r src/assets/images/. dist/src/assets/images/",
+    "preview": "vite preview --port 3000 --host 0.0.0.0",
+    "lint": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}

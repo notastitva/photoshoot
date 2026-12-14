@@ -1,0 +1,3367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delhi NCR Pre-Wedding Shoot Planner &amp; Shot-List Dashboard — Astitva &amp; Irya</title>
+  <meta name="description" content="Interactive pre-wedding shoot planner, 5-location chronological schedule with vetted changing stops, 35-shot pose &amp; inspo board with custom framing diagrams, and 24-item packing checklist for Astitva Gupta &amp; Irya in New Delhi (December 2026)." />
+  <meta property="og:title" content="Delhi NCR Pre-Wedding Shoot Planner &amp; Shot-List Dashboard" />
+  <meta property="og:description" content="5-location Delhi NCR December 2026 shoot itinerary, vetted changing guide, 35-shot pose board, and 24-item packing checklist for Astitva &amp; Irya." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-canvas: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F4EFE8;
+      --border-sand: #E8E2D9;
+      --border-strong: #D6CCC0;
+      --text-primary: #1F2421;
+      --text-secondary: #56524B;
+      --text-muted: #767067;
+
+      --accent-rose: #B85D6F;
+      --accent-rose-dark: #974858;
+      --accent-rose-soft: #F9EFF1;
+      --accent-rose-border: #E8CCD2;
+
+      --accent-sage: #4A6B5D;
+      --accent-sage-soft: #F1F6F3;
+      --accent-sage-border: #C9DCD2;
+
+      --accent-gold: #C59B4E;
+      --accent-gold-text: #866524;
+      --accent-gold-soft: #FBF6EC;
+      --accent-gold-border: #E9D9B8;
+
+      --warn-bg: #FCF4F3;
+      --warn-text: #8C3B3B;
+      --warn-border: #EBD1CF;
+
+      --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+      color: var(--text-primary);
+      line-height: 1.15;
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent-rose);
+      outline-offset: 2px;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =========================================================================
+       EDITORIAL MASTHEAD (SCROLLABLE OVERVIEW ABOVE STICKY CONTROL BAR)
+       ========================================================================= */
+    .masthead {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-sand);
+      padding: 20px 0 18px;
+    }
+
+    .masthead-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .masthead-identity {
+      max-width: 680px;
+    }
+
+    .masthead-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .masthead-kicker .sep {
+      color: var(--border-strong);
+    }
+
+    .masthead-kicker .gold-note {
+      color: var(--accent-gold-text);
+      font-weight: 600;
+    }
+
+    .masthead-title {
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .masthead-title em {
+      font-style: italic;
+      color: var(--accent-rose);
+      font-weight: 500;
+    }
+
+    .masthead-protocol {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .protocol-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      background: var(--accent-sage-soft);
+      border: 1px solid var(--accent-sage-border);
+      border-radius: var(--radius-sm);
+      color: var(--accent-sage);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms var(--ease-out),
+                  border-color 150ms var(--ease-out),
+                  color 150ms var(--ease-out),
+                  transform 150ms var(--ease-out);
+      border: 1px solid transparent;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-rose);
+      color: #FFFFFF;
+      border-color: var(--accent-rose);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-rose-dark);
+      border-color: var(--accent-rose-dark);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--text-muted);
+    }
+
+    .btn-ghost-danger {
+      background: transparent;
+      color: var(--text-secondary);
+      border-color: var(--border-sand);
+    }
+
+    .btn-ghost-danger:hover {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    /* =========================================================================
+       STICKY HEADER BAR (PROGRESS + 3-TAB NAVIGATION — COMPACT <= 15% MOBILE)
+       ========================================================================= */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 245, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-sand);
+    }
+
+    .sticky-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 58px;
+    }
+
+    .tab-nav {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .tab-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 56px;
+      padding: 0 14px;
+      background: transparent;
+      border: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 150ms var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .tab-btn[aria-selected="true"]::after {
+      content: '';
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 0;
+      height: 2px;
+      background: var(--accent-rose);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .tab-num {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent-rose);
+      opacity: 0.8;
+    }
+
+    .tab-btn[aria-selected="true"] .tab-num {
+      opacity: 1;
+    }
+
+    .sticky-metrics {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+
+    .metric-inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .metric-inline strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .mini-track {
+      width: 56px;
+      height: 5px;
+      background: var(--border-sand);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--accent-rose);
+      transition: width 200ms var(--ease-out);
+    }
+
+    .mini-fill.sage {
+      background: var(--accent-sage);
+    }
+
+    /* Shared link notice banner */
+    .sync-banner {
+      background: var(--accent-sage-soft);
+      border-bottom: 1px solid var(--accent-sage-border);
+      color: var(--accent-sage);
+      font-size: 13px;
+      padding: 10px 0;
+    }
+
+    .sync-banner-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sync-banner button {
+      background: transparent;
+      border: 1px solid var(--accent-sage-border);
+      color: var(--accent-sage);
+      border-radius: var(--radius-sm);
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       MAIN WORKSPACE & TAB PANELS
+       ========================================================================= */
+    main {
+      padding: 28px 0 72px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .section-intro {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-sand);
+    }
+
+    .section-intro h2 {
+      font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+      font-weight: 600;
+    }
+
+    .section-intro p {
+      margin-top: 4px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 65ch;
+    }
+
+    /* Route Jump Strip (Tab 1) */
+    .route-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 28px;
+      padding: 12px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-md);
+    }
+
+    .route-strip-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+
+    .route-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      min-height: 36px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+      transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+    }
+
+    .route-jump:hover {
+      border-color: var(--accent-rose);
+      background: var(--accent-rose-soft);
+      color: var(--accent-rose-dark);
+    }
+
+    .route-jump .t {
+      color: var(--accent-gold-text);
+      font-weight: 600;
+    }
+
+    .route-arrow {
+      color: var(--border-strong);
+      font-size: 12px;
+      user-select: none;
+    }
+
+    /* =========================================================================
+       TAB 1: CHRONOLOGICAL MASTER TIMELINE
+       ========================================================================= */
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .stop-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      scroll-margin-top: 84px;
+    }
+
+    .stop-hero {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      align-items: stretch;
+      border-bottom: 1px solid var(--border-sand);
+    }
+
+    .stop-media {
+      position: relative;
+      min-height: 240px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .stop-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 350ms var(--ease-out);
+    }
+
+    .stop-card:hover .stop-media img {
+      transform: scale(1.02);
+    }
+
+    .stop-media-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20, 22, 20, 0.72) 0%, rgba(20, 22, 20, 0.15) 45%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 16px 18px;
+      color: #FFFFFF;
+    }
+
+    .stop-media-caption {
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.92;
+      letter-spacing: 0.01em;
+    }
+
+    .img-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #F3ECE2 0%, #E7DDD0 100%);
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-size: 20px;
+    }
+
+    .stop-media.is-broken .img-fallback,
+    .banner-photo.is-broken .img-fallback {
+      display: flex;
+    }
+
+    .stop-header-body {
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .stop-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .stop-index {
+      font-weight: 700;
+      color: var(--accent-rose);
+    }
+
+    .stop-time {
+      font-weight: 600;
+      color: var(--accent-gold-text);
+      background: var(--accent-gold-soft);
+      border: 1px solid var(--accent-gold-border);
+      padding: 2px 9px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+    }
+
+    .stop-title {
+      font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .stop-subtitle {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .stop-visual-notes {
+      font-size: 14px;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .stop-props-line {
+      padding: 10px 14px;
+      background: var(--accent-gold-soft);
+      border: 1px solid var(--accent-gold-border);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+
+    .stop-props-line strong {
+      color: var(--accent-gold-text);
+    }
+
+    .stop-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .btn-pinterest {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 8px 15px;
+      background: var(--accent-rose-soft);
+      border: 1px solid var(--accent-rose-border);
+      border-radius: var(--radius-sm);
+      color: var(--accent-rose-dark);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+    }
+
+    .btn-pinterest:hover {
+      background: var(--accent-rose);
+      border-color: var(--accent-rose);
+      color: #FFFFFF;
+    }
+
+    .btn-jump-poses {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 14px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+    }
+
+    .btn-jump-poses:hover {
+      border-color: var(--text-secondary);
+      background: var(--bg-subtle);
+    }
+
+    /* Stop Details Grid: Outfits + Changing Guide (flat hairline grid, no nested cards) */
+    .stop-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .stop-col {
+      padding: 22px 28px;
+    }
+
+    .stop-col + .stop-col {
+      border-left: 1px solid var(--border-sand);
+    }
+
+    .col-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-sand);
+    }
+
+    .col-heading h4 {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .col-heading span {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .outfit-block {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .outfit-person {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .person-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .person-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .swatch-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(31, 36, 33, 0.18);
+      display: inline-block;
+    }
+
+    .outfit-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .changing-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .changing-safe {
+      padding: 14px 16px;
+      background: var(--accent-sage-soft);
+      border: 1px solid var(--accent-sage-border);
+      border-radius: var(--radius-md);
+    }
+
+    .changing-skip {
+      padding: 12px 16px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius-md);
+    }
+
+    .callout-label {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .changing-safe .callout-label {
+      color: var(--accent-sage);
+    }
+
+    .changing-skip .callout-label {
+      color: var(--warn-text);
+    }
+
+    .callout-body {
+      font-size: 13.5px;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    /* Midday Interlude Card */
+    .interlude-card {
+      background: var(--accent-gold-soft);
+      border: 1px solid var(--accent-gold-border);
+      border-radius: var(--radius-lg);
+      padding: 22px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      scroll-margin-top: 84px;
+    }
+
+    .interlude-main {
+      max-width: 760px;
+    }
+
+    .interlude-card h3 {
+      font-size: 1.55rem;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .interlude-card p {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .interlude-temp {
+      padding: 12px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--accent-gold-border);
+      border-radius: var(--radius-md);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .interlude-temp .temp-val {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--accent-gold-text);
+      line-height: 1.1;
+    }
+
+    .interlude-temp .temp-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* =========================================================================
+       TAB 2: 35-SHOT POSE & INSPO BOARD
+       ========================================================================= */
+    .filter-toolbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .filter-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 7px 14px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-rose);
+      border-color: var(--accent-rose);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .filter-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-sand);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 440px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 36px 8px 38px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--text-primary);
+      transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+    }
+
+    .search-input:focus {
+      background: var(--bg-card);
+      border-color: var(--accent-rose);
+      outline: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 4px;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .toggle-hide-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      user-select: none;
+      min-height: 40px;
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-sand);
+      background: var(--bg-canvas);
+    }
+
+    .toggle-hide-wrap input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent-rose);
+      cursor: pointer;
+    }
+
+    .results-count {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Location Pose Group & Inspo Banner */
+    .pose-group {
+      margin-bottom: 40px;
+    }
+
+    .pose-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .location-banner {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      background: var(--bg-card);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .banner-photo {
+      position: relative;
+      min-height: 150px;
+      background: var(--bg-subtle);
+    }
+
+    .banner-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .banner-body {
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .banner-copy {
+      max-width: 560px;
+    }
+
+    .banner-meta {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .banner-meta .gold {
+      color: var(--accent-gold-text);
+      font-weight: 600;
+    }
+
+    .banner-copy h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .banner-tip {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .banner-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .group-progress {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent-sage);
+    }
+
+    /* Pose Cards Grid */
+    .pose-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .pose-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+    }
+
+    .pose-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .pose-card.is-done {
+      background: #F6F9F7;
+      border-color: var(--accent-sage-border);
+    }
+
+    .pose-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pose-check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .custom-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 1px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 5px;
+      background: var(--bg-card);
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+    }
+
+    .custom-checkbox::before {
+      content: '';
+      width: 11px;
+      height: 11px;
+      transform: scale(0);
+      transition: transform 130ms var(--ease-out);
+      clip-path: polygon(14% 48%, 0 62%, 42% 100%, 100% 22%, 85% 9%, 41% 72%);
+      background: #FFFFFF;
+    }
+
+    .custom-checkbox:checked {
+      background: var(--accent-sage);
+      border-color: var(--accent-sage);
+    }
+
+    .custom-checkbox:checked::before {
+      transform: scale(1);
+    }
+
+    .pose-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .pose-kicker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .pose-num {
+      font-weight: 700;
+      color: var(--accent-rose);
+    }
+
+    .pose-card.is-done .pose-num {
+      color: var(--accent-sage);
+    }
+
+    .pose-lens {
+      font-weight: 600;
+      color: var(--accent-gold-text);
+    }
+
+    .pose-title {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .pose-card.is-done .pose-title {
+      text-decoration: line-through;
+      text-decoration-color: rgba(74, 107, 93, 0.45);
+      color: var(--text-secondary);
+    }
+
+    .pose-diagram {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #FBF9F5;
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: block;
+    }
+
+    .pose-diagram svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .pose-notes {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .pose-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-sand);
+    }
+
+    .pose-pinterest-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent-rose-dark);
+      padding: 6px 0;
+      transition: color 150ms var(--ease-out);
+    }
+
+    .pose-pinterest-link:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .pose-status-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-sage);
+    }
+
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-lg);
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .empty-state h3 {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    /* =========================================================================
+       TAB 3: 24-ITEM PACKING CHECKLIST
+       ========================================================================= */
+    .pack-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding: 14px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-md);
+    }
+
+    .pack-overall {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 260px;
+    }
+
+    .pack-overall-bar {
+      flex: 1;
+      max-width: 240px;
+      height: 7px;
+      background: var(--border-sand);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .pack-overall-fill {
+      height: 100%;
+      background: var(--accent-sage);
+      border-radius: 99px;
+      transition: width 200ms var(--ease-out);
+    }
+
+    .pack-filter-group {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .pack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .pack-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pack-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pack-card-head h3 {
+      font-size: 1.45rem;
+      font-weight: 600;
+    }
+
+    .pack-cat-count {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-sage);
+      white-space: nowrap;
+      padding-top: 4px;
+    }
+
+    .cat-progress-track {
+      width: 100%;
+      height: 5px;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .cat-progress-fill {
+      height: 100%;
+      background: var(--accent-sage);
+      border-radius: 99px;
+      transition: width 200ms var(--ease-out);
+    }
+
+    .pack-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pack-item {
+      border-top: 1px solid var(--border-sand);
+    }
+
+    .pack-item:first-child {
+      border-top: none;
+    }
+
+    .pack-item label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 4px;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color 140ms var(--ease-out);
+    }
+
+    .pack-item label:hover {
+      background: var(--bg-canvas);
+    }
+
+    .pack-item-text {
+      font-size: 14px;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .pack-item.is-packed .pack-item-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .pack-item-tag {
+      display: block;
+      font-size: 12px;
+      color: var(--accent-gold-text);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    /* =========================================================================
+       FOOTER
+       ========================================================================= */
+    .site-footer {
+      border-top: 1px solid var(--border-sand);
+      padding: 24px 0 36px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* =========================================================================
+       MODAL (RESET CONFIRMATION) & TOAST
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(31, 36, 33, 0.48);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+    }
+
+    .modal-dialog h3 {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .modal-dialog p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 22px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 120;
+      background: var(--text-primary);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+      max-width: min(380px, calc(100vw - 32px));
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================= */
+    @media (max-width: 1024px) {
+      .stop-hero {
+        grid-template-columns: 1fr;
+      }
+      .stop-media {
+        min-height: 210px;
+        max-height: 260px;
+      }
+      .stop-details {
+        grid-template-columns: 1fr;
+      }
+      .stop-col + .stop-col {
+        border-left: none;
+        border-top: 1px solid var(--border-sand);
+      }
+      .pose-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .location-banner {
+        grid-template-columns: 1fr;
+      }
+      .banner-photo {
+        max-height: 180px;
+      }
+      .banner-actions {
+        align-items: flex-start;
+      }
+      .sticky-metrics .mini-track {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 0 16px;
+      }
+      .masthead {
+        padding: 16px 0 14px;
+      }
+      .sticky-inner {
+        min-height: 50px;
+        gap: 10px;
+      }
+      .tab-btn {
+        min-height: 48px;
+        padding: 0 10px;
+        font-size: 12.5px;
+      }
+      .sticky-metrics {
+        display: none;
+      }
+      .mobile-progress-bar {
+        display: flex !important;
+      }
+      .stop-header-body,
+      .stop-col {
+        padding: 18px;
+      }
+      .pose-grid {
+        grid-template-columns: 1fr;
+      }
+      .pack-grid {
+        grid-template-columns: 1fr;
+      }
+      .interlude-card {
+        padding: 18px;
+      }
+      .interlude-temp {
+        text-align: left;
+        width: 100%;
+      }
+    }
+
+    .mobile-progress-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-sand);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* =========================================================================
+       CLEAN PRINT / PDF EXPORT STYLESHEET
+       ========================================================================= */
+    @media print {
+      @page {
+        margin: 12mm;
+        size: A4 portrait;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #1F2421 !important;
+        font-size: 11pt;
+      }
+
+      .sticky-bar,
+      .masthead-actions,
+      .route-strip,
+      .filter-toolbar,
+      .pack-toolbar,
+      .btn-pinterest,
+      .btn-jump-poses,
+      .pose-pinterest-link,
+      .sync-banner,
+      .modal-backdrop,
+      .toast,
+      .site-footer {
+        display: none !important;
+      }
+
+      .masthead {
+        border-bottom: 1.5pt solid #1F2421;
+        padding: 0 0 10pt;
+      }
+
+      .mobile-progress-bar {
+        display: flex !important;
+        border-top: 0.5pt solid #D6CCC0;
+      }
+
+      main {
+        padding: 12pt 0 0;
+      }
+
+      /* Reveal all 3 tabs as a complete printable shoot binder */
+      .tab-panel {
+        display: block !important;
+        page-break-after: always;
+      }
+
+      .tab-panel:last-child {
+        page-break-after: auto;
+      }
+
+      .stop-card,
+      .interlude-card,
+      .pose-card,
+      .pack-card,
+      .location-banner {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 0.75pt solid #D6CCC0 !important;
+        box-shadow: none !important;
+      }
+
+      .stop-hero {
+        grid-template-columns: 200px 1fr !important;
+      }
+
+      .stop-details {
+        grid-template-columns: 1fr 1fr !important;
+      }
+
+      .pose-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10pt !important;
+      }
+
+      .pack-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10pt !important;
+      }
+
+      .custom-checkbox {
+        border: 1pt solid #1F2421 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .changing-safe,
+      .changing-skip,
+      .stop-time,
+      .protocol-tag {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Progress Hydrated Notice -->
+  <div id="syncBanner" class="sync-banner" hidden>
+    <div class="container sync-banner-inner">
+      <span>Loaded shared progress from link — any changes you check off are saved locally on this device.</span>
+      <button type="button" id="dismissSyncBanner">Dismiss</button>
+    </div>
+  </div>
+
+  <!-- Editorial Masthead -->
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead-grid">
+        <div class="masthead-identity">
+          <div class="masthead-kicker">
+            <span>Astitva Gupta (@astitvagupta1234) &amp; Irya</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span class="gold-note">December 2026 · Delhi NCR</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>5 Locations · 5 Outfits</span>
+          </div>
+          <h1 class="masthead-title">
+            Astitva <em>&amp;</em> Irya — Delhi NCR Pre-Wedding Shoot Planner
+          </h1>
+          <div class="masthead-protocol">
+            <span class="protocol-tag">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+              Handheld-Only Camera Gear · Zero Tripod / Drone
+            </span>
+            <span>North-to-South Delhi route · Sunrise to Blue Hour (07:15 AM – 05:35 PM)</span>
+          </div>
+        </div>
+
+        <div class="masthead-actions">
+          <button type="button" class="btn btn-primary" id="shareProgressBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            Share / Copy Progress Link
+          </button>
+          <button type="button" class="btn btn-secondary" id="printBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Print / Save PDF
+          </button>
+          <button type="button" class="btn btn-ghost-danger" id="resetBtn">
+            Reset All Checkboxes
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile & Print Progress Summary -->
+      <div class="mobile-progress-bar">
+        <span>Poses Completed: <strong class="tabular-nums" id="mobilePoseCount">0 / 35</strong></span>
+        <span>Items Packed: <strong class="tabular-nums" id="mobilePackCount">0 / 24</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky 3-Tab Navigation & Live Progress Counters -->
+  <nav class="sticky-bar" aria-label="Shoot planner sections">
+    <div class="container sticky-inner">
+      <div class="tab-nav" role="tablist">
+        <button type="button" class="tab-btn" role="tab" id="tab-schedule" aria-controls="panel-schedule" aria-selected="true" data-tab="schedule">
+          <span class="tab-num">I.</span> Master Schedule &amp; Changing Guide
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-poses" aria-controls="panel-poses" aria-selected="false" data-tab="poses">
+          <span class="tab-num">II.</span> 35-Shot Pose &amp; Inspo Board
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-packing" aria-controls="panel-packing" aria-selected="false" data-tab="packing">
+          <span class="tab-num">III.</span> Garment, Changing Hygiene &amp; Picnic Packing
+        </button>
+      </div>
+
+      <div class="sticky-metrics" aria-live="polite">
+        <div class="metric-inline">
+          <span>Poses</span>
+          <strong class="tabular-nums" id="headerPoseCount">0 / 35</strong>
+          <div class="mini-track" aria-hidden="true"><div class="mini-fill" id="headerPoseFill" style="width: 0%;"></div></div>
+        </div>
+        <div class="metric-inline">
+          <span>Packed</span>
+          <strong class="tabular-nums" id="headerPackCount">0 / 24</strong>
+          <div class="mini-track" aria-hidden="true"><div class="mini-fill sage" id="headerPackFill" style="width: 0%;"></div></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="container">
+
+    <!-- =======================================================================
+         TAB 1: MASTER SCHEDULE & VETTED CHANGING GUIDE
+         ======================================================================= -->
+    <section id="panel-schedule" class="tab-panel active" role="tabpanel" aria-labelledby="tab-schedule">
+      <div class="section-intro">
+        <div>
+          <h2>Master Schedule &amp; Vetted Changing Guide</h2>
+          <p>Chronological North-to-South Delhi route timed for mid-to-late December sunrise, monument entry hours, clean indoor changing stops, and golden sunset light.</p>
+        </div>
+        <div class="tabular-nums" style="font-size: 13px; color: var(--text-secondary);">
+          Start dressed from home in <strong>Outfit 1</strong> · Zero tripod / drone stops
+        </div>
+      </div>
+
+      <!-- Quick Route Jump Ribbon -->
+      <div class="route-strip" aria-label="Jump to timeline stop">
+        <span class="route-strip-label">Route Flow:</span>
+        <a href="#stop-1" class="route-jump"><span class="t tabular-nums">07:15</span> Humayun's Tomb</a>
+        <span class="route-arrow" aria-hidden="true">→</span>
+        <a href="#stop-2" class="route-jump"><span class="t tabular-nums">09:15</span> Agrasen ki Baoli</a>
+        <span class="route-arrow" aria-hidden="true">→</span>
+        <a href="#midday-break" class="route-jump"><span class="t tabular-nums">11:00</span> Midday Break</a>
+        <span class="route-arrow" aria-hidden="true">→</span>
+        <a href="#stop-3" class="route-jump"><span class="t tabular-nums">01:30</span> Lodhi Garden</a>
+        <span class="route-arrow" aria-hidden="true">→</span>
+        <a href="#stop-4" class="route-jump"><span class="t tabular-nums">03:05</span> Lodhi Art District</a>
+        <span class="route-arrow" aria-hidden="true">→</span>
+        <a href="#stop-5" class="route-jump"><span class="t tabular-nums">04:35</span> Mehrauli &amp; Qutub</a>
+      </div>
+
+      <div id="timelineContainer" class="timeline"></div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: 35-SHOT POSE & INSPO BOARD
+         ======================================================================= -->
+    <section id="panel-poses" class="tab-panel" role="tabpanel" aria-labelledby="tab-poses">
+      <div class="section-intro">
+        <div>
+          <h2>35-Shot Pose &amp; Inspo Board</h2>
+          <p>Numbered shot list (#01 to #35) across all 5 Delhi stops with viewfinder framing diagrams, outfit-specific direction notes, and curated Pinterest pose references.</p>
+        </div>
+        <div class="tabular-nums" style="font-size: 13.5px; color: var(--accent-sage); font-weight: 600;" id="posesBoardSummary">
+          0 of 35 shots completed
+        </div>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="filter-toolbar">
+        <div class="filter-pills-row" id="locationFilters" role="group" aria-label="Filter poses by location"></div>
+        <div class="filter-controls-row">
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="poseSearchInput" class="search-input" placeholder="Search poses, outfits, lens (e.g. saree, 85mm, picnic, hoodie)..." aria-label="Search poses" />
+            <button type="button" id="poseSearchClear" class="search-clear" aria-label="Clear search">✕</button>
+          </div>
+          <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+            <span class="results-count tabular-nums" id="poseResultsCount">Showing 35 of 35 poses</span>
+            <label class="toggle-hide-wrap">
+              <input type="checkbox" id="hideCompletedToggle" />
+              <span>Hide Completed</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div id="poseGroupsContainer"></div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: GARMENT, CHANGING HYGIENE & PICNIC PACKING (24 ITEMS)
+         ======================================================================= -->
+    <section id="panel-packing" class="tab-panel" role="tabpanel" aria-labelledby="tab-packing">
+      <div class="section-intro">
+        <div>
+          <h2>Garment, Changing Hygiene &amp; Picnic Packing</h2>
+          <p>24 essentials grouped into four checkable categories — covering all 5 outfits for Irya and Astitva, women's floor-safe changing hygiene, and Lodhi Garden winter picnic props.</p>
+        </div>
+        <div class="tabular-nums" style="font-size: 13.5px; color: var(--accent-sage); font-weight: 600;" id="packBoardSummary">
+          0 of 24 items packed
+        </div>
+      </div>
+
+      <div class="pack-toolbar">
+        <div class="pack-overall">
+          <span style="font-size: 13.5px; font-weight: 600; white-space: nowrap;" class="tabular-nums" id="packPercentLabel">0% ready</span>
+          <div class="pack-overall-bar" aria-hidden="true"><div class="pack-overall-fill" id="packOverallFill" style="width: 0%;"></div></div>
+        </div>
+        <div class="pack-filter-group" role="group" aria-label="Filter packing items">
+          <button type="button" class="filter-btn active" data-pack-filter="all">All (24)</button>
+          <button type="button" class="filter-btn" data-pack-filter="remaining">Still to Pack</button>
+          <button type="button" class="filter-btn" data-pack-filter="packed">Packed</button>
+        </div>
+      </div>
+
+      <div id="packingGrid" class="pack-grid"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Delhi NCR Pre-Wedding Shoot Planner · Astitva Gupta (@astitvagupta1234) &amp; Irya · December 2026</span>
+      <span>Progress auto-saves locally · Use "Share / Copy Progress Link" to sync with photographer &amp; coordinator</span>
+    </div>
+  </footer>
+
+  <!-- In-App Reset Confirmation Modal -->
+  <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-dialog">
+      <h3 id="resetModalTitle">Reset all checkboxes?</h3>
+      <p>This will clear every completed pose (0 / 35) and every checked packing item (0 / 24) stored on this device. You can always re-import a saved progress link later.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelResetBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="confirmResetBtn">Yes, Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'astitva_irya_prewedding_2026_v1';
+
+      /* =======================================================================
+         1. COMPLETE SHOOT DATA (5 STOPS + MIDDAY BREAK, 35 POSES, 24 PACK ITEMS)
+         ======================================================================= */
+      const LOCATIONS = [
+        {
+          id: 'humayun',
+          num: 1,
+          shortName: "Humayun's Tomb",
+          filterLabel: "1. Humayun's Tomb",
+          time: '07:15 AM – 08:45 AM',
+          title: "Humayun’s Tomb Complex (Nizamuddin East)",
+          entryNote: 'Opens at sunrise ~7:00 AM · ₹35 online / ₹40 counter for Indian citizens',
+          outfitLabel: 'Outfit 1 · Arriving Already Dressed from Home',
+          image: './src/assets/images/delhi_humayun_tomb_sunrise_1797272769950.jpg',
+          imageAlt: "Humayun's Tomb red sandstone arches and Charbagh reflection pool in golden December sunrise light",
+          imageCaption: 'Sunrise sandstone arches, Charbagh reflections & carved jali backlight',
+          visualInspo: 'Red sandstone arches, Charbagh water channels, symmetrical garden pathways, and soft golden sunrise light filtering through stone jalis.',
+          lightingTip: 'Shoot early between 7:15–8:30 AM while winter mist softens the red sandstone and the Charbagh pools act like mirrors. Keep the rose-pink saree backlit along the west colonnade.',
+          pinterestUrl: 'https://www.pinterest.com/search/pins/?q=Humayuns%20Tomb%20Delhi%20pre%20wedding%20couple%20shoot%20saree',
+          irya: {
+            text: 'Bright rose-pink sheer georgette saree with silver/pink woven motifs and patterned border, deep magenta sleeveless blouse, gold jhumkas, and tan flat sandals.',
+            swatches: ['#D94A77', '#8F1D4C', '#D8B268', '#C69F7D']
+          },
+          astitva: {
+            text: 'Soft blush-pink textured blazer, crisp white button-down shirt, warm sand-beige tailored trousers, brown leather belt, and dark brown polished leather loafers.',
+            swatches: ['#E7C5C8', '#FFFFFF', '#D2C2AE', '#5A3A28']
+          },
+          changingAfter: 'After Shoot 1',
+          changingRecommended: 'Walk/drive 2 minutes across the underpass to Sunder Nursery (Batashewala Entry Plaza, opens 7:00 AM, ₹50 entry) — use the wheelchair-accessible, wide single-occupancy washroom cubicles (dry floors, regularly attended, spacious enough to change out of a saree without fabric touching the floor) or grab a warm coffee at Carnatic Café / Fabcafe by the Lake inside Sunder Nursery (opens 8:00 AM).',
+          changingSkip: "Standard ASI toilet blocks inside the main Humayun's Tomb grounds (narrow stalls, heavy tourist footfall)."
+        },
+        {
+          id: 'baoli',
+          num: 2,
+          shortName: 'Agrasen ki Baoli',
+          filterLabel: '2. Agrasen ki Baoli',
+          time: '09:15 AM – 10:30 AM',
+          title: 'Agrasen ki Baoli (Hailey Road, near Connaught Place)',
+          entryNote: 'Officially opens 9:00 AM – 5:30 PM · Free entry',
+          outfitLabel: 'Outfit 2 · Burgundy Satin & Navy Tailoring',
+          image: './src/assets/images/delhi_agrasen_baoli_morning_1797272769725.jpg',
+          imageAlt: 'Agrasen ki Baoli symmetrical weathered stone stepwell and arched niches in crisp morning sunlight',
+          imageCaption: 'Symmetrical descending stone steps & high-contrast morning shadow geometry',
+          visualInspo: 'Dramatic symmetrical stone steps, tiered arched niches, and crisp morning directional shadows contrasting against the deep burgundy satin and navy tailoring.',
+          lightingTip: 'Arrive right around 9:15 AM before school groups fill the stairs. Use the sharp diagonal shadow cutting across the eastern stone wall to make the burgundy satin pop.',
+          pinterestUrl: 'https://www.pinterest.com/search/pins/?q=Agrasen%20ki%20Baoli%20Delhi%20couple%20photoshoot%20dramatic%20architecture',
+          irya: {
+            text: 'Burgundy wine satin wrap-front maxi gown with thigh-high front slit, delicate gold pendant necklace, and nude block-heel sandals.',
+            swatches: ['#6B1D2F', '#D4AF6A', '#D9BBA9']
+          },
+          astitva: {
+            text: 'Dark navy zip-up Harrington jacket, crisp white button-down shirt, tailored dark charcoal pleated trousers, and dark brown lace-up dress shoes.',
+            swatches: ['#1F2B44', '#FFFFFF', '#383B40', '#4A2F20']
+          },
+          changingAfter: 'After Shoot 2',
+          changingRecommended: 'Drive 5 minutes to a sit-down café or restaurant in Connaught Place (K/M/N Block or Janpath) or Khan Market (en route south) for a clean, staff-monitored indoor restroom and mid-morning snack before heading to Lodhi Road.',
+          changingSkip: 'Public NDMC/park washrooms around Hailey Road or Outer Circle (cramped, wet floors).'
+        },
+        {
+          id: 'lodhi_picnic',
+          num: 3,
+          shortName: 'Lodhi Garden Picnic',
+          filterLabel: '3. Lodhi Picnic',
+          time: '01:30 PM – 02:55 PM',
+          title: 'Lodhi Garden — Bara Gumbad Lawns',
+          entryNote: 'Open 6:00 AM – 8:00 PM · Free entry',
+          outfitLabel: 'Outfit 3 · Cozy Editorial Winter Picnic',
+          image: './src/assets/images/delhi_lodhi_garden_picnic_1797272772577.jpg',
+          imageAlt: 'Sunlit winter picnic setup with cream woven blanket, wicker basket, books, and coffee cups facing Bara Gumbad in Lodhi Garden',
+          imageCaption: 'Cream blanket winter picnic with 15th-century Bara Gumbad dome blurred behind',
+          propsSetup: 'Cream woven picnic blanket, wicker basket, hardcover books, takeout specialty coffee cups, and winter sunlight under the trees facing Bara Gumbad.',
+          visualInspo: 'Cozy editorial winter picnic on the grass with historic 15th-century stone domes softly blurred in the background.',
+          lightingTip: 'Position the cream blanket under dappled tree shade with Bara Gumbad catching warm afternoon sun behind you — avoid harsh overhead sun directly on faces.',
+          pinterestUrl: 'https://www.pinterest.com/search/pins/?q=Lodhi%20Garden%20winter%20picnic%20couple%20photoshoot%20aesthetic',
+          irya: {
+            text: 'Ivory and espresso horizontal-striped boat-neck ribbed knit maxi dress with dark brown slingback flats.',
+            swatches: ['#F5F0E6', '#463228', '#3D271E']
+          },
+          astitva: {
+            text: 'Charcoal-slate structured wool-blend overshirt worn open over a crisp white crew-neck t-shirt, sand-beige tailored chinos, and dark brown leather loafers.',
+            swatches: ['#464C54', '#FFFFFF', '#D1BFA9', '#5A3A28']
+          },
+          changingAfter: 'After Shoot 3',
+          changingRecommended: 'Drive 2 minutes from Gate 4 to Mehar Chand Market — use a sit-down café restroom such as Blue Tokai Coffee Roasters, Cafe Dali, or Common Time (safe, monitored indoor restrooms).',
+          changingSkip: 'Public park toilets inside Lodhi Garden and shared narrow shop toilets in Mehar Chand Market.'
+        },
+        {
+          id: 'lodhi_art',
+          num: 4,
+          shortName: 'Lodhi Art District',
+          filterLabel: '4. Lodhi Art District',
+          time: '03:05 PM – 04:05 PM',
+          title: 'Lodhi Art District (Lodhi Colony)',
+          entryNote: 'Open 24 hours · Open public residential streets · Free',
+          outfitLabel: 'Outfit 4 · Sheer Floral Organza & Ivory Linen',
+          image: './src/assets/images/delhi_lodhi_art_district_1797272773308.jpg',
+          imageAlt: 'Lodhi Art District botanical and pastel street murals along a tree-lined pedestrian walkway in warm late afternoon light',
+          imageCaption: 'Large-scale pastel street murals & golden-slanted 3:30 PM sunlight',
+          visualInspo: 'Vibrant large-scale street murals, pastel pedestrian walkways, and golden-slanted afternoon light catching the movement of the sheer floral organza.',
+          lightingTip: 'Use the 3:30–4:00 PM golden angle to backlight Irya’s sheer organza sleeves while letting pastel botanical murals create vibrant editorial contrast without competing with the dark floral print.',
+          pinterestUrl: 'https://www.pinterest.com/search/pins/?q=Lodhi%20Art%20District%20Delhi%20couple%20photoshoot%20murals',
+          irya: {
+            text: 'Tiered dark floral sheer organza maxi dress with black velvet ribbon waist tie and tan strappy flat sandals.',
+            swatches: ['#232226', '#9B4D5C', '#4E6B58', '#C69F7D']
+          },
+          astitva: {
+            text: 'Warm ivory-cream textured cotton-linen overshirt over a crisp white crew-neck t-shirt, tailored dark olive-green chinos, and tan suede penny loafers.',
+            swatches: ['#F3ECE0', '#FFFFFF', '#4A543B', '#B88E65']
+          },
+          changingAfter: 'After Shoot 4',
+          changingRecommended: 'Loop back 3 minutes to a sit-down café in Mehar Chand Market (e.g., Blue Tokai or Roastery Coffee House) for a quick, clean switch into hoodies and denim before driving south to Mehrauli.',
+          changingSkip: ''
+        },
+        {
+          id: 'mehrauli',
+          num: 5,
+          shortName: 'Mehrauli & Qutub',
+          filterLabel: '5. Mehrauli & Qutub',
+          time: '04:35 PM – 05:35 PM',
+          title: 'Mehrauli Archaeological Park & Qutub Complex',
+          entryNote: 'Open sunrise to sunset ~5:30 PM · Mehrauli Park is free, Qutub Complex ~₹35',
+          outfitLabel: 'Outfit 5 · Matching “KALESHI AURAT” & “CALM AADMI” Hoodies',
+          image: './src/assets/images/delhi_mehrauli_qutub_sunset_1797272773078.jpg',
+          imageAlt: 'Ancient sandstone arches of Jamali Kamali ruins in Mehrauli Archaeological Park framing the Qutub Minar spire at sunset',
+          imageCaption: 'Golden-hour Qutub Minar spire framed by Jamali Kamali arches & blue-hour dusk',
+          visualInspo: 'Playful golden-hour and blue-hour candid shots framing the Qutub Minar spire and Jamali Kamali ruins at sunset.',
+          lightingTip: 'Shoot the typography reveal and Qutub spire frame before 5:15 PM while warm apricot sunset hits the sandstone, then switch to silhouettes and the final blue-hour hug at 5:30 PM.',
+          pinterestUrl: 'https://www.pinterest.com/search/pins/?q=Mehrauli%20Archaeological%20Park%20Qutub%20Minar%20sunset%20couple%20photoshoot',
+          irya: {
+            text: 'Navy oversized hoodie with bold cream back/chest typography "KALESHI AURAT", light-wash straight-leg jeans, and cream/navy retro sneakers.',
+            swatches: ['#1C2942', '#F3ECE0', '#96B0CA']
+          },
+          astitva: {
+            text: 'Matching navy oversized hoodie with bold cream typography "CALM AADMI", warm taupe-beige relaxed trousers (or light-wash straight denim), and cream/navy retro sneakers.',
+            swatches: ['#1C2942', '#F3ECE0', '#B6A999']
+          },
+          changingAfter: 'After Shoot 5 (Wrap-Up)',
+          changingRecommended: 'Head right next door to Ambawatta One (e.g., Olive Bar & Kitchen, Bo-Tai, or Dramz; open late) or Champa Gali (Saidulajab, 10 minutes away) for clean, well-lit, women-safe upscale restrooms and celebratory dinner.',
+          changingSkip: 'Unlit park toilets inside Mehrauli Archaeological Park after dusk.'
+        }
+      ];
+
+      const POSES = [
+        // Stop 1: Humayun's Tomb (#01 - #07)
+        { id: '01', loc: 'humayun', title: 'Sunrise Walk Along the Sandstone Colonnade', lens: '35mm Wide', diagram: 'colonnade_walk', notes: "Hold hands strolling past the red sandstone arches as morning light rakes through; let Irya's bright rose-pink sheer georgette pallu trail naturally beside Astitva's blush-pink blazer.", q: 'Indian couple walking holding hands saree colonnade heritage arches pre wedding' },
+        { id: '02', loc: 'humayun', title: 'Charbagh Water Channel Reflection', lens: '35mm Wide', diagram: 'water_reflection', notes: "Stand together along the central Charbagh canal edge so the still morning water mirrors Humayun's Tomb dome, the rose-pink saree, and Astitva's sand-beige tailored silhouette.", q: 'Humayuns tomb couple reflection water channel symmetrical pre wedding saree' },
+        { id: '03', loc: 'humayun', title: 'Jali Window Silhouette & Forehead Touch', lens: '85mm Close-Up', diagram: 'jali_silhouette', notes: 'Step close inside a carved sandstone jali alcove; touch foreheads gently while soft golden sunrise backlights the sheer saree edges and intricate stone lattice.', q: 'couple forehead touch silhouette sandstone jali window golden hour pre wedding' },
+        { id: '04', loc: 'humayun', title: 'Saree Pallu Drape & Candid Laugh', lens: '50mm Candid', diagram: 'pallu_laugh', notes: "Astitva gently adjusts Irya's sheer rose-pink pallu with silver woven border mid-laugh — natural candid movement showing the deep magenta blouse and blush blazer.", q: 'groom fixing bride saree pallu candid laughing pre wedding outdoor' },
+        { id: '05', loc: 'humayun', title: 'Low-Angle Grand Archway Frame', lens: '35mm Wide', diagram: 'grand_arch', notes: 'Camera positioned low and dead-center looking up through a towering Mughal sandstone archway, framing Astitva & Irya symmetrically against the warm morning sky.', q: 'couple framed inside grand Mughal sandstone arch low angle pre wedding Delhi' },
+        { id: '06', loc: 'humayun', title: 'Seated on Warm Sandstone Steps', lens: '50mm Candid', diagram: 'sandstone_steps', notes: 'Relaxed seated portrait on sun-warmed red sandstone steps — Irya angled slightly to showcase the patterned saree border and tan flats, Astitva leaning in comfortably in his blush blazer.', q: 'couple sitting on heritage sandstone steps relaxed saree blazer pre wedding' },
+        { id: '07', loc: 'humayun', title: 'Close-Up Hands, Jhumkas & Clear Frames', lens: '85mm Close-Up', diagram: 'hands_jhumkas', notes: 'Intimate detail frame combining intertwined hands against the rose georgette fabric, gold jhumkas catching sunrise sparkle, and soft smiles behind clear-frame glasses.', q: 'pre wedding close up couple holding hands gold jhumkas saree romantic detail' },
+
+        // Stop 2: Agrasen ki Baoli (#08 - #14)
+        { id: '08', loc: 'baoli', title: 'Top-Down Symmetrical Stepwell Descent', lens: '35mm Wide', diagram: 'baoli_topdown', notes: 'Photographer shoots from the upper landing straight down the geometric stone steps as Irya in burgundy satin and Astitva in navy Harrington walk down in clean architectural symmetry.', q: 'Agrasen ki Baoli top down symmetrical steps couple photoshoot gown' },
+        { id: '09', loc: 'baoli', title: 'Mid-Step Gown Slit Stride', lens: '50mm Candid', diagram: 'slit_stride', notes: "Irya descends one step ahead holding Astitva's hand behind her, letting the burgundy wine satin wrap-front slit and nude block heels catch the crisp directional morning light.", q: 'couple walking down stone steps burgundy satin slit gown holding hands editorial' },
+        { id: '10', loc: 'baoli', title: 'Arched Niche Lean & Whisper', lens: '85mm Close-Up', diagram: 'niche_whisper', notes: 'Tucked intimately inside a weathered grey stone alcove; Astitva leans in to whisper while strong side-light sculpts shadows across the burgundy satin and navy jacket collar.', q: 'couple leaning inside stone arched niche dramatic shadow whisper editorial portrait' },
+        { id: '11', loc: 'baoli', title: 'Back-to-Camera Looking Over the Baoli', lens: '35mm Wide', diagram: 'baoli_back', notes: 'Editorial back-to-camera frame overlooking the deep stepwell walls — crisp posture showcasing Astitva’s dark navy tailoring and the flowing drape of Irya’s burgundy maxi.', q: 'couple back to camera overlooking historic stepwell dramatic architecture photoshoot' },
+        { id: '12', loc: 'baoli', title: 'Low-Angle Staircase Drama', lens: '35mm Wide', diagram: 'stair_drama', notes: 'Camera rests low on the lower stone risers shooting upward to exaggerate the towering tiered walls, geometric shadow diagonal, and rich satin sweep of Irya’s gown.', q: 'low angle staircase couple fashion editorial burgundy gown historic steps' },
+        { id: '13', loc: 'baoli', title: 'Navy Jacket Shoulder Drape', lens: '50mm Candid', diagram: 'jacket_drape', notes: 'In the cool shaded stone corridor of the baoli, Astitva playfully drapes his dark navy Harrington jacket over Irya’s shoulders over her burgundy satin gown.', q: 'man draping jacket over woman shoulders romantic candid photoshoot architecture' },
+        { id: '14', loc: 'baoli', title: 'Editorial Gaze Under the Stone Arcade', lens: '85mm Close-Up', diagram: 'arcade_gaze', notes: 'Sharp magazine-style close portrait framed by repeating stone arches along the upper colonnade — calm, composed expressions highlighting the gold pendant and charcoal pleats.', q: 'high fashion editorial couple portrait stone colonnade arches moody morning light' },
+
+        // Stop 3: Lodhi Garden Bara Gumbad Lawns (#15 - #22)
+        { id: '15', loc: 'lodhi_picnic', title: 'Overhead Blanket Flat-Lay', lens: 'Overhead Flat-Lay', diagram: 'picnic_flatlay', notes: 'Shot straight down from above: lying head-to-head on the cream woven picnic blanket surrounded by the wicker basket, hardcover books, and specialty coffee cups in your knit & wool layers.', q: 'overhead flat lay couple lying on picnic blanket books coffee aesthetic' },
+        { id: '16', loc: 'lodhi_picnic', title: 'Pour-Over / Takeout Coffee Cheers', lens: '50mm Candid', diagram: 'coffee_cheers', notes: 'Seated cross-legged on the cream blanket clinking takeaway specialty coffee cups — striped ivory-espresso maxi and charcoal overshirt framed with the Bara Gumbad dome softly blurred behind.', q: 'couple picnic coffee cheers blanket park heritage monument background aesthetic' },
+        { id: '17', loc: 'lodhi_picnic', title: 'Shared Hardcover Book Laugh', lens: '85mm Close-Up', diagram: 'book_laugh', notes: 'Irya points out a line in an open hardcover book while resting her head on Astitva’s charcoal wool-blend shoulder — cozy, genuine winter-afternoon warmth.', q: 'couple reading book together on picnic blanket laughing close up aesthetic' },
+        { id: '18', loc: 'lodhi_picnic', title: 'Walking Across the Sun-Dappled Lawn', lens: '35mm Wide', diagram: 'lawn_walk', notes: 'Carrying the wicker picnic basket hand-in-hand across the sunlit green lawn beneath mature Lodhi Garden trees, showing Astitva’s sand chinos and Irya’s dark brown slingbacks.', q: 'couple walking across sunlit park lawn carrying picnic basket holding hands' },
+        { id: '19', loc: 'lodhi_picnic', title: 'Bara Gumbad Archway Picnic Frame', lens: '35mm Wide', diagram: 'dome_picnic', notes: 'Wide environmental storytelling shot pairing your entire cream blanket, basket, and coffee setup in the foreground with the 15th-century Bara Gumbad stone dome rising behind.', q: 'Lodhi Garden Bara Gumbad couple picnic wide shot winter sunlight aesthetic' },
+        { id: '20', loc: 'lodhi_picnic', title: 'Playful Blanket Wrap', lens: '50mm Candid', diagram: 'blanket_wrap', notes: 'Wrapped shoulder-to-shoulder inside a warm pashmina/throw blanket against the crisp December breeze, laughing candidly while perched on the grass.', q: 'couple wrapped in blanket together cozy winter park photoshoot laughing' },
+        { id: '21', loc: 'lodhi_picnic', title: 'Candid Head-Tilt & Nose Scrunch', lens: '85mm Close-Up', diagram: 'nose_scrunch', notes: 'Intimate golden-afternoon close-up seated on the lawn — Irya tilting her head with a playful nose scrunch while warm sunlight catches the ribbed knit texture and white tee.', q: 'couple intimate close up nose scrunch laughing warm afternoon sun park' },
+        { id: '22', loc: 'lodhi_picnic', title: 'Piggyback / Spin on the Grass', lens: '50mm Candid', diagram: 'grass_spin', notes: 'Carefree kinetic shot across the open grass — Astitva spinning Irya or lifting her mid-laugh so the ivory-and-espresso striped maxi sways cleanly in motion.', q: 'couple spinning piggyback on park lawn candid joyful movement pre wedding' },
+
+        // Stop 4: Lodhi Art District (#23 - #28)
+        { id: '23', loc: 'lodhi_art', title: 'Full-Wall Mural Twirl', lens: '35mm Wide', diagram: 'mural_twirl', notes: 'Irya spins full-frame in front of a vibrant pastel Lodhi Colony mural so the tiered dark floral sheer organza skirt flares wide, while Astitva watches smiling in his ivory linen overshirt.', q: 'woman twirling floral maxi dress couple in front of street mural photoshoot' },
+        { id: '24', loc: 'lodhi_art', title: 'Street-Corner Candid Crosswalk', lens: '50mm Candid', diagram: 'street_walk', notes: 'Mid-stride editorial walk down a quiet tree-lined Lodhi Colony lane — dark olive chinos, tan suede penny loafers, and flowing dark floral organza moving in natural afternoon light.', q: 'couple walking down tree lined street mural candid urban editorial photoshoot' },
+        { id: '25', loc: 'lodhi_art', title: 'Leaning Against Textured Pastel Wall', lens: '85mm Close-Up', diagram: 'pastel_lean', notes: 'Relaxed editorial portrait leaning back against a painted pastel plaster wall, drawing attention to the black velvet ribbon waist tie and textured ivory cotton-linen overshirt.', q: 'couple leaning against pastel textured wall fashion editorial portrait warm light' },
+        { id: '26', loc: 'lodhi_art', title: 'Hand-in-Hand Lead-Away Shot', lens: '50mm Candid', diagram: 'lead_away', notes: 'Classic "follow me" candid angle as Irya leads Astitva down a mural-lined pedestrian alley, glancing back over her shoulder with her sheer floral sleeves catching the sun.', q: 'follow me hand in hand couple looking back mural alley candid photoshoot' },
+        { id: '27', loc: 'lodhi_art', title: 'Golden Afternoon Backlight Through Organza', lens: '85mm Close-Up', diagram: 'organza_glow', notes: 'Position the 3:45 PM slanted sun directly behind Irya so warm golden rim light glows translucently through the dark floral sheer organza sleeves as you stand face-to-face.', q: 'golden hour backlight glowing sheer dress romantic couple close up street' },
+        { id: '28', loc: 'lodhi_art', title: 'Playful Wall-Peek Candid', lens: '50mm Candid', diagram: 'wall_peek', notes: 'Playful candid peeking around a painted corner pillar laughing together — crisp architectural corner framing the mural colors with your ivory, olive, and floral palette.', q: 'couple peeking around painted wall corner playful laughing candid photoshoot' },
+
+        // Stop 5: Mehrauli Archaeological Park & Qutub Complex (#29 - #35)
+        { id: '29', loc: 'mehrauli', title: 'Back-to-Back Typography Reveal', lens: '50mm Candid', diagram: 'hoodie_reveal', notes: 'Stand back-to-back or slightly angled away so the bold cream "KALESHI AURAT" and "CALM AADMI" typography on your navy hoodies reads razor-sharp with Qutub Minar rising behind.', q: 'couple matching hoodies back typography reveal outdoor sunset fun photoshoot' },
+        { id: '30', loc: 'mehrauli', title: 'Golden Hour Qutub Minar Spire Frame', lens: '35mm Wide', diagram: 'qutub_frame', notes: 'Framed inside weathered Jamali Kamali sandstone arches with the fluted Qutub Minar spire glowing amber in warm December sunset light right between you.', q: 'Qutub Minar framed through ancient arch sunset couple silhouette Mehrauli' },
+        { id: '31', loc: 'mehrauli', title: 'Playful Argument / Fake Eye-Roll Candid', lens: '85mm Close-Up', diagram: 'fake_scold', notes: 'Irya playfully scolding with an exaggerated finger wag or mock eye-roll while Astitva stays completely zen with palms together in his "CALM AADMI" navy hoodie.', q: 'funny couple playful argument fake eye roll matching hoodies candid portrait' },
+        { id: '32', loc: 'mehrauli', title: 'Hoods-Up Sunset Silhouette', lens: '35mm Wide', diagram: 'hoods_sunset', notes: 'Both pull up your matching navy hoods and lean close together in clean profile silhouette against the glowing orange-pink December sunset sky.', q: 'couple wearing hoodies hoods up sunset silhouette romantic sky' },
+        { id: '33', loc: 'mehrauli', title: 'Piggyback Ride at Dusk', lens: '50mm Candid', diagram: 'dusk_piggyback', notes: 'Astitva carries Irya piggyback down the historic stone pathway in Mehrauli Park — matching retro sneakers kicking up effortlessly in warm dusk light.', q: 'couple piggyback ride sunset pathway casual jeans hoodies sneakers candid' },
+        { id: '34', loc: 'mehrauli', title: 'Sitting on Ancient Ruin Wall', lens: '50mm Candid', diagram: 'ruin_wall', notes: 'Perched side-by-side with legs dangling off a low sandstone ruin wall overlooking the Mehrauli treetop canopy — relaxed denim, taupe trousers, and retro sneakers.', q: 'couple sitting on old stone ruin wall dangling legs sunset view casual' },
+        { id: '35', loc: 'mehrauli', title: 'Blue-Hour Wrap-Up Hug', lens: '85mm Close-Up', diagram: 'bluehour_hug', notes: 'Warm, unhurried final embrace right as twilight settles into deep blue hour — eyes closed, wrapped in your cozy navy hoodies before heading to Ambawatta One for dinner.', q: 'couple warm hug blue hour twilight romantic close up cozy hoodies' }
+      ];
+
+      const PACKING_CATEGORIES = [
+        {
+          id: 'irya',
+          title: "Irya's 5 Outfits & Quick-Change Innerwear",
+          subtitle: 'Stop 1 worn from home · Stops 2–5 packed in garment bags',
+          items: [
+            { id: 'irya-1', text: 'Rose-pink sheer georgette saree + deep magenta sleeveless blouse + safety pins/blouse tape', note: 'Worn from home for Stop 1' },
+            { id: 'irya-2', text: 'Gold jhumkas, bangles & tan flat sandals', note: 'Stop 1 jewelry & comfortable monument footwear' },
+            { id: 'irya-3', text: 'Burgundy wine satin wrap-front slit maxi gown + delicate gold pendant + nude block heels', note: 'Stop 2 · Agrasen ki Baoli' },
+            { id: 'irya-4', text: 'Ivory & espresso horizontal-striped ribbed knit maxi dress + dark brown slingback flats', note: 'Stop 3 · Lodhi Garden Picnic' },
+            { id: 'irya-5', text: 'Tiered dark floral sheer organza maxi dress + black velvet ribbon tie + tan strappy sandals', note: 'Stop 4 · Lodhi Art District' },
+            { id: 'irya-6', text: 'Seamless skin-tone slip/cycling shorts + strapless convertible bra + navy "KALESHI AURAT" hoodie, light-wash jeans & retro sneakers', note: 'Quick-change base layers + Stop 5 outfit' }
+          ]
+        },
+        {
+          id: 'hygiene',
+          title: "Women's Changing Hygiene & Floor-Protection Kit",
+          subtitle: 'Clean, stress-free saree & gown switches at vetted stops',
+          items: [
+            { id: 'hyg-1', text: 'Foldable clean microfiber doormat', note: 'Keeps long satin & organza hems off restroom floors' },
+            { id: 'hyg-2', text: 'Extra-large zippered shopper tote', note: 'To step inside or hold garments cleanly while changing' },
+            { id: 'hyg-3', text: 'Disposable toilet seat covers, flushable wet wipes & pocket sanitizer', note: 'Personal hygiene across all 5 stops' },
+            { id: 'hyg-4', text: 'Compact garment steamer / wrinkle-release spray & double-sided fashion tape', note: 'Crisp satin drape & secure saree pallu' },
+            { id: 'hyg-5', text: 'Travel touch-up pouch (compact mirror, lipstick, blotting paper, hairpins & mini comb)', note: 'Fast refresh between monument & street sets' },
+            { id: 'hyg-6', text: 'Ziploc/laundry bags for worn outfits & heel protectors', note: 'Keeps worn shoes & garments separated in the car' }
+          ]
+        },
+        {
+          id: 'astitva',
+          title: "Astitva's 5 Coordinated Outfits",
+          subtitle: 'Stop 1 worn from home · Tailored layers for 10°C–16°C Delhi winter',
+          items: [
+            { id: 'ast-1', text: 'Soft blush-pink textured blazer + crisp white button-down shirt + warm sand-beige tailored trousers', note: 'Worn from home for Stop 1' },
+            { id: 'ast-2', text: 'Dark navy zip-up Harrington jacket + second crisp white button-down shirt + dark charcoal pleated trousers', note: 'Stop 2 · Agrasen ki Baoli' },
+            { id: 'ast-3', text: 'Charcoal-slate wool-blend structured overshirt + 2 crisp white crew-neck t-shirts', note: 'Stop 3 · Lodhi Garden Picnic' },
+            { id: 'ast-4', text: 'Warm ivory-cream cotton-linen overshirt + tailored dark olive-green chinos', note: 'Stop 4 · Lodhi Art District' },
+            { id: 'ast-5', text: 'Matching navy "CALM AADMI" hoodie + warm taupe-beige trousers / light-wash denim', note: 'Stop 5 · Mehrauli & Qutub' },
+            { id: 'ast-6', text: 'Footwear & accessories: dark brown leather loafers, dark brown dress shoes, tan suede penny loafers, cream/navy retro sneakers, brown leather belt & clear-frame glasses cleaning cloth', note: 'Complete 5-stop footwear & grooming set' }
+          ]
+        },
+        {
+          id: 'picnic',
+          title: 'Lodhi Garden Picnic Props & Day Essentials',
+          subtitle: 'Winter warmth, editorial picnic styling & ASI logistics',
+          items: [
+            { id: 'pic-1', text: 'Cream woven picnic blanket (with waterproof backing for cool December grass)', note: 'Anchor prop for Stops 3 (#15–#22)' },
+            { id: 'pic-2', text: 'Wicker picnic basket + 2 aesthetic hardcover books', note: 'Editorial props for flat-lay & lawn walk' },
+            { id: 'pic-3', text: '2 insulated flasks / specialty pour-over coffee + aesthetic takeaway cups', note: 'Warm winter drink + coffee cheers shot (#16)' },
+            { id: 'pic-4', text: 'Warm shawl/pashmina throw for Irya between takes in early morning & sunset chill', note: 'Essential for 7:15 AM sunrise & 5:30 PM dusk' },
+            { id: 'pic-5', text: 'High-capacity power bank (20,000mAh) + charging cables + sunglasses', note: 'Keeps phones & shot-list charged all day' },
+            { id: 'pic-6', text: "Pre-booked ASI online QR tickets for Humayun's Tomb & Qutub Complex + bottled water & light snacks", note: 'Skips morning monument ticket queues' }
+          ]
+        }
+      ];
+
+      const ALL_PACK_IDS = PACKING_CATEGORIES.flatMap((c) => c.items.map((i) => i.id));
+      const ALL_POSE_IDS = POSES.map((p) => p.id);
+
+      /* =======================================================================
+         2. CUSTOM INLINE SVG POSE-FRAMING DIAGRAM ENGINE (35 BESPOKE DIAGRAMS)
+         ======================================================================= */
+      function renderPoseDiagram(pose) {
+        const rose = '#B85D6F';
+        const roseSoft = '#E8CCD2';
+        const sage = '#4A6B5D';
+        const gold = '#C59B4E';
+        const ink = '#2A2F2C';
+        const sand = '#D8CFC2';
+        const sandLight = '#EDE6DB';
+
+        // Viewfinder frame + rule-of-thirds guides + camera angle badge
+        const frameChrome = (angleLabel) => `
+          <g stroke="${sand}" stroke-width="0.7" opacity="0.65">
+            <line x1="93" y1="10" x2="93" y2="146" stroke-dasharray="2 3" />
+            <line x1="187" y1="10" x2="187" y2="146" stroke-dasharray="2 3" />
+            <line x1="12" y1="56" x2="268" y2="56" stroke-dasharray="2 3" />
+            <line x1="12" y1="104" x2="268" y2="104" stroke-dasharray="2 3" />
+          </g>
+          <g stroke="${ink}" stroke-width="1.2" opacity="0.35" fill="none">
+            <path d="M12 22 V12 H22 M258 12 H268 V22 M12 134 V144 H22 M258 144 H268 V134" />
+          </g>
+          <g transform="translate(18, 134)">
+            <rect x="0" y="-11" width="96" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.88" stroke="${sand}" stroke-width="0.8"/>
+            <text x="6" y="0" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="600" fill="${ink}">${angleLabel}</text>
+          </g>
+          <g transform="translate(220, 22)">
+            <text x="42" y="0" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700" fill="${gold}">${pose.lens}</text>
+          </g>
+        `;
+
+        // Reusable stylized editorial figures
+        const figure = (x, y, scale, color, opts = {}) => {
+          const s = scale || 1;
+          const dress = opts.dress || false;
+          const hood = opts.hood || false;
+          const lean = opts.lean || 0;
+          return `
+            <g transform="translate(${x}, ${y}) scale(${s}) rotate(${lean})">
+              ${hood ? `<path d="M-8 -30 C-10 -44, 10 -44, 8 -30 Z" fill="${color}" opacity="0.28" stroke="${color}" stroke-width="1.4"/>` : ''}
+              <circle cx="0" cy="-34" r="6.5" fill="${color}" />
+              ${dress
+                ? `<path d="M-7 -24 C-10 -8, -14 14, -17 28 L15 28 C12 12, 9 -8, 7 -24 Z" fill="${color}" opacity="0.9"/>`
+                : `<path d="M-8 -24 L8 -24 L9 4 L6 28 L1 28 L0 8 L-1 28 L-6 28 L-9 4 Z" fill="${color}" opacity="0.88"/>`
+              }
+            </g>
+          `;
+        };
+
+        let scene = '';
+        let angle = 'EYE LEVEL';
+
+        switch (pose.diagram) {
+          case 'colonnade_walk':
+            angle = '35MM WALK';
+            scene = `
+              <path d="M22 140 V40 C22 20, 68 20, 68 40 V140 M84 140 V46 C84 28, 122 28, 122 46 V140 M136 140 V54 C136 40, 166 40, 166 54 V140 M178 140 V62 C178 52, 200 52, 200 62 V140" fill="none" stroke="${sand}" stroke-width="2"/>
+              <line x1="16" y1="138" x2="264" y2="138" stroke="${sand}" stroke-width="1.5"/>
+              <path d="M180 28 L256 64" stroke="${gold}" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.8"/>
+              <circle cx="246" cy="28" r="9" fill="${gold}" opacity="0.28"/>
+              ${figure(122, 106, 0.92, ink)}
+              ${figure(148, 108, 0.9, rose, { dress: true })}
+              <path d="M158 92 C174 102, 184 114, 196 118" fill="none" stroke="${rose}" stroke-width="2" stroke-dasharray="3 2"/>
+              <path d="M110 128 H172" stroke="${sage}" stroke-width="1.4" marker-end="url(#arr)"/>
+            `;
+            break;
+
+          case 'water_reflection':
+            angle = 'SYMMETRICAL';
+            scene = `
+              <path d="M104 68 Q140 34 176 68 Z" fill="${sandLight}" stroke="${sand}" stroke-width="1.4"/>
+              <rect x="92" y="68" width="96" height="22" fill="${sandLight}" stroke="${sand}" stroke-width="1.2"/>
+              <polygon points="118,90 162,90 198,144 82,144" fill="#EAF1F2" stroke="${sage}" stroke-width="1" opacity="0.8"/>
+              <path d="M116 118 Q140 132 164 118" fill="none" stroke="${sage}" stroke-width="1" stroke-dasharray="3 2" opacity="0.7"/>
+              ${figure(76, 98, 0.8, ink)}
+              ${figure(96, 100, 0.78, rose, { dress: true })}
+              <g opacity="0.25" transform="translate(0, 212) scale(1, -0.55)">
+                ${figure(76, 98, 0.8, ink)}
+                ${figure(96, 100, 0.78, rose, { dress: true })}
+              </g>
+            `;
+            break;
+
+          case 'jali_silhouette':
+            angle = 'BACKLIT 85MM';
+            scene = `
+              <rect x="44" y="18" width="192" height="120" rx="8" fill="${sandLight}" stroke="${sand}" stroke-width="1.4"/>
+              <g stroke="${gold}" stroke-width="0.9" opacity="0.55">
+                <path d="M56 18 L116 138 M86 18 L146 138 M116 18 L176 138 M146 18 L206 138 M176 18 L236 138"/>
+                <path d="M224 18 L164 138 M194 18 L134 138 M164 18 L104 138 M134 18 L74 138 M104 18 L44 138"/>
+              </g>
+              <circle cx="140" cy="76" r="36" fill="${gold}" opacity="0.22"/>
+              <circle cx="129" cy="68" r="14" fill="${ink}"/>
+              <circle cx="151" cy="70" r="13.5" fill="${rose}"/>
+              <path d="M108 136 C110 98, 128 88, 138 92 L138 136 Z" fill="${ink}"/>
+              <path d="M142 136 L142 92 C154 88, 170 100, 174 136 Z" fill="${rose}"/>
+            `;
+            break;
+
+          case 'pallu_laugh':
+            angle = '50MM CANDID';
+            scene = `
+              <path d="M36 138 V32 C36 14, 244 14, 244 32 V138" fill="none" stroke="${sand}" stroke-width="1.5"/>
+              ${figure(118, 108, 1.02, ink, { lean: 4 })}
+              ${figure(154, 110, 1.0, rose, { dress: true, lean: -5 })}
+              <path d="M126 84 C138 80, 146 84, 152 86" stroke="${ink}" stroke-width="2.2" fill="none"/>
+              <path d="M148 84 C168 78, 184 94, 198 112" stroke="${rose}" stroke-width="2.2" fill="none" stroke-dasharray="4 2"/>
+              <circle cx="137" cy="64" r="3" fill="${gold}"/>
+            `;
+            break;
+
+          case 'grand_arch':
+            angle = 'LOW ANGLE';
+            scene = `
+              <path d="M34 144 V70 C34 26, 110 22, 140 12 C170 22, 246 26, 246 70 V144" fill="${sandLight}" opacity="0.55" stroke="${sand}" stroke-width="2.2"/>
+              <path d="M56 144 V78 C56 44, 116 38, 140 28 C164 38, 224 44, 224 78 V144" fill="#FFFFFF" stroke="${sand}" stroke-width="1.4"/>
+              ${figure(130, 116, 0.85, ink)}
+              ${figure(150, 117, 0.83, rose, { dress: true })}
+              <path d="M140 144 L140 124" stroke="${sage}" stroke-width="1.4"/>
+            `;
+            break;
+
+          case 'sandstone_steps':
+            angle = 'SEATED 50MM';
+            scene = `
+              <rect x="30" y="96" width="220" height="14" fill="${sandLight}" stroke="${sand}" stroke-width="1.2"/>
+              <rect x="20" y="110" width="240" height="15" fill="#F2E9DE" stroke="${sand}" stroke-width="1.2"/>
+              <rect x="12" y="125" width="256" height="16" fill="#EBE0D3" stroke="${sand}" stroke-width="1.2"/>
+              <circle cx="122" cy="64" r="9" fill="${ink}"/>
+              <path d="M112 75 L134 75 L136 106 L112 106 Z" fill="${ink}" opacity="0.88"/>
+              <circle cx="154" cy="68" r="8.5" fill="${rose}"/>
+              <path d="M144 79 L164 79 L178 124 L138 124 Z" fill="${rose}" opacity="0.9"/>
+              <path d="M142 118 L174 118" stroke="${gold}" stroke-width="2"/>
+            `;
+            break;
+
+          case 'hands_jhumkas':
+            angle = 'MACRO 85MM';
+            scene = `
+              <circle cx="140" cy="76" r="46" fill="${roseSoft}" opacity="0.45"/>
+              <path d="M52 102 C82 88, 112 80, 134 86 C144 89, 148 96, 136 102 C118 108, 86 112, 52 122" fill="${ink}" opacity="0.22" stroke="${ink}" stroke-width="1.8"/>
+              <path d="M228 96 C198 84, 168 78, 146 86 C136 90, 134 98, 148 102 C166 107, 196 110, 228 118" fill="${rose}" opacity="0.25" stroke="${rose}" stroke-width="1.8"/>
+              <g transform="translate(194, 42)">
+                <circle cx="0" cy="0" r="4" fill="${gold}"/>
+                <path d="M-7 12 Q0 2 7 12 Z" fill="${gold}"/>
+                <circle cx="-4" cy="14" r="1.5" fill="${gold}"/><circle cx="0" cy="15" r="1.5" fill="${gold}"/><circle cx="4" cy="14" r="1.5" fill="${gold}"/>
+              </g>
+              <g transform="translate(82, 46)" stroke="${ink}" stroke-width="1.5" fill="none" opacity="0.6">
+                <rect x="-14" y="-6" width="12" height="9" rx="3"/><rect x="2" y="-6" width="12" height="9" rx="3"/><line x1="-2" y1="-2" x2="2" y2="-2"/>
+              </g>
+            `;
+            break;
+
+          case 'baoli_topdown':
+            angle = 'HIGH TOP-DOWN';
+            scene = `
+              <polygon points="36,16 244,16 196,142 84,142" fill="${sandLight}" stroke="${sand}" stroke-width="1.5"/>
+              <g stroke="${sand}" stroke-width="1.3">
+                <line x1="44" y1="30" x2="236" y2="30"/><line x1="52" y1="46" x2="228" y2="46"/>
+                <line x1="60" y1="62" x2="220" y2="62"/><line x1="68" y1="78" x2="212" y2="78"/>
+                <line x1="74" y1="96" x2="206" y2="96"/><line x1="80" y1="114" x2="200" y2="114"/>
+              </g>
+              <polygon points="36,16 120,16 84,142" fill="${ink}" opacity="0.09"/>
+              ${figure(129, 86, 0.72, ink)}
+              ${figure(151, 90, 0.72, '#6B1D2F', { dress: true })}
+            `;
+            break;
+
+          case 'slit_stride':
+            angle = 'MID-STEP 50MM';
+            scene = `
+              <g stroke="${sand}" stroke-width="1.4" fill="${sandLight}">
+                <rect x="24" y="42" width="232" height="18"/><rect x="24" y="60" width="232" height="18"/>
+                <rect x="24" y="78" width="232" height="18"/><rect x="24" y="96" width="232" height="18"/>
+                <rect x="24" y="114" width="232" height="22"/>
+              </g>
+              ${figure(116, 86, 0.88, '#1F2B44')}
+              ${figure(152, 102, 0.94, '#6B1D2F', { dress: true })}
+              <line x1="124" y1="72" x2="144" y2="86" stroke="${ink}" stroke-width="1.8"/>
+              <line x1="156" y1="108" x2="162" y2="128" stroke="#FAF8F5" stroke-width="2.4"/>
+            `;
+            break;
+
+          case 'niche_whisper':
+            angle = 'ALCOVE 85MM';
+            scene = `
+              <rect x="20" y="14" width="240" height="128" fill="${sandLight}" opacity="0.5"/>
+              <path d="M80 142 V58 C80 28, 200 28, 200 58 V142 Z" fill="#FFFFFF" stroke="${sand}" stroke-width="2"/>
+              <path d="M140 32 L200 142 L200 58 C200 38, 174 30, 140 32 Z" fill="${ink}" opacity="0.1"/>
+              <circle cx="126" cy="76" r="12" fill="#1F2B44"/>
+              <path d="M108 142 C110 100, 126 92, 138 96 L138 142 Z" fill="#1F2B44"/>
+              <circle cx="152" cy="80" r="11.5" fill="#6B1D2F"/>
+              <path d="M140 142 L140 96 C152 92, 168 102, 172 142 Z" fill="#6B1D2F"/>
+            `;
+            break;
+
+          case 'baoli_back':
+            angle = 'OVERLOOK 35MM';
+            scene = `
+              <rect x="24" y="116" width="232" height="24" fill="${sandLight}" stroke="${sand}" stroke-width="1.5"/>
+              <path d="M40 116 L76 34 H204 L240 116" fill="none" stroke="${sand}" stroke-width="1.4"/>
+              <path d="M76 52 H204 M84 72 H196 M94 92 H186" stroke="${sand}" stroke-width="1" stroke-dasharray="4 3"/>
+              ${figure(126, 98, 0.94, '#1F2B44')}
+              ${figure(154, 100, 0.92, '#6B1D2F', { dress: true })}
+            `;
+            break;
+
+          case 'stair_drama':
+            angle = 'LOW ANGLE 35MM';
+            scene = `
+              <polygon points="18,142 110,20 170,20 262,142" fill="${sandLight}" stroke="${sand}" stroke-width="1.5"/>
+              <line x1="88" y1="50" x2="192" y2="50" stroke="${sand}" stroke-width="1.2"/>
+              <line x1="66" y1="80" x2="214" y2="80" stroke="${sand}" stroke-width="1.2"/>
+              <line x1="42" y1="112" x2="238" y2="112" stroke="${sand}" stroke-width="1.2"/>
+              <polygon points="18,142 110,20 142,20 82,142" fill="${ink}" opacity="0.08"/>
+              ${figure(128, 76, 0.82, '#1F2B44')}
+              ${figure(154, 88, 0.92, '#6B1D2F', { dress: true })}
+              <path d="M164 114 C178 122, 188 130, 198 136" stroke="#6B1D2F" stroke-width="2.5" fill="none"/>
+            `;
+            break;
+
+          case 'jacket_drape':
+            angle = '50MM CANDID';
+            scene = `
+              <path d="M36 140 V40 C36 22, 114 22, 114 40 V140 M166 140 V40 C166 22, 244 22, 244 40 V140" fill="none" stroke="${sand}" stroke-width="1.4"/>
+              ${figure(120, 108, 1.0, '#1F2B44', { lean: 5 })}
+              ${figure(154, 110, 0.98, '#6B1D2F', { dress: true })}
+              <path d="M138 84 Q154 74 170 86 L166 106 L142 106 Z" fill="#1F2B44" opacity="0.65" stroke="#1F2B44" stroke-width="1.2"/>
+            `;
+            break;
+
+          case 'arcade_gaze':
+            angle = 'EDITORIAL 85MM';
+            scene = `
+              <path d="M26 142 V36 C26 18, 86 18, 86 36 V142 M100 142 V44 C100 28, 148 28, 148 44 V142 M162 142 V54 C162 42, 198 42, 198 54 V142" fill="none" stroke="${sand}" stroke-width="1.6"/>
+              <circle cx="116" cy="70" r="12" fill="#1F2B44"/>
+              <path d="M98 142 L104 86 L128 86 L134 142 Z" fill="#1F2B44"/>
+              <circle cx="156" cy="74" r="11.5" fill="#6B1D2F"/>
+              <path d="M138 142 L144 90 L168 90 L174 142 Z" fill="#6B1D2F"/>
+              <circle cx="156" cy="96" r="2.5" fill="${gold}"/>
+            `;
+            break;
+
+          case 'picnic_flatlay':
+            angle = 'OVERHEAD 90°';
+            scene = `
+              <rect x="42" y="20" width="196" height="116" rx="6" fill="#F5EFE4" stroke="${sand}" stroke-width="1.6"/>
+              <line x1="42" y1="48" x2="238" y2="48" stroke="${sand}" stroke-width="0.7" opacity="0.6"/>
+              <line x1="42" y1="108" x2="238" y2="108" stroke="${sand}" stroke-width="0.7" opacity="0.6"/>
+              <circle cx="122" cy="76" r="11" fill="#464C54"/>
+              <path d="M72 64 L110 66 L110 88 L72 90 Z" fill="#464C54" opacity="0.82"/>
+              <circle cx="154" cy="78" r="11" fill="${rose}"/>
+              <path d="M166 66 L206 62 L206 94 L166 88 Z" fill="#463228" opacity="0.78"/>
+              <rect x="54" y="28" width="24" height="18" rx="3" fill="${gold}" opacity="0.55"/>
+              <rect x="196" y="102" width="24" height="16" rx="2" fill="${sage}" opacity="0.55"/>
+              <circle cx="176" cy="36" r="6" fill="#FFFFFF" stroke="${ink}" stroke-width="1.2"/>
+              <circle cx="192" cy="38" r="6" fill="#FFFFFF" stroke="${ink}" stroke-width="1.2"/>
+            `;
+            break;
+
+          case 'coffee_cheers':
+            angle = 'LOW SEATED 50MM';
+            scene = `
+              <path d="M104 62 Q140 24 176 62 Z" fill="${sandLight}" stroke="${sand}" stroke-width="1.2"/>
+              <rect x="96" y="62" width="88" height="22" fill="${sandLight}" stroke="${sand}" stroke-width="1"/>
+              <ellipse cx="140" cy="130" rx="92" ry="14" fill="#F5EFE4" stroke="${sand}" stroke-width="1.2"/>
+              <circle cx="106" cy="84" r="9.5" fill="#464C54"/>
+              <path d="M92 96 L120 96 L124 130 L88 130 Z" fill="#464C54" opacity="0.88"/>
+              <circle cx="174" cy="86" r="9.5" fill="#463228"/>
+              <path d="M160 98 L188 98 L192 130 L156 130 Z" fill="#463228" opacity="0.85"/>
+              <rect x="131" y="92" width="8" height="12" rx="1" fill="${gold}" transform="rotate(-12 135 98)"/>
+              <rect x="142" y="92" width="8" height="12" rx="1" fill="${gold}" transform="rotate(12 146 98)"/>
+            `;
+            break;
+
+          case 'book_laugh':
+            angle = 'INTIMATE 85MM';
+            scene = `
+              <ellipse cx="140" cy="134" rx="100" ry="12" fill="#E8EFE9"/>
+              <circle cx="116" cy="64" r="12" fill="#464C54"/>
+              <path d="M94 136 L102 80 L132 80 L138 136 Z" fill="#464C54" opacity="0.88"/>
+              <circle cx="148" cy="74" r="11.5" fill="#463228"/>
+              <path d="M134 136 L140 88 L174 88 L182 136 Z" fill="#463228" opacity="0.84"/>
+              <path d="M116 112 L140 104 L164 112 L164 128 L140 120 L116 128 Z" fill="#FFFFFF" stroke="${gold}" stroke-width="1.5"/>
+            `;
+            break;
+
+          case 'lawn_walk':
+            angle = '35MM WIDE';
+            scene = `
+              <circle cx="48" cy="40" r="24" fill="#E4ECE6" stroke="${sage}" stroke-width="1"/>
+              <circle cx="232" cy="44" r="26" fill="#E4ECE6" stroke="${sage}" stroke-width="1"/>
+              <line x1="16" y1="132" x2="264" y2="132" stroke="${sage}" stroke-width="1.4" opacity="0.5"/>
+              ${figure(122, 104, 0.88, '#464C54')}
+              ${figure(152, 106, 0.86, '#463228', { dress: true })}
+              <rect x="166" y="100" width="18" height="14" rx="2" fill="${gold}" opacity="0.7" stroke="${ink}" stroke-width="1"/>
+              <path d="M170 100 Q175 91 180 100" fill="none" stroke="${ink}" stroke-width="1"/>
+            `;
+            break;
+
+          case 'dome_picnic':
+            angle = 'ENVIRONMENTAL 35MM';
+            scene = `
+              <path d="M150 64 Q194 18 238 64 Z" fill="${sandLight}" stroke="${sand}" stroke-width="1.5"/>
+              <rect x="142" y="64" width="104" height="34" fill="${sandLight}" stroke="${sand}" stroke-width="1.2"/>
+              <path d="M180 98 V78 C180 70, 208 70, 208 78 V98" fill="#FFFFFF" stroke="${sand}" stroke-width="1"/>
+              <polygon points="28,136 164,136 144,110 48,110" fill="#F5EFE4" stroke="${sand}" stroke-width="1.4"/>
+              <circle cx="78" cy="94" r="7.5" fill="#464C54"/>
+              <path d="M70 104 L88 104 L90 124 L68 124 Z" fill="#464C54"/>
+              <circle cx="106" cy="96" r="7.5" fill="#463228"/>
+              <path d="M98 106 L116 106 L120 124 L94 124 Z" fill="#463228"/>
+              <rect x="122" y="110" width="16" height="11" rx="2" fill="${gold}" opacity="0.7"/>
+            `;
+            break;
+
+          case 'blanket_wrap':
+            angle = 'COZY 50MM';
+            scene = `
+              <circle cx="128" cy="56" r="10.5" fill="#464C54"/>
+              <circle cx="152" cy="60" r="10" fill="#463228"/>
+              <path d="M100 76 Q140 64 180 76 L188 136 L92 136 Z" fill="${roseSoft}" stroke="${rose}" stroke-width="1.6"/>
+              <path d="M104 94 H176 M98 112 H182" stroke="${rose}" stroke-width="1" opacity="0.45"/>
+            `;
+            break;
+
+          case 'nose_scrunch':
+            angle = 'CLOSE-UP 85MM';
+            scene = `
+              <circle cx="220" cy="34" r="16" fill="${gold}" opacity="0.22"/>
+              <circle cx="118" cy="76" r="22" fill="#464C54" opacity="0.88"/>
+              <circle cx="164" cy="78" r="21" fill="#463228" opacity="0.88"/>
+              <path d="M92 142 C96 106, 134 102, 144 142 Z" fill="#464C54" opacity="0.7"/>
+              <path d="M138 142 C148 104, 184 106, 190 142 Z" fill="#463228" opacity="0.7"/>
+              <path d="M138 74 L144 74" stroke="${gold}" stroke-width="2" stroke-linecap="round"/>
+            `;
+            break;
+
+          case 'grass_spin':
+            angle = 'ACTION 50MM';
+            scene = `
+              <line x1="20" y1="136" x2="260" y2="136" stroke="${sage}" stroke-width="1.3" opacity="0.5"/>
+              <path d="M84 96 A56 16 0 1 1 196 96" fill="none" stroke="${gold}" stroke-width="1.3" stroke-dasharray="4 3"/>
+              ${figure(132, 102, 0.94, '#464C54')}
+              ${figure(154, 86, 0.88, '#463228', { dress: true, lean: 14 })}
+            `;
+            break;
+
+          case 'mural_twirl':
+            angle = 'WIDE 35MM';
+            scene = `
+              <rect x="22" y="16" width="236" height="118" fill="${sandLight}" opacity="0.55" stroke="${sand}" stroke-width="1.2"/>
+              <circle cx="64" cy="54" r="22" fill="${roseSoft}" opacity="0.85"/>
+              <circle cx="212" cy="56" r="26" fill="#DCE9E2" opacity="0.85"/>
+              <path d="M40 110 Q90 62 140 94 T240 82" fill="none" stroke="${gold}" stroke-width="1.5" opacity="0.6"/>
+              ${figure(108, 106, 0.9, '#4A543B')}
+              <g transform="translate(158, 106) scale(0.95)">
+                <circle cx="0" cy="-34" r="6.5" fill="#232226"/>
+                <path d="M-7 -24 C-16 -2, -28 14, -32 26 L32 26 C26 12, 14 -2, 7 -24 Z" fill="#232226" opacity="0.86"/>
+                <path d="M-24 20 Q0 30 24 20" fill="none" stroke="${rose}" stroke-width="1.6"/>
+              </g>
+            `;
+            break;
+
+          case 'street_walk':
+            angle = 'STREET 50MM';
+            scene = `
+              <polygon points="24,142 120,70 160,70 256,142" fill="${sandLight}" opacity="0.6"/>
+              <line x1="24" y1="142" x2="120" y2="70" stroke="${sand}" stroke-width="1.2"/>
+              <line x1="256" y1="142" x2="160" y2="70" stroke="${sand}" stroke-width="1.2"/>
+              <rect x="20" y="24" width="64" height="86" fill="#F2ECE2" stroke="${sand}" stroke-width="1"/>
+              <rect x="196" y="24" width="64" height="86" fill="#E6EFEA" stroke="${sand}" stroke-width="1"/>
+              ${figure(124, 108, 0.92, '#4A543B')}
+              ${figure(152, 110, 0.9, '#232226', { dress: true })}
+            `;
+            break;
+
+          case 'pastel_lean':
+            angle = 'EDITORIAL 85MM';
+            scene = `
+              <rect x="34" y="16" width="212" height="124" fill="#F5ECE8" stroke="${sand}" stroke-width="1.3"/>
+              <path d="M180 16 C188 54, 212 72, 246 86" fill="none" stroke="${sage}" stroke-width="1.5" opacity="0.5"/>
+              <circle cx="118" cy="66" r="12" fill="#4A543B"/>
+              <path d="M100 140 L106 82 L130 82 L136 140 Z" fill="#E8DFD0" stroke="#4A543B" stroke-width="1.2"/>
+              <circle cx="158" cy="70" r="11.5" fill="#232226"/>
+              <path d="M140 140 L146 86 L170 86 L176 140 Z" fill="#232226" opacity="0.88"/>
+              <line x1="144" y1="108" x2="172" y2="108" stroke="${rose}" stroke-width="2.5"/>
+            `;
+            break;
+
+          case 'lead_away':
+            angle = 'FOLLOW-ME 50MM';
+            scene = `
+              <line x1="24" y1="140" x2="102" y2="50" stroke="${sand}" stroke-width="1.3"/>
+              <line x1="256" y1="140" x2="178" y2="50" stroke="${sand}" stroke-width="1.3"/>
+              ${figure(116, 112, 0.96, '#4A543B')}
+              ${figure(162, 96, 0.82, '#232226', { dress: true })}
+              <path d="M124 94 C138 92, 146 88, 156 84" stroke="${rose}" stroke-width="2" fill="none"/>
+            `;
+            break;
+
+          case 'organza_glow':
+            angle = 'RIM-LIT 85MM';
+            scene = `
+              <circle cx="142" cy="68" r="42" fill="${gold}" opacity="0.22"/>
+              <circle cx="142" cy="68" r="24" fill="${gold}" opacity="0.25"/>
+              <circle cx="118" cy="72" r="13" fill="#4A543B"/>
+              <path d="M96 142 L104 90 L132 90 L136 142 Z" fill="#E8DFD0" stroke="#4A543B" stroke-width="1.3"/>
+              <circle cx="160" cy="74" r="12.5" fill="#232226"/>
+              <path d="M142 142 L146 92 L176 92 L182 142 Z" fill="#232226" opacity="0.72" stroke="${gold}" stroke-width="1.8"/>
+            `;
+            break;
+
+          case 'wall_peek':
+            angle = 'CORNER 50MM';
+            scene = `
+              <rect x="24" y="16" width="114" height="126" fill="#F2E4E6" stroke="${sand}" stroke-width="1.5"/>
+              <line x1="138" y1="16" x2="138" y2="142" stroke="${ink}" stroke-width="2" opacity="0.35"/>
+              <circle cx="152" cy="64" r="11" fill="#4A543B"/>
+              <path d="M138 80 L166 80 L164 110 L138 110 Z" fill="#E8DFD0" stroke="#4A543B" stroke-width="1.2"/>
+              <circle cx="156" cy="96" r="10.5" fill="#232226"/>
+              <path d="M138 110 L168 110 L170 142 L138 142 Z" fill="#232226" opacity="0.86"/>
+            `;
+            break;
+
+          case 'hoodie_reveal':
+            angle = 'TYPOGRAPHY 50MM';
+            scene = `
+              <polygon points="134,116 138,24 142,24 146,116" fill="${sand}" opacity="0.85"/>
+              <rect x="52" y="54" width="66" height="84" rx="10" fill="#1C2942"/>
+              <circle cx="85" cy="40" r="11" fill="#1C2942"/>
+              <text x="85" y="84" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="#F3ECE0">KALESHI</text>
+              <text x="85" y="95" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="#F3ECE0">AURAT</text>
+              <rect x="162" y="50" width="66" height="88" rx="10" fill="#1C2942"/>
+              <circle cx="195" cy="36" r="11.5" fill="#1C2942"/>
+              <text x="195" y="82" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="#F3ECE0">CALM</text>
+              <text x="195" y="93" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="#F3ECE0">AADMI</text>
+            `;
+            break;
+
+          case 'qutub_frame':
+            angle = 'GOLDEN HOUR 35MM';
+            scene = `
+              <rect x="20" y="16" width="240" height="126" fill="#FBF2E6" opacity="0.6"/>
+              <path d="M40 142 V64 C40 24, 240 24, 240 64 V142" fill="#FFFFFF" stroke="${sand}" stroke-width="2.4"/>
+              <circle cx="140" cy="96" r="28" fill="${gold}" opacity="0.28"/>
+              <polygon points="135,118 138,38 142,38 145,118" fill="${rose}" opacity="0.85"/>
+              ${figure(108, 114, 0.86, '#1C2942')}
+              ${figure(172, 116, 0.84, '#1C2942')}
+            `;
+            break;
+
+          case 'fake_scold':
+            angle = 'PLAYFUL 85MM';
+            scene = `
+              <circle cx="108" cy="68" r="13" fill="#1C2942"/>
+              <path d="M88 140 L94 84 L122 84 L128 140 Z" fill="#1C2942"/>
+              <path d="M122 92 L144 82" stroke="#1C2942" stroke-width="3" stroke-linecap="round"/>
+              <path d="M132 52 L140 46 M136 58 L146 56" stroke="${rose}" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="172" cy="68" r="13.5" fill="#1C2942"/>
+              <path d="M150 140 L156 84 L188 84 L194 140 Z" fill="#1C2942"/>
+              <path d="M168 106 L172 94 L176 106" fill="none" stroke="#F3ECE0" stroke-width="2" stroke-linecap="round"/>
+            `;
+            break;
+
+          case 'hoods_sunset':
+            angle = 'SILHOUETTE 35MM';
+            scene = `
+              <rect x="16" y="16" width="248" height="124" rx="4" fill="#F9E7DB" opacity="0.7"/>
+              <circle cx="140" cy="96" r="34" fill="${gold}" opacity="0.4"/>
+              <line x1="16" y1="128" x2="264" y2="128" stroke="${ink}" stroke-width="1.5" opacity="0.4"/>
+              ${figure(128, 108, 0.94, '#1C2942', { hood: true })}
+              ${figure(152, 110, 0.92, '#1C2942', { hood: true })}
+            `;
+            break;
+
+          case 'dusk_piggyback':
+            angle = 'MOVEMENT 50MM';
+            scene = `
+              <line x1="20" y1="136" x2="260" y2="136" stroke="${sand}" stroke-width="1.8"/>
+              <path d="M56 136 L112 96 H168 L224 136" fill="none" stroke="${sand}" stroke-width="1.2"/>
+              ${figure(138, 106, 0.96, '#1C2942')}
+              <g transform="translate(128, 72) rotate(-14)">
+                <circle cx="0" cy="-14" r="6.5" fill="#1C2942"/>
+                <rect x="-8" y="-6" width="16" height="22" rx="4" fill="#1C2942"/>
+                <line x1="-2" y1="16" x2="-16" y2="26" stroke="#96B0CA" stroke-width="3.5" stroke-linecap="round"/>
+              </g>
+            `;
+            break;
+
+          case 'ruin_wall':
+            angle = 'DUSK 50MM';
+            scene = `
+              <rect x="34" y="96" width="212" height="22" rx="2" fill="${sandLight}" stroke="${sand}" stroke-width="1.6"/>
+              <line x1="86" y1="96" x2="86" y2="118" stroke="${sand}" stroke-width="1"/>
+              <line x1="154" y1="96" x2="154" y2="118" stroke="${sand}" stroke-width="1"/>
+              <line x1="204" y1="96" x2="204" y2="118" stroke="${sand}" stroke-width="1"/>
+              <circle cx="122" cy="58" r="9.5" fill="#1C2942"/>
+              <rect x="112" y="70" width="20" height="28" rx="4" fill="#1C2942"/>
+              <line x1="118" y1="98" x2="118" y2="128" stroke="#B6A999" stroke-width="4" stroke-linecap="round"/>
+              <line x1="126" y1="98" x2="126" y2="126" stroke="#B6A999" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="154" cy="61" r="9" fill="#1C2942"/>
+              <rect x="144" y="72" width="20" height="26" rx="4" fill="#1C2942"/>
+              <line x1="150" y1="98" x2="150" y2="126" stroke="#96B0CA" stroke-width="4" stroke-linecap="round"/>
+              <line x1="158" y1="98" x2="158" y2="124" stroke="#96B0CA" stroke-width="4" stroke-linecap="round"/>
+            `;
+            break;
+
+          case 'bluehour_hug':
+          default:
+            angle = 'BLUE HOUR 85MM';
+            scene = `
+              <rect x="16" y="16" width="248" height="124" rx="4" fill="#E3E9F0" opacity="0.72"/>
+              <circle cx="132" cy="68" r="14" fill="#1C2942"/>
+              <circle cx="150" cy="72" r="13.5" fill="#2A3B5C"/>
+              <path d="M104 140 C106 96, 132 88, 142 92 C154 88, 178 98, 180 140 Z" fill="#1C2942"/>
+              <path d="M114 114 Q142 100 168 116" fill="none" stroke="#F3ECE0" stroke-width="2" opacity="0.6"/>
+            `;
+            break;
+        }
+
+        return `
+          <svg viewBox="0 0 280 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Framing diagram for shot ${pose.id}: ${pose.title} (${pose.lens})">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="${sage}" />
+              </marker>
+            </defs>
+            ${scene}
+            ${frameChrome(angle)}
+          </svg>
+        `;
+      }
+
+      /* =======================================================================
+         3. STATE MANAGEMENT (LOCALSTORAGE + URL QUERY PARAMS)
+         ======================================================================= */
+      const state = {
+        activeTab: 'schedule',
+        completedPoses: new Set(),
+        packedItems: new Set(),
+        locationFilter: 'all',
+        poseSearch: '',
+        hideCompleted: false,
+        packFilter: 'all',
+        loadedFromUrl: false
+      };
+
+      function loadState() {
+        // 1. Check localStorage first
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.poses)) {
+              parsed.poses.forEach((id) => {
+                if (ALL_POSE_IDS.includes(id)) state.completedPoses.add(id);
+              });
+            }
+            if (Array.isArray(parsed.pack)) {
+              parsed.pack.forEach((id) => {
+                if (ALL_PACK_IDS.includes(id)) state.packedItems.add(id);
+              });
+            }
+            if (['schedule', 'poses', 'packing'].includes(parsed.activeTab)) {
+              state.activeTab = parsed.activeTab;
+            }
+          }
+        } catch (_err) {
+          // Ignore corrupted storage
+        }
+
+        // 2. Check URL query params (?poses=...&pack=...) — takes precedence for shared links
+        const params = new URLSearchParams(window.location.search);
+        const hasPosesParam = params.has('poses');
+        const hasPackParam = params.has('pack');
+        if (hasPosesParam || hasPackParam) {
+          state.completedPoses.clear();
+          state.packedItems.clear();
+          if (hasPosesParam) {
+            params.get('poses').split(',').map((s) => s.trim()).filter(Boolean).forEach((id) => {
+              if (ALL_POSE_IDS.includes(id)) state.completedPoses.add(id);
+            });
+          }
+          if (hasPackParam) {
+            params.get('pack').split(',').map((s) => s.trim()).filter(Boolean).forEach((id) => {
+              if (ALL_PACK_IDS.includes(id)) state.packedItems.add(id);
+            });
+          }
+          state.loadedFromUrl = true;
+          saveState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            poses: [...state.completedPoses].sort(),
+            pack: [...state.packedItems].sort(),
+            activeTab: state.activeTab
+          }));
+        } catch (_err) {
+          // Storage unavailable
+        }
+      }
+
+      function buildShareUrl() {
+        const url = new URL(window.location.href);
+        url.search = '';
+        url.hash = '';
+        const posesVal = [...state.completedPoses].sort().join(',');
+        const packVal = [...state.packedItems].sort().join(',');
+        url.searchParams.set('poses', posesVal);
+        url.searchParams.set('pack', packVal);
+        return url.toString();
+      }
+
+      /* =======================================================================
+         4. RENDERERS
+         ======================================================================= */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderTimeline() {
+        const container = document.getElementById('timelineContainer');
+        const pieces = [];
+
+        LOCATIONS.forEach((loc) => {
+          const stopPoses = POSES.filter((p) => p.loc === loc.id);
+          const doneInStop = stopPoses.filter((p) => state.completedPoses.has(p.id)).length;
+
+          const swatchesHtml = (list) => list.map((hex) =>
+            `<span class="swatch" style="background:${hex};" title="${hex}"></span>`
+          ).join('');
+
+          pieces.push(`
+            <article class="stop-card" id="stop-${loc.num}">
+              <div class="stop-hero">
+                <div class="stop-media">
+                  <img
+                    src="${loc.image}"
+                    alt="${escapeHtml(loc.imageAlt)}"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    onerror="this.parentElement.classList.add('is-broken'); this.style.display='none';"
+                  />
+                  <div class="img-fallback">${escapeHtml(loc.shortName)}</div>
+                  <div class="stop-media-scrim">
+                    <span class="stop-media-caption">${escapeHtml(loc.imageCaption)}</span>
+                  </div>
+                </div>
+
+                <div class="stop-header-body">
+                  <div>
+                    <div class="stop-meta-line">
+                      <span class="stop-index tabular-nums">Stop ${loc.num}</span>
+                      <span class="stop-time tabular-nums">${escapeHtml(loc.time)}</span>
+                      <span>${escapeHtml(loc.entryNote)}</span>
+                    </div>
+                    <h3 class="stop-title">${escapeHtml(loc.title)}</h3>
+                    <p class="stop-subtitle">${escapeHtml(loc.outfitLabel)}</p>
+                  </div>
+
+                  <p class="stop-visual-notes"><strong>Location Visual Inspo:</strong> ${escapeHtml(loc.visualInspo)}</p>
+
+                  ${loc.propsSetup ? `<div class="stop-props-line"><strong>Props &amp; Setup:</strong> ${escapeHtml(loc.propsSetup)}</div>` : ''}
+
+                  <div class="stop-action-row">
+                    <a href="${loc.pinterestUrl}" target="_blank" rel="noopener noreferrer" class="btn-pinterest">
+                      Open ${escapeHtml(loc.shortName)} Inspo on Pinterest ↗
+                    </a>
+                    <button type="button" class="btn-jump-poses" data-jump-loc="${loc.id}">
+                      View ${stopPoses.length} Poses (<span class="tabular-nums">${doneInStop}/${stopPoses.length}</span>) →
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="stop-details">
+                <div class="stop-col">
+                  <div class="col-heading">
+                    <h4>Outfit ${loc.num} Styling</h4>
+                    <span>${loc.num === 1 ? 'Worn from home' : 'Coordinated look'}</span>
+                  </div>
+                  <div class="outfit-block">
+                    <div class="outfit-person">
+                      <div class="person-header">
+                        <span class="person-name">Irya</span>
+                        <span class="swatch-row" aria-hidden="true">${swatchesHtml(loc.irya.swatches)}</span>
+                      </div>
+                      <p class="outfit-desc">${escapeHtml(loc.irya.text)}</p>
+                    </div>
+                    <div class="outfit-person">
+                      <div class="person-header">
+                        <span class="person-name">Astitva</span>
+                        <span class="swatch-row" aria-hidden="true">${swatchesHtml(loc.astitva.swatches)}</span>
+                      </div>
+                      <p class="outfit-desc">${escapeHtml(loc.astitva.text)}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stop-col">
+                  <div class="col-heading">
+                    <h4>Vetted Safe &amp; Spacious Changing Stop</h4>
+                    <span>${escapeHtml(loc.changingAfter)}</span>
+                  </div>
+                  <div class="changing-stack">
+                    <div class="changing-safe">
+                      <div class="callout-label">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        Recommended Safe Changing Option
+                      </div>
+                      <p class="callout-body">${escapeHtml(loc.changingRecommended)}</p>
+                    </div>
+                    ${loc.changingSkip ? `
+                      <div class="changing-skip">
+                        <div class="callout-label">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                          Skip These Washrooms
+                        </div>
+                        <p class="callout-body">${escapeHtml(loc.changingSkip)}</p>
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+            </article>
+          `);
+
+          // Insert Midday Break cleanly after Stop 2
+          if (loc.num === 2) {
+            pieces.push(`
+              <aside class="interlude-card" id="midday-break">
+                <div class="interlude-main">
+                  <div class="stop-meta-line">
+                    <span class="stop-time tabular-nums">11:00 AM – 01:15 PM</span>
+                    <span>Midday Break · Lunch, Rest &amp; Warm-Up</span>
+                  </div>
+                  <h3>Khan Market / Mehar Chand Market Pause</h3>
+                  <p>Unhurried sit-down lunch break to recharge and stay warm during the crisp mid-December afternoon. Change smoothly into <strong>Outfit 3</strong> (striped knit maxi &amp; charcoal wool overshirt) in a clean sit-down café restroom before walking over to Lodhi Garden Bara Gumbad Lawns.</p>
+                </div>
+                <div class="interlude-temp">
+                  <div class="temp-val tabular-nums">10°C – 16°C</div>
+                  <div class="temp-sub">Mid-December Delhi Afternoon</div>
+                </div>
+              </aside>
+            `);
+          }
+        });
+
+        container.innerHTML = pieces.join('');
+      }
+
+      function renderLocationFilterButtons() {
+        const wrap = document.getElementById('locationFilters');
+        const allCount = POSES.length;
+        const buttons = [
+          `<button type="button" class="filter-btn ${state.locationFilter === 'all' ? 'active' : ''}" data-loc-filter="all">All (<span class="tabular-nums">${allCount}</span>)</button>`
+        ];
+
+        LOCATIONS.forEach((loc) => {
+          const count = POSES.filter((p) => p.loc === loc.id).length;
+          buttons.push(
+            `<button type="button" class="filter-btn ${state.locationFilter === loc.id ? 'active' : ''}" data-loc-filter="${loc.id}">${escapeHtml(loc.filterLabel)} (<span class="tabular-nums">${count}</span>)</button>`
+          );
+        });
+
+        wrap.innerHTML = buttons.join('');
+      }
+
+      function renderPosesBoard() {
+        const container = document.getElementById('poseGroupsContainer');
+        const query = state.poseSearch.trim().toLowerCase();
+
+        const visibleLocations = state.locationFilter === 'all'
+          ? LOCATIONS
+          : LOCATIONS.filter((l) => l.id === state.locationFilter);
+
+        let totalVisible = 0;
+        const groupHtml = [];
+
+        visibleLocations.forEach((loc) => {
+          const locPoses = POSES.filter((p) => p.loc === loc.id);
+          const locCompleted = locPoses.filter((p) => state.completedPoses.has(p.id)).length;
+
+          const filtered = locPoses.filter((pose) => {
+            if (state.hideCompleted && state.completedPoses.has(pose.id)) return false;
+            if (!query) return true;
+            const hay = `${pose.id} #${pose.id} ${pose.title} ${pose.lens} ${pose.notes} ${loc.title} ${loc.shortName} ${loc.outfitLabel}`.toLowerCase();
+            return hay.includes(query);
+          });
+
+          if (filtered.length === 0) return;
+          totalVisible += filtered.length;
+
+          const cardsHtml = filtered.map((pose) => {
+            const isDone = state.completedPoses.has(pose.id);
+            const pinUrl = `https://www.pinterest.com/search/pins/?q=${encodeURIComponent(pose.q)}`;
+            return `
+              <article class="pose-card ${isDone ? 'is-done' : ''}" data-pose-card="${pose.id}">
+                <div class="pose-card-top">
+                  <label class="pose-check-label">
+                    <input type="checkbox" class="custom-checkbox" data-pose-id="${pose.id}" ${isDone ? 'checked' : ''} aria-label="Mark shot #${pose.id} ${escapeHtml(pose.title)} completed" />
+                    <div class="pose-title-group">
+                      <div class="pose-kicker">
+                        <span class="pose-num tabular-nums">#${pose.id}</span>
+                        <span aria-hidden="true">·</span>
+                        <span class="pose-lens">${escapeHtml(pose.lens)}</span>
+                      </div>
+                      <h4 class="pose-title">${escapeHtml(pose.title)}</h4>
+                    </div>
+                  </label>
+                </div>
+
+                <div class="pose-diagram">
+                  ${renderPoseDiagram(pose)}
+                </div>
+
+                <p class="pose-notes">${escapeHtml(pose.notes)}</p>
+
+                <div class="pose-footer">
+                  <a href="${pinUrl}" target="_blank" rel="noopener noreferrer" class="pose-pinterest-link">
+                    Open Pose Inspo on Pinterest ↗
+                  </a>
+                  ${isDone ? '<span class="pose-status-text">Captured</span>' : ''}
+                </div>
+              </article>
+            `;
+          }).join('');
+
+          groupHtml.push(`
+            <div class="pose-group">
+              <div class="location-banner">
+                <div class="banner-photo">
+                  <img
+                    src="${loc.image}"
+                    alt="${escapeHtml(loc.imageAlt)}"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    onerror="this.parentElement.classList.add('is-broken'); this.style.display='none';"
+                  />
+                  <div class="img-fallback">${escapeHtml(loc.shortName)}</div>
+                </div>
+                <div class="banner-body">
+                  <div class="banner-copy">
+                    <div class="banner-meta">
+                      <span class="gold tabular-nums">Stop ${loc.num} · ${escapeHtml(loc.time)}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>${escapeHtml(loc.outfitLabel)}</span>
+                    </div>
+                    <h3>${escapeHtml(loc.title)}</h3>
+                    <p class="banner-tip"><strong>Lighting &amp; Framing Tip:</strong> ${escapeHtml(loc.lightingTip)}</p>
+                  </div>
+                  <div class="banner-actions">
+                    <span class="group-progress tabular-nums">${locCompleted} / ${locPoses.length} completed</span>
+                    <a href="${loc.pinterestUrl}" target="_blank" rel="noopener noreferrer" class="btn-pinterest">
+                      View ${escapeHtml(loc.shortName)} Location Inspo on Pinterest ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pose-grid">
+                ${cardsHtml}
+              </div>
+            </div>
+          `);
+        });
+
+        document.getElementById('poseResultsCount').textContent = `Showing ${totalVisible} of ${POSES.length} poses`;
+
+        if (groupHtml.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <h3>No poses match your current filter</h3>
+              <p>Try clearing your search keyword or turning off "Hide Completed" to see all 35 planned shots.</p>
+              <button type="button" class="btn btn-secondary" id="clearPoseFiltersBtn">Clear Pose Filters</button>
+            </div>
+          `;
+        } else {
+          container.innerHTML = groupHtml.join('');
+        }
+      }
+
+      function renderPackingBoard() {
+        const grid = document.getElementById('packingGrid');
+        const cards = PACKING_CATEGORIES.map((cat) => {
+          const packedInCat = cat.items.filter((i) => state.packedItems.has(i.id)).length;
+          const pct = Math.round((packedInCat / cat.items.length) * 100);
+
+          const filteredItems = cat.items.filter((item) => {
+            const isPacked = state.packedItems.has(item.id);
+            if (state.packFilter === 'remaining') return !isPacked;
+            if (state.packFilter === 'packed') return isPacked;
+            return true;
+          });
+
+          const listHtml = filteredItems.length > 0
+            ? filteredItems.map((item) => {
+                const isPacked = state.packedItems.has(item.id);
+                return `
+                  <li class="pack-item ${isPacked ? 'is-packed' : ''}">
+                    <label>
+                      <input type="checkbox" class="custom-checkbox" data-pack-id="${item.id}" ${isPacked ? 'checked' : ''} />
+                      <span class="pack-item-text">
+                        ${escapeHtml(item.text)}
+                        <span class="pack-item-tag">${escapeHtml(item.note)}</span>
+                      </span>
+                    </label>
+                  </li>
+                `;
+              }).join('')
+            : `<li class="pack-item" style="padding: 16px 4px; font-size: 13.5px; color: var(--text-muted);">${state.packFilter === 'remaining' ? 'Everything in this category is packed.' : 'No items checked yet in this category.'}</li>`;
+
+          return `
+            <section class="pack-card">
+              <div class="pack-card-head">
+                <div>
+                  <h3>${escapeHtml(cat.title)}</h3>
+                  <p style="font-size: 13px; color: var(--text-secondary); margin-top: 3px;">${escapeHtml(cat.subtitle)}</p>
+                </div>
+                <span class="pack-cat-count tabular-nums">${packedInCat} / ${cat.items.length}</span>
+              </div>
+              <div class="cat-progress-track" aria-hidden="true">
+                <div class="cat-progress-fill" style="width: ${pct}%;"></div>
+              </div>
+              <ul class="pack-list">${listHtml}</ul>
+            </section>
+          `;
+        });
+
+        grid.innerHTML = cards.join('');
+      }
+
+      function updateProgressCounters() {
+        const posesDone = state.completedPoses.size;
+        const posesTotal = POSES.length;
+        const posesPct = Math.round((posesDone / posesTotal) * 100);
+
+        const packDone = state.packedItems.size;
+        const packTotal = ALL_PACK_IDS.length;
+        const packPct = Math.round((packDone / packTotal) * 100);
+
+        document.getElementById('headerPoseCount').textContent = `${posesDone} / ${posesTotal}`;
+        document.getElementById('headerPoseFill').style.width = `${posesPct}%`;
+        document.getElementById('mobilePoseCount').textContent = `${posesDone} / ${posesTotal}`;
+        document.getElementById('posesBoardSummary').textContent = `${posesDone} of ${posesTotal} shots completed (${posesPct}%)`;
+
+        document.getElementById('headerPackCount').textContent = `${packDone} / ${packTotal}`;
+        document.getElementById('headerPackFill').style.width = `${packPct}%`;
+        document.getElementById('mobilePackCount').textContent = `${packDone} / ${packTotal}`;
+        document.getElementById('packBoardSummary').textContent = `${packDone} of ${packTotal} items packed`;
+        document.getElementById('packPercentLabel').textContent = `${packPct}% ready (${packDone}/${packTotal})`;
+        document.getElementById('packOverallFill').style.width = `${packPct}%`;
+      }
+
+      function setActiveTab(tabName, scrollTop = false) {
+        state.activeTab = tabName;
+        saveState();
+
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.setAttribute('aria-selected', btn.dataset.tab === tabName ? 'true' : 'false');
+        });
+        document.querySelectorAll('.tab-panel').forEach((panel) => {
+          panel.classList.toggle('active', panel.id === `panel-${tabName}`);
+        });
+
+        if (scrollTop) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+      }
+
+      /* =======================================================================
+         5. EVENT HANDLERS
+         ======================================================================= */
+      function bindEvents() {
+        // Tab switching
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+        });
+
+        // Jump from Schedule Stop -> Filtered Pose Board
+        document.getElementById('timelineContainer').addEventListener('click', (e) => {
+          const jumpBtn = e.target.closest('[data-jump-loc]');
+          if (!jumpBtn) return;
+          state.locationFilter = jumpBtn.dataset.jumpLoc;
+          renderLocationFilterButtons();
+          renderPosesBoard();
+          setActiveTab('poses', true);
+        });
+
+        // Location filter pills
+        document.getElementById('locationFilters').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-loc-filter]');
+          if (!btn) return;
+          state.locationFilter = btn.dataset.locFilter;
+          renderLocationFilterButtons();
+          renderPosesBoard();
+        });
+
+        // Pose keyword search
+        const searchInput = document.getElementById('poseSearchInput');
+        const searchClear = document.getElementById('poseSearchClear');
+        searchInput.addEventListener('input', () => {
+          state.poseSearch = searchInput.value;
+          searchClear.classList.toggle('visible', searchInput.value.length > 0);
+          renderPosesBoard();
+        });
+        searchClear.addEventListener('click', () => {
+          searchInput.value = '';
+          state.poseSearch = '';
+          searchClear.classList.remove('visible');
+          renderPosesBoard();
+          searchInput.focus();
+        });
+
+        // Hide Completed toggle
+        document.getElementById('hideCompletedToggle').addEventListener('change', (e) => {
+          state.hideCompleted = e.target.checked;
+          renderPosesBoard();
+        });
+
+        // Pose checkboxes + empty-state clear button
+        document.getElementById('poseGroupsContainer').addEventListener('change', (e) => {
+          const cb = e.target.closest('[data-pose-id]');
+          if (!cb) return;
+          const id = cb.dataset.poseId;
+          if (cb.checked) state.completedPoses.add(id);
+          else state.completedPoses.delete(id);
+          saveState();
+          updateProgressCounters();
+          renderTimeline();
+          renderPosesBoard();
+        });
+
+        document.getElementById('poseGroupsContainer').addEventListener('click', (e) => {
+          if (e.target.id === 'clearPoseFiltersBtn') {
+            state.locationFilter = 'all';
+            state.poseSearch = '';
+            state.hideCompleted = false;
+            searchInput.value = '';
+            searchClear.classList.remove('visible');
+            document.getElementById('hideCompletedToggle').checked = false;
+            renderLocationFilterButtons();
+            renderPosesBoard();
+          }
+        });
+
+        // Packing filter buttons
+        document.querySelectorAll('[data-pack-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.packFilter = btn.dataset.packFilter;
+            document.querySelectorAll('[data-pack-filter]').forEach((b) => {
+              b.classList.toggle('active', b === btn);
+            });
+            renderPackingBoard();
+          });
+        });
+
+        // Packing checkboxes
+        document.getElementById('packingGrid').addEventListener('change', (e) => {
+          const cb = e.target.closest('[data-pack-id]');
+          if (!cb) return;
+          const id = cb.dataset.packId;
+          if (cb.checked) state.packedItems.add(id);
+          else state.packedItems.delete(id);
+          saveState();
+          updateProgressCounters();
+          renderPackingBoard();
+        });
+
+        // Share / Copy Progress Link
+        document.getElementById('shareProgressBtn').addEventListener('click', async () => {
+          const shareUrl = buildShareUrl();
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(shareUrl);
+            } else {
+              throw new Error('Clipboard API unavailable');
+            }
+            showToast(`Progress link copied (${state.completedPoses.size}/35 poses, ${state.packedItems.size}/24 packed)`);
+          } catch (_err) {
+            const ta = document.createElement('textarea');
+            ta.value = shareUrl;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand('copy');
+              showToast(`Progress link copied (${state.completedPoses.size}/35 poses, ${state.packedItems.size}/24 packed)`);
+            } catch (_e2) {
+              showToast('Updated URL in address bar — copy it to share progress');
+              window.history.replaceState({}, '', shareUrl);
+            }
+            document.body.removeChild(ta);
+          }
+        });
+
+        // Print / Save PDF
+        document.getElementById('printBtn').addEventListener('click', () => {
+          window.print();
+        });
+
+        // Reset Confirmation Modal
+        const modal = document.getElementById('resetModal');
+        const closeModal = () => modal.classList.remove('open');
+
+        document.getElementById('resetBtn').addEventListener('click', () => {
+          modal.classList.add('open');
+          document.getElementById('cancelResetBtn').focus();
+        });
+        document.getElementById('cancelResetBtn').addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+        });
+
+        document.getElementById('confirmResetBtn').addEventListener('click', () => {
+          state.completedPoses.clear();
+          state.packedItems.clear();
+          saveState();
+          if (window.location.search) {
+            const cleanUrl = new URL(window.location.href);
+            cleanUrl.search = '';
+            window.history.replaceState({}, '', cleanUrl.toString());
+          }
+          document.getElementById('syncBanner').hidden = true;
+          updateProgressCounters();
+          renderTimeline();
+          renderPosesBoard();
+          renderPackingBoard();
+          closeModal();
+          showToast('All pose and packing checkboxes have been reset');
+        });
+
+        // Sync Banner dismiss
+        document.getElementById('dismissSyncBanner').addEventListener('click', () => {
+          document.getElementById('syncBanner').hidden = true;
+        });
+      }
+
+      /* =======================================================================
+         6. BOOTSTRAP
+         ======================================================================= */
+      loadState();
+      if (state.loadedFromUrl) {
+        document.getElementById('syncBanner').hidden = false;
+      }
+      renderTimeline();
+      renderLocationFilterButtons();
+      renderPosesBoard();
+      renderPackingBoard();
+      updateProgressCounters();
+      setActiveTab(state.activeTab);
+      bindEvents();
+    })();
+  </script>
+</body>
+</html>
