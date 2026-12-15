@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Delhi NCR Pre-Wedding Shoot Planner &amp; Shot-List Dashboard — Astitva &amp; Irya</title>
   <meta name="description" content="Interactive pre-wedding shoot planner, 5-location chronological schedule with vetted changing stops, 35-shot pose &amp; inspo board with custom framing diagrams, and 24-item packing checklist for Astitva Gupta &amp; Irya in New Delhi (December 2026)." />
   <meta property="og:title" content="Delhi NCR Pre-Wedding Shoot Planner &amp; Shot-List Dashboard" />
@@ -71,6 +71,8 @@
       color: var(--text-primary);
       line-height: 1.6;
       font-size: 15px;
+      overflow-x: clip;
+      -webkit-tap-highlight-color: rgba(184, 93, 111, 0.12);
     }
 
     h1, h2, h3, h4, .font-display {
@@ -464,24 +466,35 @@
       white-space: nowrap;
     }
 
+    .route-chip-pair {
+      display: inline-flex;
+      align-items: stretch;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      transition: border-color 150ms var(--ease-out);
+    }
+
+    .route-chip-pair:hover {
+      border-color: var(--border-strong);
+    }
+
     .route-jump {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 11px;
+      padding: 6px 10px;
       min-height: 36px;
-      background: var(--bg-canvas);
-      border: 1px solid var(--border-sand);
-      border-radius: var(--radius-sm);
+      background: transparent;
       font-size: 12.5px;
       font-weight: 500;
       color: var(--text-primary);
       white-space: nowrap;
-      transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
     }
 
     .route-jump:hover {
-      border-color: var(--accent-rose);
       background: var(--accent-rose-soft);
       color: var(--accent-rose-dark);
     }
@@ -489,6 +502,24 @@
     .route-jump .t {
       color: var(--accent-gold-text);
       font-weight: 600;
+    }
+
+    .route-map-pin {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      min-height: 36px;
+      padding: 0 8px;
+      border-left: 1px solid var(--border-sand);
+      background: var(--accent-sage-soft);
+      color: var(--accent-sage);
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+
+    .route-map-pin:hover {
+      background: var(--accent-sage);
+      color: #FFFFFF;
     }
 
     .route-arrow {
@@ -623,6 +654,24 @@
       margin-top: 4px;
     }
 
+    .gear-allowance-line {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .gear-allowance-line.is-tripod {
+      color: var(--accent-sage);
+    }
+
+    .gear-allowance-line.is-handheld {
+      color: var(--accent-gold-text);
+    }
+
     .stop-visual-notes {
       font-size: 14px;
       color: var(--text-primary);
@@ -669,6 +718,28 @@
     .btn-pinterest:hover {
       background: var(--accent-rose);
       border-color: var(--accent-rose);
+      color: #FFFFFF;
+    }
+
+    .btn-maps {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 8px 14px;
+      background: var(--accent-sage-soft);
+      border: 1px solid var(--accent-sage-border);
+      border-radius: var(--radius-sm);
+      color: var(--accent-sage);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+    }
+
+    .btn-maps:hover {
+      background: var(--accent-sage);
+      border-color: var(--accent-sage);
       color: #FFFFFF;
     }
 
@@ -814,6 +885,65 @@
       font-size: 13.5px;
       color: var(--text-primary);
       line-height: 1.55;
+    }
+
+    .pitstop-links {
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(74, 107, 93, 0.22);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .interlude-card .pitstop-links {
+      border-top-color: var(--accent-gold-border);
+    }
+
+    .pitstop-links-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-sage);
+      margin-right: 2px;
+      white-space: nowrap;
+    }
+
+    .interlude-card .pitstop-links-label {
+      color: var(--accent-gold-text);
+    }
+
+    .pitstop-map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 34px;
+      padding: 5px 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--accent-sage-border);
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent-sage);
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+    }
+
+    .pitstop-map-link:hover {
+      background: var(--accent-sage);
+      border-color: var(--accent-sage);
+      color: #FFFFFF;
+    }
+
+    .interlude-card .pitstop-map-link {
+      border-color: var(--accent-gold-border);
+      color: var(--accent-gold-text);
+    }
+
+    .interlude-card .pitstop-map-link:hover {
+      background: var(--accent-gold-text);
+      border-color: var(--accent-gold-text);
+      color: #FFFFFF;
     }
 
     /* Midday Interlude Card */
@@ -1007,6 +1137,13 @@
       height: 16px;
       accent-color: var(--accent-rose);
       cursor: pointer;
+    }
+
+    .filter-btn.tripod-active {
+      background: var(--accent-sage);
+      border-color: var(--accent-sage);
+      color: #FFFFFF;
+      font-weight: 600;
     }
 
     .results-count {
@@ -1242,6 +1379,25 @@
       color: var(--text-secondary);
       line-height: 1.55;
       flex: 1;
+    }
+
+    .pose-tripod-note {
+      padding: 9px 11px;
+      background: var(--accent-sage-soft);
+      border: 1px solid var(--accent-sage-border);
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    .pose-tripod-note strong {
+      color: var(--accent-sage);
+    }
+
+    .pose-tripod-tag {
+      font-weight: 600;
+      color: var(--accent-sage);
     }
 
     .pose-footer {
@@ -1561,58 +1717,627 @@
       }
     }
 
-    @media (max-width: 720px) {
-      .container {
-        padding: 0 16px;
-      }
-      .masthead {
-        padding: 16px 0 14px;
-      }
-      .sticky-inner {
-        min-height: 50px;
-        gap: 10px;
-      }
-      .tab-btn {
-        min-height: 48px;
-        padding: 0 10px;
-        font-size: 12.5px;
-      }
-      .sticky-metrics {
-        display: none;
-      }
-      .mobile-progress-bar {
-        display: flex !important;
-      }
-      .stop-header-body,
-      .stop-col {
-        padding: 18px;
-      }
-      .pose-grid {
-        grid-template-columns: 1fr;
-      }
-      .pack-grid {
-        grid-template-columns: 1fr;
-      }
-      .interlude-card {
-        padding: 18px;
-      }
-      .interlude-temp {
-        text-align: left;
-        width: 100%;
-      }
+    .modal-handle {
+      display: none;
+      width: 40px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      margin: 0 auto 14px;
     }
 
     .mobile-progress-bar {
       display: none;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 14px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
       padding-top: 12px;
       border-top: 1px solid var(--border-sand);
-      font-size: 13px;
+    }
+
+    .mobile-metric-box {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px 11px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-sm);
+    }
+
+    .mobile-metric-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
       color: var(--text-secondary);
+    }
+
+    .mobile-metric-top strong {
+      font-size: 13px;
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .mobile-metric-box .mini-track {
+      width: 100%;
+      height: 5px;
+    }
+
+    /* Fixed Bottom Tab Bar for Mobile Thumb-Zone Navigation (<= 720px) */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-sand);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .mobile-bottom-nav-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: stretch;
+      min-height: 60px;
+    }
+
+    .mobile-tab-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 58px;
+      padding: 6px 4px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.15;
+      transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+    }
+
+    .mobile-tab-btn:active {
+      background: var(--bg-subtle);
+    }
+
+    .mobile-tab-btn[aria-selected="true"] {
+      color: var(--accent-rose-dark);
+    }
+
+    .mobile-tab-btn[aria-selected="true"]::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 2.5px;
+      border-radius: 0 0 3px 3px;
+      background: var(--accent-rose);
+    }
+
+    .mobile-tab-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+    }
+
+    .mobile-tab-meta {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+
+    .mobile-tab-btn[aria-selected="true"] .mobile-tab-meta {
+      color: var(--accent-rose);
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 0 14px;
+      }
+
+      /* Single fixed bottom nav only — replaces top sticky bar to stay <= 15% mobile sticky cap */
+      .sticky-bar {
+        display: none;
+      }
+
+      .mobile-bottom-nav {
+        display: block;
+      }
+
+      main {
+        padding: 18px 0 28px;
+      }
+
+      .site-footer {
+        padding: 20px 0 calc(86px + env(safe-area-inset-bottom, 0px));
+        font-size: 12.5px;
+      }
+
+      .masthead {
+        padding: 14px 0 14px;
+      }
+
+      .masthead-grid {
+        gap: 12px;
+      }
+
+      .masthead-kicker {
+        font-size: 12px;
+        gap: 6px;
+        margin-bottom: 4px;
+      }
+
+      .masthead-title {
+        font-size: 1.62rem;
+        line-height: 1.14;
+      }
+
+      .masthead-protocol {
+        margin-top: 8px;
+        gap: 6px;
+        font-size: 12.5px;
+      }
+
+      .protocol-tag {
+        white-space: normal;
+        line-height: 1.35;
+        padding: 6px 10px;
+        align-items: flex-start;
+        font-size: 12px;
+      }
+
+      .protocol-tag svg {
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .masthead-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .masthead-actions .btn {
+        min-height: 44px;
+        padding: 10px 12px;
+        font-size: 13px;
+        width: 100%;
+      }
+
+      .masthead-actions #shareProgressBtn {
+        grid-column: 1 / -1;
+        min-height: 46px;
+      }
+
+      .mobile-progress-bar {
+        display: grid !important;
+      }
+
+      .sync-banner {
+        padding: 10px 0;
+        font-size: 12.5px;
+      }
+
+      .sync-banner-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .sync-banner button {
+        min-height: 40px;
+        align-self: flex-start;
+        padding: 6px 14px;
+      }
+
+      .section-intro {
+        margin-bottom: 16px;
+        padding-bottom: 14px;
+        gap: 8px;
+      }
+
+      .section-intro h2 {
+        font-size: 1.55rem;
+      }
+
+      .section-intro p {
+        font-size: 13.5px;
+      }
+
+      /* Horizontal swipeable Route & Maps ribbon on mobile */
+      .route-strip {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+        gap: 8px;
+        margin-bottom: 18px;
+        padding: 10px 12px;
+      }
+
+      .route-strip::-webkit-scrollbar {
+        display: none;
+      }
+
+      .route-strip-label {
+        display: none;
+      }
+
+      .route-arrow {
+        display: none;
+      }
+
+      .route-chip-pair {
+        flex-shrink: 0;
+        scroll-snap-align: start;
+      }
+
+      .route-jump {
+        min-height: 44px;
+        padding: 8px 11px;
+        font-size: 13px;
+      }
+
+      .route-map-pin {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 10px;
+      }
+
+      /* Tab 1: Timeline Cards */
+      .timeline {
+        gap: 18px;
+      }
+
+      .stop-card,
+      .interlude-card {
+        scroll-margin-top: 14px;
+        border-radius: 14px;
+      }
+
+      .stop-media {
+        min-height: 185px;
+        max-height: 220px;
+      }
+
+      .stop-media-scrim {
+        padding: 12px 14px;
+      }
+
+      .stop-header-body,
+      .stop-col {
+        padding: 16px;
+      }
+
+      .stop-header-body {
+        gap: 12px;
+      }
+
+      .stop-meta-line {
+        font-size: 12.5px;
+        gap: 6px;
+      }
+
+      .stop-title {
+        font-size: 1.45rem;
+      }
+
+      .gear-allowance-line {
+        align-items: flex-start;
+        line-height: 1.4;
+      }
+
+      .gear-allowance-line svg {
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .stop-action-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .btn-pinterest,
+      .btn-maps,
+      .btn-jump-poses {
+        width: 100%;
+        justify-content: center;
+        min-height: 44px;
+        padding: 10px 14px;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.3;
+        font-size: 13px;
+      }
+
+      .col-heading {
+        flex-wrap: wrap;
+        gap: 4px 10px;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+      }
+
+      .changing-safe,
+      .changing-skip {
+        padding: 13px 14px;
+      }
+
+      .pitstop-links {
+        gap: 8px;
+      }
+
+      .pitstop-links-label {
+        width: 100%;
+        margin-bottom: 2px;
+      }
+
+      .pitstop-map-link {
+        min-height: 42px;
+        padding: 8px 12px;
+        font-size: 12.5px;
+        white-space: normal;
+        line-height: 1.3;
+      }
+
+      .interlude-card {
+        padding: 16px;
+        gap: 12px;
+      }
+
+      .interlude-card h3 {
+        font-size: 1.4rem;
+      }
+
+      .interlude-temp {
+        text-align: left;
+        width: 100%;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 14px;
+      }
+
+      /* Tab 2: Pose Board Mobile Filter & Cards */
+      .filter-toolbar {
+        padding: 12px 14px;
+        margin-bottom: 18px;
+        gap: 10px;
+      }
+
+      .filter-pills-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+        gap: 7px;
+        padding-bottom: 2px;
+      }
+
+      .filter-pills-row::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-pills-row .filter-btn {
+        flex-shrink: 0;
+        scroll-snap-align: start;
+        min-height: 44px;
+        padding: 8px 14px;
+      }
+
+      .filter-controls-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding-top: 10px;
+      }
+
+      .search-wrap {
+        max-width: none;
+        flex: 1 1 auto;
+      }
+
+      .search-input {
+        min-height: 44px;
+        font-size: 16px; /* Prevents iOS Safari zoom on input focus */
+        padding: 10px 42px 10px 38px;
+      }
+
+      .search-clear {
+        width: 36px;
+        height: 36px;
+        right: 4px;
+      }
+
+      .pose-filter-toggles {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px !important;
+        width: 100%;
+      }
+
+      .pose-filter-toggles .results-count {
+        grid-column: 1 / -1;
+        order: 3;
+        font-size: 12.5px;
+      }
+
+      .pose-filter-toggles .filter-btn,
+      .pose-filter-toggles .toggle-hide-wrap {
+        min-height: 44px;
+        justify-content: center;
+        width: 100%;
+        padding: 8px 10px;
+        font-size: 12.5px;
+      }
+
+      .location-banner {
+        margin-bottom: 14px;
+      }
+
+      .banner-photo {
+        min-height: 140px;
+        max-height: 165px;
+      }
+
+      .banner-body {
+        padding: 14px 16px;
+        gap: 12px;
+      }
+
+      .banner-copy h3 {
+        font-size: 1.38rem;
+      }
+
+      .banner-actions {
+        width: 100%;
+        align-items: stretch;
+      }
+
+      .pose-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .pose-card {
+        padding: 14px;
+        gap: 10px;
+      }
+
+      .pose-check-label {
+        gap: 12px;
+        min-height: 44px;
+      }
+
+      .custom-checkbox {
+        width: 26px;
+        height: 26px;
+        min-width: 26px;
+        border-radius: 6px;
+      }
+
+      .custom-checkbox::before {
+        width: 13px;
+        height: 13px;
+      }
+
+      .pose-kicker {
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .pose-title {
+        font-size: 1.25rem;
+      }
+
+      .pose-footer {
+        padding-top: 6px;
+      }
+
+      .pose-pinterest-link {
+        min-height: 44px;
+        padding: 8px 2px;
+        font-size: 13px;
+      }
+
+      /* Tab 3: Packing Checklist Mobile */
+      .pack-toolbar {
+        padding: 14px;
+        margin-bottom: 16px;
+        gap: 12px;
+      }
+
+      .pack-overall {
+        flex: 1 1 100%;
+      }
+
+      .pack-overall-bar {
+        max-width: none;
+      }
+
+      .pack-filter-group {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      .pack-filter-group .filter-btn {
+        min-height: 44px;
+        justify-content: center;
+        padding: 8px 6px;
+        font-size: 12.5px;
+      }
+
+      .pack-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .pack-card {
+        padding: 16px;
+        gap: 12px;
+      }
+
+      .pack-item label {
+        padding: 13px 4px;
+        min-height: 50px;
+        gap: 12px;
+      }
+
+      /* Mobile Bottom Sheet Reset Modal */
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+
+      .modal-dialog {
+        max-width: 100%;
+        border-radius: 20px 20px 0 0;
+        border-bottom: none;
+        padding: 14px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .modal-handle {
+        display: block;
+      }
+
+      .modal-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .modal-actions .btn {
+        min-height: 46px;
+        width: 100%;
+      }
+
+      /* Toast sits cleanly above fixed bottom tab bar */
+      .toast {
+        left: 14px;
+        right: 14px;
+        bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+        max-width: none;
+        text-align: center;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1638,12 +2363,15 @@
       }
 
       .sticky-bar,
+      .mobile-bottom-nav,
       .masthead-actions,
       .route-strip,
       .filter-toolbar,
       .pack-toolbar,
       .btn-pinterest,
+      .btn-maps,
       .btn-jump-poses,
+      .pitstop-links,
       .pose-pinterest-link,
       .sync-banner,
       .modal-backdrop,
@@ -1658,7 +2386,8 @@
       }
 
       .mobile-progress-bar {
-        display: flex !important;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
         border-top: 0.5pt solid #D6CCC0;
       }
 
@@ -1714,7 +2443,8 @@
       .changing-safe,
       .changing-skip,
       .stop-time,
-      .protocol-tag {
+      .protocol-tag,
+      .pose-tripod-note {
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
       }
@@ -1749,7 +2479,7 @@
           <div class="masthead-protocol">
             <span class="protocol-tag">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-              Handheld-Only Camera Gear · Zero Tripod / Drone
+              Pro Photographer · Handheld at ASI Stops · Tripod Where Permitted · No-Drone Airspace
             </span>
             <span>North-to-South Delhi route · Sunrise to Blue Hour (07:15 AM – 05:35 PM)</span>
           </div>
@@ -1771,9 +2501,21 @@
       </div>
 
       <!-- Mobile & Print Progress Summary -->
-      <div class="mobile-progress-bar">
-        <span>Poses Completed: <strong class="tabular-nums" id="mobilePoseCount">0 / 35</strong></span>
-        <span>Items Packed: <strong class="tabular-nums" id="mobilePackCount">0 / 24</strong></span>
+      <div class="mobile-progress-bar" aria-live="polite">
+        <div class="mobile-metric-box">
+          <div class="mobile-metric-top">
+            <span>Poses</span>
+            <strong class="tabular-nums" id="mobilePoseCount">0 / 35</strong>
+          </div>
+          <div class="mini-track" aria-hidden="true"><div class="mini-fill" id="mobilePoseFill" style="width: 0%;"></div></div>
+        </div>
+        <div class="mobile-metric-box">
+          <div class="mobile-metric-top">
+            <span>Packed</span>
+            <strong class="tabular-nums" id="mobilePackCount">0 / 24</strong>
+          </div>
+          <div class="mini-track" aria-hidden="true"><div class="mini-fill sage" id="mobilePackFill" style="width: 0%;"></div></div>
+        </div>
       </div>
     </div>
   </header>
@@ -1821,25 +2563,12 @@
           <p>Chronological North-to-South Delhi route timed for mid-to-late December sunrise, monument entry hours, clean indoor changing stops, and golden sunset light.</p>
         </div>
         <div class="tabular-nums" style="font-size: 13px; color: var(--text-secondary);">
-          Start dressed from home in <strong>Outfit 1</strong> · Zero tripod / drone stops
+          Start dressed from home in <strong>Outfit 1</strong> · Tripod options on Stops 3–5 · Central Delhi No-Drone Zones
         </div>
       </div>
 
-      <!-- Quick Route Jump Ribbon -->
-      <div class="route-strip" aria-label="Jump to timeline stop">
-        <span class="route-strip-label">Route Flow:</span>
-        <a href="#stop-1" class="route-jump"><span class="t tabular-nums">07:15</span> Humayun's Tomb</a>
-        <span class="route-arrow" aria-hidden="true">→</span>
-        <a href="#stop-2" class="route-jump"><span class="t tabular-nums">09:15</span> Agrasen ki Baoli</a>
-        <span class="route-arrow" aria-hidden="true">→</span>
-        <a href="#midday-break" class="route-jump"><span class="t tabular-nums">11:00</span> Midday Break</a>
-        <span class="route-arrow" aria-hidden="true">→</span>
-        <a href="#stop-3" class="route-jump"><span class="t tabular-nums">01:30</span> Lodhi Garden</a>
-        <span class="route-arrow" aria-hidden="true">→</span>
-        <a href="#stop-4" class="route-jump"><span class="t tabular-nums">03:05</span> Lodhi Art District</a>
-        <span class="route-arrow" aria-hidden="true">→</span>
-        <a href="#stop-5" class="route-jump"><span class="t tabular-nums">04:35</span> Mehrauli &amp; Qutub</a>
-      </div>
+      <!-- Quick Route Jump & Google Maps Pin Ribbon -->
+      <div class="route-strip" id="routeStrip" aria-label="Jump to timeline stop or open Google Maps"></div>
 
       <div id="timelineContainer" class="timeline"></div>
     </section>
@@ -1864,11 +2593,15 @@
         <div class="filter-controls-row">
           <div class="search-wrap">
             <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="poseSearchInput" class="search-input" placeholder="Search poses, outfits, lens (e.g. saree, 85mm, picnic, hoodie)..." aria-label="Search poses" />
+            <input type="search" id="poseSearchInput" class="search-input" placeholder="Search poses, outfits, lens, tripod (e.g. saree, 85mm, picnic, tripod)..." aria-label="Search poses" />
             <button type="button" id="poseSearchClear" class="search-clear" aria-label="Clear search">✕</button>
           </div>
-          <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+          <div class="pose-filter-toggles" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
             <span class="results-count tabular-nums" id="poseResultsCount">Showing 35 of 35 poses</span>
+            <button type="button" id="tripodOnlyBtn" class="filter-btn" aria-pressed="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="6" rx="1"/><line x1="12" y1="9" x2="12" y2="21"/><line x1="12" y1="11" x2="5" y2="21"/><line x1="12" y1="11" x2="19" y2="21"/></svg>
+              Tripod-Ready (<span class="tabular-nums">12</span>)
+            </button>
             <label class="toggle-hide-wrap">
               <input type="checkbox" id="hideCompletedToggle" />
               <span>Hide Completed</span>
@@ -1918,9 +2651,37 @@
     </div>
   </footer>
 
+  <!-- Fixed Mobile Bottom Tab Bar (Thumb-Zone Navigation) -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile shoot planner navigation">
+    <div class="mobile-bottom-nav-inner" role="tablist">
+      <button type="button" class="mobile-tab-btn" role="tab" aria-controls="panel-schedule" aria-selected="true" data-tab="schedule">
+        <span class="mobile-tab-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </span>
+        <span>Schedule</span>
+        <span class="mobile-tab-meta tabular-nums">5 stops</span>
+      </button>
+      <button type="button" class="mobile-tab-btn" role="tab" aria-controls="panel-poses" aria-selected="false" data-tab="poses">
+        <span class="mobile-tab-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+        </span>
+        <span>Poses</span>
+        <span class="mobile-tab-meta tabular-nums" id="bottomPoseCount">0 / 35</span>
+      </button>
+      <button type="button" class="mobile-tab-btn" role="tab" aria-controls="panel-packing" aria-selected="false" data-tab="packing">
+        <span class="mobile-tab-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </span>
+        <span>Packing</span>
+        <span class="mobile-tab-meta tabular-nums" id="bottomPackCount">0 / 24</span>
+      </button>
+    </div>
+  </nav>
+
   <!-- In-App Reset Confirmation Modal -->
   <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
     <div class="modal-dialog">
+      <div class="modal-handle" aria-hidden="true"></div>
       <h3 id="resetModalTitle">Reset all checkboxes?</h3>
       <p>This will clear every completed pose (0 / 35) and every checked packing item (0 / 24) stored on this device. You can always re-import a saved progress link later.</p>
       <div class="modal-actions">
@@ -1947,17 +2708,25 @@
           id: 'humayun',
           num: 1,
           shortName: "Humayun's Tomb",
+          routeTime: '07:15',
           filterLabel: "1. Humayun's Tomb",
           time: '07:15 AM – 08:45 AM',
           title: "Humayun’s Tomb Complex (Nizamuddin East)",
           entryNote: 'Opens at sunrise ~7:00 AM · ₹35 online / ₹40 counter for Indian citizens',
+          gearRule: {
+            tripodAllowed: false,
+            summary: 'Handheld Only (ASI Monument — No Tripod / Drone)'
+          },
           outfitLabel: 'Outfit 1 · Arriving Already Dressed from Home',
           image: './src/assets/images/delhi_humayun_tomb_sunrise_1797272769950.jpg',
           imageAlt: "Humayun's Tomb red sandstone arches and Charbagh reflection pool in golden December sunrise light",
           imageCaption: 'Sunrise sandstone arches, Charbagh reflections & carved jali backlight',
           visualInspo: 'Red sandstone arches, Charbagh water channels, symmetrical garden pathways, and soft golden sunrise light filtering through stone jalis.',
-          lightingTip: 'Shoot early between 7:15–8:30 AM while winter mist softens the red sandstone and the Charbagh pools act like mirrors. Keep the rose-pink saree backlit along the west colonnade.',
+          lightingTip: 'Shoot early between 7:15–8:30 AM while winter mist softens the red sandstone and the Charbagh pools act like mirrors. Keep the rose-pink saree backlit along the west colonnade (handheld only inside ASI grounds).',
           pinterestUrl: 'https://www.pinterest.com/search/pins/?q=Humayuns%20Tomb%20Delhi%20pre%20wedding%20couple%20shoot%20saree',
+          mapLinks: [
+            { label: "Humayun's Tomb Map", query: "Humayun's Tomb, Nizamuddin East, New Delhi" }
+          ],
           irya: {
             text: 'Bright rose-pink sheer georgette saree with silver/pink woven motifs and patterned border, deep magenta sleeveless blouse, gold jhumkas, and tan flat sandals.',
             swatches: ['#D94A77', '#8F1D4C', '#D8B268', '#C69F7D']
@@ -1968,23 +2737,36 @@
           },
           changingAfter: 'After Shoot 1',
           changingRecommended: 'Walk/drive 2 minutes across the underpass to Sunder Nursery (Batashewala Entry Plaza, opens 7:00 AM, ₹50 entry) — use the wheelchair-accessible, wide single-occupancy washroom cubicles (dry floors, regularly attended, spacious enough to change out of a saree without fabric touching the floor) or grab a warm coffee at Carnatic Café / Fabcafe by the Lake inside Sunder Nursery (opens 8:00 AM).',
+          changingPitstops: [
+            { label: 'Sunder Nursery (Batashewala Plaza)', query: 'Sunder Nursery, Nizamuddin, New Delhi' },
+            { label: 'Carnatic Café (Sunder Nursery)', query: 'Carnatic Cafe, Sunder Nursery, New Delhi' },
+            { label: 'Fabcafe by the Lake', query: 'Fabcafe by the Lake, Sunder Nursery, New Delhi' }
+          ],
           changingSkip: "Standard ASI toilet blocks inside the main Humayun's Tomb grounds (narrow stalls, heavy tourist footfall)."
         },
         {
           id: 'baoli',
           num: 2,
           shortName: 'Agrasen ki Baoli',
+          routeTime: '09:15',
           filterLabel: '2. Agrasen ki Baoli',
           time: '09:15 AM – 10:30 AM',
           title: 'Agrasen ki Baoli (Hailey Road, near Connaught Place)',
           entryNote: 'Officially opens 9:00 AM – 5:30 PM · Free entry',
+          gearRule: {
+            tripodAllowed: false,
+            summary: 'Handheld Only (ASI Monument — No Tripod / Drone)'
+          },
           outfitLabel: 'Outfit 2 · Burgundy Satin & Navy Tailoring',
           image: './src/assets/images/delhi_agrasen_baoli_morning_1797272769725.jpg',
           imageAlt: 'Agrasen ki Baoli symmetrical weathered stone stepwell and arched niches in crisp morning sunlight',
           imageCaption: 'Symmetrical descending stone steps & high-contrast morning shadow geometry',
           visualInspo: 'Dramatic symmetrical stone steps, tiered arched niches, and crisp morning directional shadows contrasting against the deep burgundy satin and navy tailoring.',
-          lightingTip: 'Arrive right around 9:15 AM before school groups fill the stairs. Use the sharp diagonal shadow cutting across the eastern stone wall to make the burgundy satin pop.',
+          lightingTip: 'Arrive right around 9:15 AM before school groups fill the stairs. Use the sharp diagonal shadow cutting across the eastern stone wall to make the burgundy satin pop (keep gear handheld inside the stepwell).',
           pinterestUrl: 'https://www.pinterest.com/search/pins/?q=Agrasen%20ki%20Baoli%20Delhi%20couple%20photoshoot%20dramatic%20architecture',
+          mapLinks: [
+            { label: 'Agrasen ki Baoli Map', query: 'Agrasen ki Baoli, Hailey Road, New Delhi' }
+          ],
           irya: {
             text: 'Burgundy wine satin wrap-front maxi gown with thigh-high front slit, delicate gold pendant necklace, and nude block-heel sandals.',
             swatches: ['#6B1D2F', '#D4AF6A', '#D9BBA9']
@@ -1995,24 +2777,36 @@
           },
           changingAfter: 'After Shoot 2',
           changingRecommended: 'Drive 5 minutes to a sit-down café or restaurant in Connaught Place (K/M/N Block or Janpath) or Khan Market (en route south) for a clean, staff-monitored indoor restroom and mid-morning snack before heading to Lodhi Road.',
+          changingPitstops: [
+            { label: 'Connaught Place (Janpath / K–N Block)', query: 'Connaught Place, New Delhi' },
+            { label: 'Khan Market', query: 'Khan Market, New Delhi' }
+          ],
           changingSkip: 'Public NDMC/park washrooms around Hailey Road or Outer Circle (cramped, wet floors).'
         },
         {
           id: 'lodhi_picnic',
           num: 3,
           shortName: 'Lodhi Garden Picnic',
+          routeTime: '01:30',
           filterLabel: '3. Lodhi Picnic',
           time: '01:30 PM – 02:55 PM',
           title: 'Lodhi Garden — Bara Gumbad Lawns',
           entryNote: 'Open 6:00 AM – 8:00 PM · Free entry',
+          gearRule: {
+            tripodAllowed: true,
+            summary: 'Handheld + Discreet Compact Tripod on Lawns (No Drone — Central Delhi Red Zone)'
+          },
           outfitLabel: 'Outfit 3 · Cozy Editorial Winter Picnic',
           image: './src/assets/images/delhi_lodhi_garden_picnic_1797272772577.jpg',
           imageAlt: 'Sunlit winter picnic setup with cream woven blanket, wicker basket, books, and coffee cups facing Bara Gumbad in Lodhi Garden',
           imageCaption: 'Cream blanket winter picnic with 15th-century Bara Gumbad dome blurred behind',
           propsSetup: 'Cream woven picnic blanket, wicker basket, hardcover books, takeout specialty coffee cups, and winter sunlight under the trees facing Bara Gumbad.',
           visualInspo: 'Cozy editorial winter picnic on the grass with historic 15th-century stone domes softly blurred in the background.',
-          lightingTip: 'Position the cream blanket under dappled tree shade with Bara Gumbad catching warm afternoon sun behind you — avoid harsh overhead sun directly on faces.',
+          lightingTip: 'Position the cream blanket under dappled tree shade with Bara Gumbad catching warm afternoon sun behind you. A compact tripod on the open lawn elevates the 90° flat-lay (#15), wide dome frame (#19), and slow-shutter spin (#22).',
           pinterestUrl: 'https://www.pinterest.com/search/pins/?q=Lodhi%20Garden%20winter%20picnic%20couple%20photoshoot%20aesthetic',
+          mapLinks: [
+            { label: 'Lodhi Garden (Bara Gumbad) Map', query: 'Bara Gumbad, Lodhi Garden, New Delhi' }
+          ],
           irya: {
             text: 'Ivory and espresso horizontal-striped boat-neck ribbed knit maxi dress with dark brown slingback flats.',
             swatches: ['#F5F0E6', '#463228', '#3D271E']
@@ -2023,23 +2817,36 @@
           },
           changingAfter: 'After Shoot 3',
           changingRecommended: 'Drive 2 minutes from Gate 4 to Mehar Chand Market — use a sit-down café restroom such as Blue Tokai Coffee Roasters, Cafe Dali, or Common Time (safe, monitored indoor restrooms).',
+          changingPitstops: [
+            { label: 'Blue Tokai (Mehar Chand Market)', query: 'Blue Tokai Coffee Roasters, Mehar Chand Market, New Delhi' },
+            { label: 'Cafe Dali (Mehar Chand Market)', query: 'Cafe Dali, Mehar Chand Market, New Delhi' },
+            { label: 'Common Time (Mehar Chand Market)', query: 'Common Time, Mehar Chand Market, New Delhi' }
+          ],
           changingSkip: 'Public park toilets inside Lodhi Garden and shared narrow shop toilets in Mehar Chand Market.'
         },
         {
           id: 'lodhi_art',
           num: 4,
           shortName: 'Lodhi Art District',
+          routeTime: '03:05',
           filterLabel: '4. Lodhi Art District',
           time: '03:05 PM – 04:05 PM',
           title: 'Lodhi Art District (Lodhi Colony)',
           entryNote: 'Open 24 hours · Open public residential streets · Free',
+          gearRule: {
+            tripodAllowed: true,
+            summary: 'Handheld + Tripod Allowed on Open Lanes (No Drone — Central Delhi Red Zone)'
+          },
           outfitLabel: 'Outfit 4 · Sheer Floral Organza & Ivory Linen',
           image: './src/assets/images/delhi_lodhi_art_district_1797272773308.jpg',
           imageAlt: 'Lodhi Art District botanical and pastel street murals along a tree-lined pedestrian walkway in warm late afternoon light',
           imageCaption: 'Large-scale pastel street murals & golden-slanted 3:30 PM sunlight',
           visualInspo: 'Vibrant large-scale street murals, pastel pedestrian walkways, and golden-slanted afternoon light catching the movement of the sheer floral organza.',
-          lightingTip: 'Use the 3:30–4:00 PM golden angle to backlight Irya’s sheer organza sleeves while letting pastel botanical murals create vibrant editorial contrast without competing with the dark floral print.',
+          lightingTip: 'Use the 3:30–4:00 PM golden angle to backlight Irya’s sheer organza sleeves. Open pedestrian lanes allow clean tripod lock-offs for slow-shutter mural twirls (#23) and level architectural wall portraits (#25).',
           pinterestUrl: 'https://www.pinterest.com/search/pins/?q=Lodhi%20Art%20District%20Delhi%20couple%20photoshoot%20murals',
+          mapLinks: [
+            { label: 'Lodhi Art District Map', query: 'Lodhi Art District, Lodhi Colony, New Delhi' }
+          ],
           irya: {
             text: 'Tiered dark floral sheer organza maxi dress with black velvet ribbon waist tie and tan strappy flat sandals.',
             swatches: ['#232226', '#9B4D5C', '#4E6B58', '#C69F7D']
@@ -2050,23 +2857,37 @@
           },
           changingAfter: 'After Shoot 4',
           changingRecommended: 'Loop back 3 minutes to a sit-down café in Mehar Chand Market (e.g., Blue Tokai or Roastery Coffee House) for a quick, clean switch into hoodies and denim before driving south to Mehrauli.',
+          changingPitstops: [
+            { label: 'Blue Tokai (Mehar Chand Market)', query: 'Blue Tokai Coffee Roasters, Mehar Chand Market, New Delhi' },
+            { label: 'Roastery Coffee House', query: 'Roastery Coffee House, New Delhi' },
+            { label: 'Mehar Chand Market', query: 'Mehar Chand Market, Lodhi Colony, New Delhi' }
+          ],
           changingSkip: ''
         },
         {
           id: 'mehrauli',
           num: 5,
           shortName: 'Mehrauli & Qutub',
+          routeTime: '04:35',
           filterLabel: '5. Mehrauli & Qutub',
           time: '04:35 PM – 05:35 PM',
           title: 'Mehrauli Archaeological Park & Qutub Complex',
           entryNote: 'Open sunrise to sunset ~5:30 PM · Mehrauli Park is free, Qutub Complex ~₹35',
+          gearRule: {
+            tripodAllowed: true,
+            summary: 'Compact Tripod in Mehrauli Ruins · Handheld Inside Qutub Gate (No Drone)'
+          },
           outfitLabel: 'Outfit 5 · Matching “KALESHI AURAT” & “CALM AADMI” Hoodies',
           image: './src/assets/images/delhi_mehrauli_qutub_sunset_1797272773078.jpg',
           imageAlt: 'Ancient sandstone arches of Jamali Kamali ruins in Mehrauli Archaeological Park framing the Qutub Minar spire at sunset',
           imageCaption: 'Golden-hour Qutub Minar spire framed by Jamali Kamali arches & blue-hour dusk',
           visualInspo: 'Playful golden-hour and blue-hour candid shots framing the Qutub Minar spire and Jamali Kamali ruins at sunset.',
-          lightingTip: 'Shoot the typography reveal and Qutub spire frame before 5:15 PM while warm apricot sunset hits the sandstone, then switch to silhouettes and the final blue-hour hug at 5:30 PM.',
+          lightingTip: 'Shoot the typography reveal and Qutub spire frame before 5:15 PM while warm apricot sunset hits the sandstone; use a compact tripod inside Mehrauli ruins for crisp sunset silhouettes (#32) and noise-free blue-hour hugs (#35).',
           pinterestUrl: 'https://www.pinterest.com/search/pins/?q=Mehrauli%20Archaeological%20Park%20Qutub%20Minar%20sunset%20couple%20photoshoot',
+          mapLinks: [
+            { label: 'Mehrauli Park Map', query: 'Mehrauli Archaeological Park, New Delhi' },
+            { label: 'Qutub Complex Map', query: 'Qutub Minar, Mehrauli, New Delhi' }
+          ],
           irya: {
             text: 'Navy oversized hoodie with bold cream back/chest typography "KALESHI AURAT", light-wash straight-leg jeans, and cream/navy retro sneakers.',
             swatches: ['#1C2942', '#F3ECE0', '#96B0CA']
@@ -2077,8 +2898,20 @@
           },
           changingAfter: 'After Shoot 5 (Wrap-Up)',
           changingRecommended: 'Head right next door to Ambawatta One (e.g., Olive Bar & Kitchen, Bo-Tai, or Dramz; open late) or Champa Gali (Saidulajab, 10 minutes away) for clean, well-lit, women-safe upscale restrooms and celebratory dinner.',
+          changingPitstops: [
+            { label: 'Ambawatta One', query: 'Ambawatta One, Mehrauli, New Delhi' },
+            { label: 'Olive Bar & Kitchen', query: 'Olive Bar & Kitchen, Mehrauli, New Delhi' },
+            { label: 'Bo-Tai (Mehrauli)', query: 'Bo-Tai, Mehrauli, New Delhi' },
+            { label: 'Dramz (Mehrauli)', query: 'Dramz, Mehrauli, New Delhi' },
+            { label: 'Champa Gali (Saidulajab)', query: 'Champa Gali, Saidulajab, New Delhi' }
+          ],
           changingSkip: 'Unlit park toilets inside Mehrauli Archaeological Park after dusk.'
         }
+      ];
+
+      const MIDDAY_PITSTOPS = [
+        { label: 'Khan Market (Lunch & Cafés)', query: 'Khan Market, New Delhi' },
+        { label: 'Mehar Chand Market (Lunch & Outfit 3 Change)', query: 'Mehar Chand Market, Lodhi Colony, New Delhi' }
       ];
 
       const POSES = [
@@ -2101,31 +2934,31 @@
         { id: '14', loc: 'baoli', title: 'Editorial Gaze Under the Stone Arcade', lens: '85mm Close-Up', diagram: 'arcade_gaze', notes: 'Sharp magazine-style close portrait framed by repeating stone arches along the upper colonnade — calm, composed expressions highlighting the gold pendant and charcoal pleats.', q: 'high fashion editorial couple portrait stone colonnade arches moody morning light' },
 
         // Stop 3: Lodhi Garden Bara Gumbad Lawns (#15 - #22)
-        { id: '15', loc: 'lodhi_picnic', title: 'Overhead Blanket Flat-Lay', lens: 'Overhead Flat-Lay', diagram: 'picnic_flatlay', notes: 'Shot straight down from above: lying head-to-head on the cream woven picnic blanket surrounded by the wicker basket, hardcover books, and specialty coffee cups in your knit & wool layers.', q: 'overhead flat lay couple lying on picnic blanket books coffee aesthetic' },
+        { id: '15', loc: 'lodhi_picnic', title: 'Overhead Blanket Flat-Lay', lens: 'Overhead Flat-Lay', diagram: 'picnic_flatlay', tripodReady: true, tripodTip: 'Extend a high or boom tripod arm straight over the cream blanket for a true 90° distortion-free overhead flat-lay.', notes: 'Shot straight down from above: lying head-to-head on the cream woven picnic blanket surrounded by the wicker basket, hardcover books, and specialty coffee cups in your knit & wool layers.', q: 'overhead flat lay couple lying on picnic blanket books coffee aesthetic' },
         { id: '16', loc: 'lodhi_picnic', title: 'Pour-Over / Takeout Coffee Cheers', lens: '50mm Candid', diagram: 'coffee_cheers', notes: 'Seated cross-legged on the cream blanket clinking takeaway specialty coffee cups — striped ivory-espresso maxi and charcoal overshirt framed with the Bara Gumbad dome softly blurred behind.', q: 'couple picnic coffee cheers blanket park heritage monument background aesthetic' },
         { id: '17', loc: 'lodhi_picnic', title: 'Shared Hardcover Book Laugh', lens: '85mm Close-Up', diagram: 'book_laugh', notes: 'Irya points out a line in an open hardcover book while resting her head on Astitva’s charcoal wool-blend shoulder — cozy, genuine winter-afternoon warmth.', q: 'couple reading book together on picnic blanket laughing close up aesthetic' },
         { id: '18', loc: 'lodhi_picnic', title: 'Walking Across the Sun-Dappled Lawn', lens: '35mm Wide', diagram: 'lawn_walk', notes: 'Carrying the wicker picnic basket hand-in-hand across the sunlit green lawn beneath mature Lodhi Garden trees, showing Astitva’s sand chinos and Irya’s dark brown slingbacks.', q: 'couple walking across sunlit park lawn carrying picnic basket holding hands' },
-        { id: '19', loc: 'lodhi_picnic', title: 'Bara Gumbad Archway Picnic Frame', lens: '35mm Wide', diagram: 'dome_picnic', notes: 'Wide environmental storytelling shot pairing your entire cream blanket, basket, and coffee setup in the foreground with the 15th-century Bara Gumbad stone dome rising behind.', q: 'Lodhi Garden Bara Gumbad couple picnic wide shot winter sunlight aesthetic' },
+        { id: '19', loc: 'lodhi_picnic', title: 'Bara Gumbad Archway Picnic Frame', lens: '35mm Wide', diagram: 'dome_picnic', tripodReady: true, tripodTip: 'Lock off a low, level wide frame on a compact tripod on the grass for razor-sharp balance between the picnic setup and 15th-century dome.', notes: 'Wide environmental storytelling shot pairing your entire cream blanket, basket, and coffee setup in the foreground with the 15th-century Bara Gumbad stone dome rising behind.', q: 'Lodhi Garden Bara Gumbad couple picnic wide shot winter sunlight aesthetic' },
         { id: '20', loc: 'lodhi_picnic', title: 'Playful Blanket Wrap', lens: '50mm Candid', diagram: 'blanket_wrap', notes: 'Wrapped shoulder-to-shoulder inside a warm pashmina/throw blanket against the crisp December breeze, laughing candidly while perched on the grass.', q: 'couple wrapped in blanket together cozy winter park photoshoot laughing' },
         { id: '21', loc: 'lodhi_picnic', title: 'Candid Head-Tilt & Nose Scrunch', lens: '85mm Close-Up', diagram: 'nose_scrunch', notes: 'Intimate golden-afternoon close-up seated on the lawn — Irya tilting her head with a playful nose scrunch while warm sunlight catches the ribbed knit texture and white tee.', q: 'couple intimate close up nose scrunch laughing warm afternoon sun park' },
-        { id: '22', loc: 'lodhi_picnic', title: 'Piggyback / Spin on the Grass', lens: '50mm Candid', diagram: 'grass_spin', notes: 'Carefree kinetic shot across the open grass — Astitva spinning Irya or lifting her mid-laugh so the ivory-and-espresso striped maxi sways cleanly in motion.', q: 'couple spinning piggyback on park lawn candid joyful movement pre wedding' },
+        { id: '22', loc: 'lodhi_picnic', title: 'Piggyback / Spin on the Grass', lens: '50mm Candid', diagram: 'grass_spin', tripodReady: true, tripodTip: 'Lock the camera on tripod at 1/15s–1/25s shutter for subtle kinetic motion blur during the spin while keeping the lawn and trees tack-sharp.', notes: 'Carefree kinetic shot across the open grass — Astitva spinning Irya or lifting her mid-laugh so the ivory-and-espresso striped maxi sways cleanly in motion.', q: 'couple spinning piggyback on park lawn candid joyful movement pre wedding' },
 
         // Stop 4: Lodhi Art District (#23 - #28)
-        { id: '23', loc: 'lodhi_art', title: 'Full-Wall Mural Twirl', lens: '35mm Wide', diagram: 'mural_twirl', notes: 'Irya spins full-frame in front of a vibrant pastel Lodhi Colony mural so the tiered dark floral sheer organza skirt flares wide, while Astitva watches smiling in his ivory linen overshirt.', q: 'woman twirling floral maxi dress couple in front of street mural photoshoot' },
-        { id: '24', loc: 'lodhi_art', title: 'Street-Corner Candid Crosswalk', lens: '50mm Candid', diagram: 'street_walk', notes: 'Mid-stride editorial walk down a quiet tree-lined Lodhi Colony lane — dark olive chinos, tan suede penny loafers, and flowing dark floral organza moving in natural afternoon light.', q: 'couple walking down tree lined street mural candid urban editorial photoshoot' },
-        { id: '25', loc: 'lodhi_art', title: 'Leaning Against Textured Pastel Wall', lens: '85mm Close-Up', diagram: 'pastel_lean', notes: 'Relaxed editorial portrait leaning back against a painted pastel plaster wall, drawing attention to the black velvet ribbon waist tie and textured ivory cotton-linen overshirt.', q: 'couple leaning against pastel textured wall fashion editorial portrait warm light' },
+        { id: '23', loc: 'lodhi_art', title: 'Full-Wall Mural Twirl', lens: '35mm Wide', diagram: 'mural_twirl', tripodReady: true, tripodTip: 'Shoot locked-off on tripod at 1/15s–1/30s so Irya’s spinning floral organza blooms with silky motion blur against a tack-sharp pastel mural.', notes: 'Irya spins full-frame in front of a vibrant pastel Lodhi Colony mural so the tiered dark floral sheer organza skirt flares wide, while Astitva watches smiling in his ivory linen overshirt.', q: 'woman twirling floral maxi dress couple in front of street mural photoshoot' },
+        { id: '24', loc: 'lodhi_art', title: 'Street-Corner Candid Crosswalk', lens: '50mm Candid', diagram: 'street_walk', tripodReady: true, tripodTip: 'Pre-frame the tree-lined Lodhi Colony lane symmetrically on tripod and let the couple stroll naturally through the sunlit focus plane.', notes: 'Mid-stride editorial walk down a quiet tree-lined Lodhi Colony lane — dark olive chinos, tan suede penny loafers, and flowing dark floral organza moving in natural afternoon light.', q: 'couple walking down tree lined street mural candid urban editorial photoshoot' },
+        { id: '25', loc: 'lodhi_art', title: 'Leaning Against Textured Pastel Wall', lens: '85mm Close-Up', diagram: 'pastel_lean', tripodReady: true, tripodTip: 'Use a spirit-level tripod lock for clean architectural verticals and zero perspective tilt against the painted plaster facade.', notes: 'Relaxed editorial portrait leaning back against a painted pastel plaster wall, drawing attention to the black velvet ribbon waist tie and textured ivory cotton-linen overshirt.', q: 'couple leaning against pastel textured wall fashion editorial portrait warm light' },
         { id: '26', loc: 'lodhi_art', title: 'Hand-in-Hand Lead-Away Shot', lens: '50mm Candid', diagram: 'lead_away', notes: 'Classic "follow me" candid angle as Irya leads Astitva down a mural-lined pedestrian alley, glancing back over her shoulder with her sheer floral sleeves catching the sun.', q: 'follow me hand in hand couple looking back mural alley candid photoshoot' },
         { id: '27', loc: 'lodhi_art', title: 'Golden Afternoon Backlight Through Organza', lens: '85mm Close-Up', diagram: 'organza_glow', notes: 'Position the 3:45 PM slanted sun directly behind Irya so warm golden rim light glows translucently through the dark floral sheer organza sleeves as you stand face-to-face.', q: 'golden hour backlight glowing sheer dress romantic couple close up street' },
-        { id: '28', loc: 'lodhi_art', title: 'Playful Wall-Peek Candid', lens: '50mm Candid', diagram: 'wall_peek', notes: 'Playful candid peeking around a painted corner pillar laughing together — crisp architectural corner framing the mural colors with your ivory, olive, and floral palette.', q: 'couple peeking around painted wall corner playful laughing candid photoshoot' },
+        { id: '28', loc: 'lodhi_art', title: 'Playful Wall-Peek Candid', lens: '50mm Candid', diagram: 'wall_peek', tripodReady: true, tripodTip: 'Lock composition cleanly along the painted corner edge so quick candid peeks land squarely in frame without camera drift.', notes: 'Playful candid peeking around a painted corner pillar laughing together — crisp architectural corner framing the mural colors with your ivory, olive, and floral palette.', q: 'couple peeking around painted wall corner playful laughing candid photoshoot' },
 
         // Stop 5: Mehrauli Archaeological Park & Qutub Complex (#29 - #35)
-        { id: '29', loc: 'mehrauli', title: 'Back-to-Back Typography Reveal', lens: '50mm Candid', diagram: 'hoodie_reveal', notes: 'Stand back-to-back or slightly angled away so the bold cream "KALESHI AURAT" and "CALM AADMI" typography on your navy hoodies reads razor-sharp with Qutub Minar rising behind.', q: 'couple matching hoodies back typography reveal outdoor sunset fun photoshoot' },
-        { id: '30', loc: 'mehrauli', title: 'Golden Hour Qutub Minar Spire Frame', lens: '35mm Wide', diagram: 'qutub_frame', notes: 'Framed inside weathered Jamali Kamali sandstone arches with the fluted Qutub Minar spire glowing amber in warm December sunset light right between you.', q: 'Qutub Minar framed through ancient arch sunset couple silhouette Mehrauli' },
+        { id: '29', loc: 'mehrauli', title: 'Back-to-Back Typography Reveal', lens: '50mm Candid', diagram: 'hoodie_reveal', tripodReady: true, tripodTip: 'Use a compact tripod in Mehrauli Park to align the Qutub Minar spire dead-center between both navy hoodies before firing.', notes: 'Stand back-to-back or slightly angled away so the bold cream "KALESHI AURAT" and "CALM AADMI" typography on your navy hoodies reads razor-sharp with Qutub Minar rising behind.', q: 'couple matching hoodies back typography reveal outdoor sunset fun photoshoot' },
+        { id: '30', loc: 'mehrauli', title: 'Golden Hour Qutub Minar Spire Frame', lens: '35mm Wide', diagram: 'qutub_frame', tripodReady: true, tripodTip: 'Bracket exposures on tripod inside Jamali Kamali ruins to hold both the glowing sunset sky and weathered sandstone arch detail.', notes: 'Framed inside weathered Jamali Kamali sandstone arches with the fluted Qutub Minar spire glowing amber in warm December sunset light right between you.', q: 'Qutub Minar framed through ancient arch sunset couple silhouette Mehrauli' },
         { id: '31', loc: 'mehrauli', title: 'Playful Argument / Fake Eye-Roll Candid', lens: '85mm Close-Up', diagram: 'fake_scold', notes: 'Irya playfully scolding with an exaggerated finger wag or mock eye-roll while Astitva stays completely zen with palms together in his "CALM AADMI" navy hoodie.', q: 'funny couple playful argument fake eye roll matching hoodies candid portrait' },
-        { id: '32', loc: 'mehrauli', title: 'Hoods-Up Sunset Silhouette', lens: '35mm Wide', diagram: 'hoods_sunset', notes: 'Both pull up your matching navy hoods and lean close together in clean profile silhouette against the glowing orange-pink December sunset sky.', q: 'couple wearing hoodies hoods up sunset silhouette romantic sky' },
+        { id: '32', loc: 'mehrauli', title: 'Hoods-Up Sunset Silhouette', lens: '35mm Wide', diagram: 'hoods_sunset', tripodReady: true, tripodTip: 'Keep ISO low at sunset with tripod stability for clean, razor-sharp silhouette edges against the glowing apricot December sky.', notes: 'Both pull up your matching navy hoods and lean close together in clean profile silhouette against the glowing orange-pink December sunset sky.', q: 'couple wearing hoodies hoods up sunset silhouette romantic sky' },
         { id: '33', loc: 'mehrauli', title: 'Piggyback Ride at Dusk', lens: '50mm Candid', diagram: 'dusk_piggyback', notes: 'Astitva carries Irya piggyback down the historic stone pathway in Mehrauli Park — matching retro sneakers kicking up effortlessly in warm dusk light.', q: 'couple piggyback ride sunset pathway casual jeans hoodies sneakers candid' },
-        { id: '34', loc: 'mehrauli', title: 'Sitting on Ancient Ruin Wall', lens: '50mm Candid', diagram: 'ruin_wall', notes: 'Perched side-by-side with legs dangling off a low sandstone ruin wall overlooking the Mehrauli treetop canopy — relaxed denim, taupe trousers, and retro sneakers.', q: 'couple sitting on old stone ruin wall dangling legs sunset view casual' },
-        { id: '35', loc: 'mehrauli', title: 'Blue-Hour Wrap-Up Hug', lens: '85mm Close-Up', diagram: 'bluehour_hug', notes: 'Warm, unhurried final embrace right as twilight settles into deep blue hour — eyes closed, wrapped in your cozy navy hoodies before heading to Ambawatta One for dinner.', q: 'couple warm hug blue hour twilight romantic close up cozy hoodies' }
+        { id: '34', loc: 'mehrauli', title: 'Sitting on Ancient Ruin Wall', lens: '50mm Candid', diagram: 'ruin_wall', tripodReady: true, tripodTip: 'Ideal for fading dusk light in Mehrauli ruins—drop shutter speed cleanly on tripod for crisp detail without heavy ISO grain.', notes: 'Perched side-by-side with legs dangling off a low sandstone ruin wall overlooking the Mehrauli treetop canopy — relaxed denim, taupe trousers, and retro sneakers.', q: 'couple sitting on old stone ruin wall dangling legs sunset view casual' },
+        { id: '35', loc: 'mehrauli', title: 'Blue-Hour Wrap-Up Hug', lens: '85mm Close-Up', diagram: 'bluehour_hug', tripodReady: true, tripodTip: 'Essential at 5:30 PM blue hour—lock the 85mm on tripod for crisp, low-noise twilight intimacy while holding still for 1–2 seconds.', notes: 'Warm, unhurried final embrace right as twilight settles into deep blue hour — eyes closed, wrapped in your cozy navy hoodies before heading to Ambawatta One for dinner.', q: 'couple warm hug blue hour twilight romantic close up cozy hoodies' }
       ];
 
       const PACKING_CATEGORIES = [
@@ -2213,6 +3046,18 @@
             <rect x="0" y="-11" width="96" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.88" stroke="${sand}" stroke-width="0.8"/>
             <text x="6" y="0" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="600" fill="${ink}">${angleLabel}</text>
           </g>
+          ${pose.tripodReady ? `
+            <g transform="translate(198, 134)">
+              <rect x="0" y="-11" width="64" height="15" rx="3" fill="#F1F6F3" fill-opacity="0.94" stroke="#C9DCD2" stroke-width="0.8"/>
+              <g transform="translate(7, -8.5)" stroke="${sage}" stroke-width="1.15" fill="none" stroke-linecap="round">
+                <rect x="0" y="0" width="6" height="3.2" rx="0.6"/>
+                <line x1="3" y1="3.2" x2="3" y2="9"/>
+                <line x1="3" y1="4.2" x2="0" y2="9"/>
+                <line x1="3" y1="4.2" x2="6" y2="9"/>
+              </g>
+              <text x="17" y="0" font-family="Plus Jakarta Sans, sans-serif" font-size="7.8" font-weight="700" fill="${sage}">TRIPOD</text>
+            </g>
+          ` : ''}
           <g transform="translate(220, 22)">
             <text x="42" y="0" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700" fill="${gold}">${pose.lens}</text>
           </g>
@@ -2730,6 +3575,7 @@
         locationFilter: 'all',
         poseSearch: '',
         hideCompleted: false,
+        tripodOnly: false,
         packFilter: 'all',
         loadedFromUrl: false
       };
@@ -2815,6 +3661,36 @@
           .replace(/'/g, '&#39;');
       }
 
+      const MAP_PIN_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+
+      function googleMapsUrl(query) {
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+      }
+
+      function renderRouteStrip() {
+        const strip = document.getElementById('routeStrip');
+        const items = [
+          { href: '#stop-1', time: '07:15', label: "Humayun's Tomb", mapQuery: LOCATIONS[0].mapLinks[0].query },
+          { href: '#stop-2', time: '09:15', label: 'Agrasen ki Baoli', mapQuery: LOCATIONS[1].mapLinks[0].query },
+          { href: '#midday-break', time: '11:00', label: 'Midday Break', mapQuery: MIDDAY_PITSTOPS[0].query },
+          { href: '#stop-3', time: '01:30', label: 'Lodhi Garden', mapQuery: LOCATIONS[2].mapLinks[0].query },
+          { href: '#stop-4', time: '03:05', label: 'Lodhi Art District', mapQuery: LOCATIONS[3].mapLinks[0].query },
+          { href: '#stop-5', time: '04:35', label: 'Mehrauli & Qutub', mapQuery: LOCATIONS[4].mapLinks[0].query }
+        ];
+
+        const html = ['<span class="route-strip-label">Route Flow &amp; Maps:</span>'];
+        items.forEach((item, idx) => {
+          if (idx > 0) html.push('<span class="route-arrow" aria-hidden="true">→</span>');
+          html.push(`
+            <span class="route-chip-pair">
+              <a href="${item.href}" class="route-jump"><span class="t tabular-nums">${item.time}</span> ${escapeHtml(item.label)}</a>
+              <a href="${googleMapsUrl(item.mapQuery)}" target="_blank" rel="noopener noreferrer" class="route-map-pin" title="Open ${escapeHtml(item.label)} in Google Maps" aria-label="Open ${escapeHtml(item.label)} in Google Maps">${MAP_PIN_ICON}</a>
+            </span>
+          `);
+        });
+        strip.innerHTML = html.join('');
+      }
+
       function renderTimeline() {
         const container = document.getElementById('timelineContainer');
         const pieces = [];
@@ -2853,6 +3729,13 @@
                     </div>
                     <h3 class="stop-title">${escapeHtml(loc.title)}</h3>
                     <p class="stop-subtitle">${escapeHtml(loc.outfitLabel)}</p>
+                    <div class="gear-allowance-line ${loc.gearRule.tripodAllowed ? 'is-tripod' : 'is-handheld'}">
+                      ${loc.gearRule.tripodAllowed
+                        ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="6" rx="1"/><line x1="12" y1="9" x2="12" y2="21"/><line x1="12" y1="11" x2="5" y2="21"/><line x1="12" y1="11" x2="19" y2="21"/></svg>'
+                        : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>'
+                      }
+                      <span>${escapeHtml(loc.gearRule.summary)}</span>
+                    </div>
                   </div>
 
                   <p class="stop-visual-notes"><strong>Location Visual Inspo:</strong> ${escapeHtml(loc.visualInspo)}</p>
@@ -2863,6 +3746,12 @@
                     <a href="${loc.pinterestUrl}" target="_blank" rel="noopener noreferrer" class="btn-pinterest">
                       Open ${escapeHtml(loc.shortName)} Inspo on Pinterest ↗
                     </a>
+                    ${loc.mapLinks.map((m) => `
+                      <a href="${googleMapsUrl(m.query)}" target="_blank" rel="noopener noreferrer" class="btn-maps" aria-label="Open ${escapeHtml(m.query)} in Google Maps">
+                        ${MAP_PIN_ICON}
+                        ${escapeHtml(m.label)} ↗
+                      </a>
+                    `).join('')}
                     <button type="button" class="btn-jump-poses" data-jump-loc="${loc.id}">
                       View ${stopPoses.length} Poses (<span class="tabular-nums">${doneInStop}/${stopPoses.length}</span>) →
                     </button>
@@ -2906,6 +3795,17 @@
                         Recommended Safe Changing Option
                       </div>
                       <p class="callout-body">${escapeHtml(loc.changingRecommended)}</p>
+                      ${loc.changingPitstops && loc.changingPitstops.length > 0 ? `
+                        <div class="pitstop-links">
+                          <span class="pitstop-links-label">Maps:</span>
+                          ${loc.changingPitstops.map((ps) => `
+                            <a href="${googleMapsUrl(ps.query)}" target="_blank" rel="noopener noreferrer" class="pitstop-map-link" aria-label="Open ${escapeHtml(ps.label)} in Google Maps">
+                              ${MAP_PIN_ICON}
+                              ${escapeHtml(ps.label)} ↗
+                            </a>
+                          `).join('')}
+                        </div>
+                      ` : ''}
                     </div>
                     ${loc.changingSkip ? `
                       <div class="changing-skip">
@@ -2933,6 +3833,15 @@
                   </div>
                   <h3>Khan Market / Mehar Chand Market Pause</h3>
                   <p>Unhurried sit-down lunch break to recharge and stay warm during the crisp mid-December afternoon. Change smoothly into <strong>Outfit 3</strong> (striped knit maxi &amp; charcoal wool overshirt) in a clean sit-down café restroom before walking over to Lodhi Garden Bara Gumbad Lawns.</p>
+                  <div class="pitstop-links">
+                    <span class="pitstop-links-label">Lunch &amp; Changing Maps:</span>
+                    ${MIDDAY_PITSTOPS.map((ps) => `
+                      <a href="${googleMapsUrl(ps.query)}" target="_blank" rel="noopener noreferrer" class="pitstop-map-link" aria-label="Open ${escapeHtml(ps.label)} in Google Maps">
+                        ${MAP_PIN_ICON}
+                        ${escapeHtml(ps.label)} ↗
+                      </a>
+                    `).join('')}
+                  </div>
                 </div>
                 <div class="interlude-temp">
                   <div class="temp-val tabular-nums">10°C – 16°C</div>
@@ -2980,8 +3889,9 @@
 
           const filtered = locPoses.filter((pose) => {
             if (state.hideCompleted && state.completedPoses.has(pose.id)) return false;
+            if (state.tripodOnly && !pose.tripodReady) return false;
             if (!query) return true;
-            const hay = `${pose.id} #${pose.id} ${pose.title} ${pose.lens} ${pose.notes} ${loc.title} ${loc.shortName} ${loc.outfitLabel}`.toLowerCase();
+            const hay = `${pose.id} #${pose.id} ${pose.title} ${pose.lens} ${pose.notes} ${pose.tripodTip || ''} ${pose.tripodReady ? 'tripod' : 'handheld'} ${loc.title} ${loc.shortName} ${loc.outfitLabel} ${loc.gearRule.summary}`.toLowerCase();
             return hay.includes(query);
           });
 
@@ -3001,6 +3911,7 @@
                         <span class="pose-num tabular-nums">#${pose.id}</span>
                         <span aria-hidden="true">·</span>
                         <span class="pose-lens">${escapeHtml(pose.lens)}</span>
+                        ${pose.tripodReady ? '<span aria-hidden="true">·</span><span class="pose-tripod-tag">Tripod Option</span>' : ''}
                       </div>
                       <h4 class="pose-title">${escapeHtml(pose.title)}</h4>
                     </div>
@@ -3012,6 +3923,8 @@
                 </div>
 
                 <p class="pose-notes">${escapeHtml(pose.notes)}</p>
+
+                ${pose.tripodTip ? `<div class="pose-tripod-note"><strong>Tripod Option:</strong> ${escapeHtml(pose.tripodTip)}</div>` : ''}
 
                 <div class="pose-footer">
                   <a href="${pinUrl}" target="_blank" rel="noopener noreferrer" class="pose-pinterest-link">
@@ -3044,6 +3957,9 @@
                       <span>${escapeHtml(loc.outfitLabel)}</span>
                     </div>
                     <h3>${escapeHtml(loc.title)}</h3>
+                    <div class="gear-allowance-line ${loc.gearRule.tripodAllowed ? 'is-tripod' : 'is-handheld'}" style="margin-top: 4px;">
+                      <span>${escapeHtml(loc.gearRule.summary)}</span>
+                    </div>
                     <p class="banner-tip"><strong>Lighting &amp; Framing Tip:</strong> ${escapeHtml(loc.lightingTip)}</p>
                   </div>
                   <div class="banner-actions">
@@ -3065,13 +3981,25 @@
         document.getElementById('poseResultsCount').textContent = `Showing ${totalVisible} of ${POSES.length} poses`;
 
         if (groupHtml.length === 0) {
-          container.innerHTML = `
-            <div class="empty-state">
-              <h3>No poses match your current filter</h3>
-              <p>Try clearing your search keyword or turning off "Hide Completed" to see all 35 planned shots.</p>
-              <button type="button" class="btn btn-secondary" id="clearPoseFiltersBtn">Clear Pose Filters</button>
-            </div>
-          `;
+          const isAsiTripodEmpty = state.tripodOnly && (state.locationFilter === 'humayun' || state.locationFilter === 'baoli');
+          container.innerHTML = isAsiTripodEmpty
+            ? `
+              <div class="empty-state">
+                <h3>Handheld-only ASI monument</h3>
+                <p>Tripods and drones are prohibited inside Humayun’s Tomb and Agrasen ki Baoli without an advance ASI permit. Tripod-ready shots are available across Stops 3, 4, and 5.</p>
+                <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                  <button type="button" class="btn btn-primary" id="showAllTripodBtn">Show All 12 Tripod-Ready Shots</button>
+                  <button type="button" class="btn btn-secondary" id="clearPoseFiltersBtn">Clear Pose Filters</button>
+                </div>
+              </div>
+            `
+            : `
+              <div class="empty-state">
+                <h3>No poses match your current filter</h3>
+                <p>Try clearing your search keyword or turning off active toggles to see all 35 planned shots.</p>
+                <button type="button" class="btn btn-secondary" id="clearPoseFiltersBtn">Clear Pose Filters</button>
+              </div>
+            `;
         } else {
           container.innerHTML = groupHtml.join('');
         }
@@ -3139,11 +4067,15 @@
         document.getElementById('headerPoseCount').textContent = `${posesDone} / ${posesTotal}`;
         document.getElementById('headerPoseFill').style.width = `${posesPct}%`;
         document.getElementById('mobilePoseCount').textContent = `${posesDone} / ${posesTotal}`;
+        document.getElementById('mobilePoseFill').style.width = `${posesPct}%`;
+        document.getElementById('bottomPoseCount').textContent = `${posesDone} / ${posesTotal}`;
         document.getElementById('posesBoardSummary').textContent = `${posesDone} of ${posesTotal} shots completed (${posesPct}%)`;
 
         document.getElementById('headerPackCount').textContent = `${packDone} / ${packTotal}`;
         document.getElementById('headerPackFill').style.width = `${packPct}%`;
         document.getElementById('mobilePackCount').textContent = `${packDone} / ${packTotal}`;
+        document.getElementById('mobilePackFill').style.width = `${packPct}%`;
+        document.getElementById('bottomPackCount').textContent = `${packDone} / ${packTotal}`;
         document.getElementById('packBoardSummary').textContent = `${packDone} of ${packTotal} items packed`;
         document.getElementById('packPercentLabel').textContent = `${packPct}% ready (${packDone}/${packTotal})`;
         document.getElementById('packOverallFill').style.width = `${packPct}%`;
@@ -3153,7 +4085,7 @@
         state.activeTab = tabName;
         saveState();
 
-        document.querySelectorAll('.tab-btn').forEach((btn) => {
+        document.querySelectorAll('.tab-btn, .mobile-tab-btn').forEach((btn) => {
           btn.setAttribute('aria-selected', btn.dataset.tab === tabName ? 'true' : 'false');
         });
         document.querySelectorAll('.tab-panel').forEach((panel) => {
@@ -3178,9 +4110,12 @@
          5. EVENT HANDLERS
          ======================================================================= */
       function bindEvents() {
-        // Tab switching
+        // Tab switching (desktop sticky bar + mobile bottom bar)
         document.querySelectorAll('.tab-btn').forEach((btn) => {
           btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+        });
+        document.querySelectorAll('.mobile-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => setActiveTab(btn.dataset.tab, true));
         });
 
         // Jump from Schedule Stop -> Filtered Pose Board
@@ -3218,13 +4153,22 @@
           searchInput.focus();
         });
 
+        // Tripod-Ready toggle
+        const tripodOnlyBtn = document.getElementById('tripodOnlyBtn');
+        tripodOnlyBtn.addEventListener('click', () => {
+          state.tripodOnly = !state.tripodOnly;
+          tripodOnlyBtn.classList.toggle('tripod-active', state.tripodOnly);
+          tripodOnlyBtn.setAttribute('aria-pressed', state.tripodOnly ? 'true' : 'false');
+          renderPosesBoard();
+        });
+
         // Hide Completed toggle
         document.getElementById('hideCompletedToggle').addEventListener('change', (e) => {
           state.hideCompleted = e.target.checked;
           renderPosesBoard();
         });
 
-        // Pose checkboxes + empty-state clear button
+        // Pose checkboxes + empty-state actions
         document.getElementById('poseGroupsContainer').addEventListener('change', (e) => {
           const cb = e.target.closest('[data-pose-id]');
           if (!cb) return;
@@ -3238,13 +4182,25 @@
         });
 
         document.getElementById('poseGroupsContainer').addEventListener('click', (e) => {
+          if (e.target.id === 'showAllTripodBtn') {
+            state.locationFilter = 'all';
+            state.tripodOnly = true;
+            tripodOnlyBtn.classList.add('tripod-active');
+            tripodOnlyBtn.setAttribute('aria-pressed', 'true');
+            renderLocationFilterButtons();
+            renderPosesBoard();
+            return;
+          }
           if (e.target.id === 'clearPoseFiltersBtn') {
             state.locationFilter = 'all';
             state.poseSearch = '';
             state.hideCompleted = false;
+            state.tripodOnly = false;
             searchInput.value = '';
             searchClear.classList.remove('visible');
             document.getElementById('hideCompletedToggle').checked = false;
+            tripodOnlyBtn.classList.remove('tripod-active');
+            tripodOnlyBtn.setAttribute('aria-pressed', 'false');
             renderLocationFilterButtons();
             renderPosesBoard();
           }
@@ -3354,6 +4310,7 @@
       if (state.loadedFromUrl) {
         document.getElementById('syncBanner').hidden = false;
       }
+      renderRouteStrip();
       renderTimeline();
       renderLocationFilterButtons();
       renderPosesBoard();
