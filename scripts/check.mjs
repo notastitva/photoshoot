@@ -42,6 +42,7 @@ if (!html.includes(STORAGE_KEY)) {
 
 const forbidden = [
   'astitva', 'irya', 'gupta',
+  'drone', 'drones',
   'Agrasen ki Baoli', 'Lodhi Art District', 'Mehrauli Archaeological',
   'KALESHI AURAT', 'CALM AADMI', 'Fabcafe',
   'outfit_1_', 'outfit_2_', 'outfit_3_', 'outfit_4_'
@@ -54,4 +55,4 @@ for (const term of forbidden) {
   }
 }
 
-console.log(`Lint passed: ${scriptMatches.length} script block(s) valid, ${uniqueImgs.length} local zone images verified, 0 personal/stale references.`);
+console.log(`Lint passed: ${scriptMatches.length} script block(s) valid, ${uniqueImgs.length} local zone images verified, 0 personal/drone/stale references.`);

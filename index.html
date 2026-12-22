@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Sundar Nursery Pre-Wedding Shoot Guide</title>
-  <meta name="description" content="Anonymous, shareable Sundar Nursery paid pre-wedding shoot planner (07:30 AM – 02:00 PM): 4 zones, 4 coordinated outfits, 28 pro-rig poses with framing diagrams, winter picnic setup, and 32-item checklist for Photographer, Bride &amp; Groom. No drones allowed." />
+  <meta name="description" content="Anonymous, shareable Sundar Nursery paid pre-wedding shoot planner (07:30 AM – 02:00 PM): 4 zones, 4 coordinated outfits, 28 framed shots, winter picnic setup, and 31-item checklist for Photographer, Bride &amp; Groom." />
   <meta property="og:title" content="Sundar Nursery Pre-Wedding Shoot Guide" />
-  <meta property="og:description" content="4-zone Sundar Nursery itinerary (07:30 AM – 02:00 PM), 4 outfits, 28-shot pose board, and 32-item checklist for Photographer, Bride &amp; Groom. Drones prohibited." />
+  <meta property="og:description" content="4-zone Sundar Nursery itinerary (07:30 AM – 02:00 PM), 4 outfits, 28-shot pose board, and 31-item checklist for Photographer, Bride &amp; Groom." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#1E4D3B" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E4D3B'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23F6F7F5' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23D68C6B'/%3E%3C/svg%3E" />
@@ -25,11 +25,11 @@
       --surface-muted: #ECEFE9;
       --surface-subtle: #F9FAF8;
       --line: #DDE2DC;
-      --line-strong: #C6CEC5;
+      --line-strong: #C3CCC2;
 
       --ink: #141C18;
       --ink-secondary: #435049;
-      --ink-muted: #66736C;
+      --ink-muted: #64716A;
 
       --brand: #1E4D3B;
       --brand-hover: #15382A;
@@ -40,21 +40,21 @@
       --warm-soft: #FAF0EB;
       --warm-line: #E8CBC0;
 
+      /* Reserved solely for destructive Reset button hover state */
       --danger: #9B362F;
       --danger-soft: #FBEFEE;
-      --danger-line: #EAC6C3;
 
       --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-      --radius-xl: 20px;
-      --radius-lg: 14px;
-      --radius-md: 10px;
-      --radius-sm: 8px;
+      /* Unified 3-tier radius scale */
+      --radius-card: 16px;
+      --radius-control: 10px;
       --radius-pill: 999px;
 
       --shadow-xs: 0 1px 2px rgba(20, 28, 24, 0.04);
-      --shadow-sm: 0 4px 16px rgba(20, 28, 24, 0.05);
+      --shadow-card: 0 1px 3px rgba(20, 28, 24, 0.04), 0 6px 18px rgba(20, 28, 24, 0.03);
+      --shadow-hover: 0 4px 12px rgba(20, 28, 24, 0.06), 0 10px 26px rgba(20, 28, 24, 0.05);
       --shadow-md: 0 12px 32px rgba(20, 28, 24, 0.09);
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -195,12 +195,6 @@
       border: 1px solid var(--brand-line);
     }
 
-    .meta-tag.danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border: 1px solid var(--danger-line);
-    }
-
     .hero-title {
       font-size: clamp(1.85rem, 3.6vw, 2.75rem);
       font-weight: 600;
@@ -229,7 +223,7 @@
       gap: 7px;
       min-height: 42px;
       padding: 0 16px;
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-control);
       font-size: 13.5px;
       font-weight: 600;
       border: 1px solid transparent;
@@ -345,7 +339,7 @@
       gap: 4px;
       padding: 4px;
       background: var(--surface-muted);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-control);
       border: 1px solid var(--line);
     }
 
@@ -356,7 +350,7 @@
       height: 36px;
       padding: 0 16px;
       border: none;
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-control);
       background: transparent;
       color: var(--ink-secondary);
       font-size: 13.5px;
@@ -370,7 +364,7 @@
     .tab-btn[aria-selected="true"] {
       background: var(--surface);
       color: var(--brand);
-      box-shadow: var(--shadow-xs);
+      box-shadow: var(--shadow-card);
     }
 
     .tab-count {
@@ -393,6 +387,16 @@
       gap: 18px;
       font-size: 13px;
       color: var(--ink-secondary);
+      opacity: 0;
+      transform: translateY(4px);
+      pointer-events: none;
+      transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+    }
+
+    .sticky-nav.is-scrolled .sticky-progress {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
     }
 
     .mini-metric {
@@ -472,26 +476,47 @@
     }
 
     /* =========================================================================
-       LOGISTICS & NO-DRONE NOTICE
+       LOGISTICS & SHOOT-DAY SNAPSHOT
        ========================================================================= */
     .notice-grid {
       display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 12px;
-      margin-bottom: 18px;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .snapshot-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .snap-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .snap-chip svg {
+      color: var(--brand);
+      flex-shrink: 0;
     }
 
     .notice-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-card);
       padding: 16px 20px;
-      box-shadow: var(--shadow-xs);
-    }
-
-    .notice-card.danger {
-      background: var(--danger-soft);
-      border-color: var(--danger-line);
+      box-shadow: var(--shadow-card);
     }
 
     .notice-kicker {
@@ -505,8 +530,6 @@
       color: var(--brand);
       margin-bottom: 5px;
     }
-
-    .notice-card.danger .notice-kicker { color: var(--danger); }
 
     .notice-card p {
       font-size: 13.5px;
@@ -522,9 +545,10 @@
     .route-strip {
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 6px;
       overflow-x: auto;
-      padding: 4px 2px 12px;
+      padding: 4px 2px 14px;
       margin-bottom: 16px;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
@@ -546,7 +570,7 @@
       color: var(--ink);
       white-space: nowrap;
       flex-shrink: 0;
-      box-shadow: var(--shadow-xs);
+      box-shadow: var(--shadow-card);
       transition: border-color 150ms var(--ease), color 150ms var(--ease), transform 140ms var(--ease);
     }
 
@@ -580,15 +604,15 @@
     .zone-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
+      border-radius: var(--radius-card);
       overflow: hidden;
-      box-shadow: var(--shadow-xs);
+      box-shadow: var(--shadow-card);
       scroll-margin-top: 78px;
       transition: box-shadow 200ms var(--ease), border-color 200ms var(--ease);
     }
 
     .zone-card:hover {
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-hover);
       border-color: var(--line-strong);
     }
 
@@ -600,7 +624,7 @@
 
     .zone-media {
       position: relative;
-      min-height: 248px;
+      min-height: 256px;
       background: var(--surface-muted);
       overflow: hidden;
     }
@@ -685,19 +709,6 @@
       font-weight: 600;
     }
 
-    .nodrone-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 9px;
-      border-radius: var(--radius-pill);
-      background: var(--danger-soft);
-      border: 1px solid var(--danger-line);
-      color: var(--danger);
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-
     .zone-title {
       font-size: clamp(1.3rem, 2vw, 1.65rem);
       font-weight: 600;
@@ -718,7 +729,7 @@
 
     .props-callout {
       padding: 11px 14px;
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-control);
       background: var(--warm-soft);
       border: 1px solid var(--warm-line);
       font-size: 13.5px;
@@ -739,9 +750,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      min-height: 38px;
+      min-height: 40px;
       padding: 0 13px;
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-control);
       font-size: 12.5px;
       font-weight: 600;
       border: 1px solid var(--line);
@@ -869,7 +880,7 @@
       justify-content: space-between;
       gap: 20px;
       padding: 18px 24px;
-      border-radius: var(--radius-xl);
+      border-radius: var(--radius-card);
       background: var(--brand);
       color: #FFFFFF;
     }
@@ -917,13 +928,13 @@
     .toolbar {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-card);
       padding: 14px 16px;
       margin-bottom: 22px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      box-shadow: var(--shadow-xs);
+      box-shadow: var(--shadow-card);
     }
 
     .pill-row {
@@ -937,6 +948,10 @@
     }
 
     .pill-row::-webkit-scrollbar { display: none; }
+
+    @media (min-width: 900px) {
+      .role-pills { flex-wrap: wrap; overflow-x: visible; }
+    }
 
     .pill-btn {
       display: inline-flex;
@@ -999,7 +1014,7 @@
       width: 100%;
       height: 40px;
       padding: 0 36px 0 38px;
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-control);
       border: 1px solid var(--line);
       background: var(--surface-subtle);
       color: var(--ink);
@@ -1072,7 +1087,7 @@
       grid-template-columns: 220px 1fr;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-card);
       overflow: hidden;
       margin-bottom: 14px;
     }
@@ -1122,7 +1137,7 @@
     .pose-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-card);
       padding: 16px;
       display: flex;
       flex-direction: column;
@@ -1132,7 +1147,7 @@
 
     .pose-card:hover {
       border-color: var(--line-strong);
-      box-shadow: var(--shadow-xs);
+      box-shadow: var(--shadow-card);
     }
 
     .pose-card.done {
@@ -1158,7 +1173,7 @@
       width: 22px;
       height: 22px;
       min-width: 22px;
-      border-radius: 6px;
+      border-radius: 5px;
       border: 1.8px solid var(--line-strong);
       background: var(--surface);
       display: grid;
@@ -1219,7 +1234,7 @@
     .pose-svg {
       background: var(--surface-subtle);
       border: 1px solid var(--line);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-control);
       overflow: hidden;
     }
 
@@ -1237,7 +1252,7 @@
 
     .pose-rig-box {
       padding: 9px 12px;
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-control);
       background: var(--brand-soft);
       font-size: 12.5px;
       color: var(--ink);
@@ -1321,12 +1336,12 @@
     .pack-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
+      border-radius: var(--radius-card);
       padding: 20px 22px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      box-shadow: var(--shadow-xs);
+      box-shadow: var(--shadow-card);
     }
 
     .pack-card-head {
@@ -1347,10 +1362,39 @@
       margin-bottom: 6px;
     }
 
-    .role-badge.photographer { background: var(--warm-soft); color: var(--warm); }
-    .role-badge.bride { background: #F4EEF2; color: #7C3D5E; }
-    .role-badge.groom { background: #EDF1F6; color: #2D4968; }
-    .role-badge.shared { background: var(--brand-soft); color: var(--brand); }
+    .role-badge.photographer { background: var(--warm-soft); color: var(--warm); border: 1px solid var(--warm-line); }
+    .role-badge.bride { background: #F7F0EC; color: #8C4E3E; border: 1px solid #E5CFC6; }
+    .role-badge.groom { background: #EBF0EE; color: #2A473E; border: 1px solid #C4D3CE; }
+    .role-badge.shared { background: var(--brand-soft); color: var(--brand); border: 1px solid var(--brand-line); }
+
+    .pack-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .copy-brief-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 30px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--warm-line);
+      background: var(--warm-soft);
+      color: var(--warm);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .copy-brief-btn:hover {
+      background: var(--warm);
+      border-color: var(--warm);
+      color: #FFFFFF;
+    }
 
     .pack-card-head h3 {
       font-size: 1.2rem;
@@ -1412,15 +1456,10 @@
       color: var(--ink-muted);
     }
 
-    .pack-row-note.warn {
-      color: var(--danger);
-      font-weight: 600;
-    }
-
     .empty-state {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-card);
       padding: 40px 24px;
       text-align: center;
     }
@@ -1476,7 +1515,7 @@
       gap: 2px;
       min-height: 52px;
       border: none;
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-control);
       background: transparent;
       color: var(--ink-muted);
       font-size: 11.5px;
@@ -1517,7 +1556,7 @@
       max-width: 420px;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
+      border-radius: var(--radius-card);
       padding: 24px;
       box-shadow: var(--shadow-md);
     }
@@ -1534,7 +1573,7 @@
       background: var(--ink);
       color: #FFFFFF;
       padding: 12px 16px;
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-control);
       font-size: 13px;
       font-weight: 500;
       box-shadow: var(--shadow-md);
@@ -1551,8 +1590,9 @@
        RESPONSIVE BREAKPOINTS (TABLET & MOBILE FIRST-CLASS ERGONOMICS)
        ========================================================================= */
     @media (max-width: 980px) {
+      .route-strip { justify-content: flex-start; gap: 8px; }
       .zone-hero { grid-template-columns: 1fr; }
-      .zone-media { height: 220px; min-height: 220px; }
+      .zone-media { aspect-ratio: 16 / 10; height: auto; min-height: 200px; }
       .zone-details { grid-template-columns: 1fr; }
       .zone-col + .zone-col { border-left: none; border-top: 1px solid var(--line); }
       .notice-grid { grid-template-columns: 1fr; }
@@ -1564,8 +1604,9 @@
     @media (max-width: 760px) {
       .container { padding: 0 16px; }
       .hero { padding: 20px 0 16px; }
-      .hero-actions { width: 100%; }
-      .hero-actions .btn-primary { flex: 1 1 auto; }
+      .hero-actions { width: 100%; display: grid; grid-template-columns: 1fr auto auto; gap: 8px; }
+      .hero-actions .btn { padding: 0 12px; font-size: 13px; min-height: 40px; }
+      .hero-actions .btn-ghost { padding: 0 10px; }
       .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; padding-top: 14px; }
       .sticky-nav { display: none; }
       .mobile-nav { display: block; }
@@ -1621,7 +1662,6 @@
           <div class="hero-meta">
             <span class="meta-tag forest">Paid Shoot · Changing Room Access</span>
             <span class="meta-tag">Sundar Nursery, New Delhi</span>
-            <span class="meta-tag danger">No Drones Allowed</span>
           </div>
           <h1 class="hero-title">Sundar Nursery Pre-Wedding Shoot Guide</h1>
           <p class="hero-subtitle">Single-venue sunrise-to-midday production plan covering 4 park zones, 4 coordinated outfits, 28 framed shots, a winter picnic setup, and role-specific checklists for Photographer, Bride, and Groom.</p>
@@ -1630,7 +1670,7 @@
         <div class="hero-actions">
           <button type="button" class="btn btn-primary" id="shareProgressBtn">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            Share Progress Link
+            Share Link
           </button>
           <button type="button" class="btn btn-secondary" id="printBtn">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -1656,7 +1696,7 @@
         </div>
         <div class="stat-box">
           <span class="stat-label">Checklist Ready</span>
-          <span class="stat-value tabular" id="heroPackCount">0 / 32</span>
+          <span class="stat-value tabular" id="heroPackCount">0 / 31</span>
           <div class="stat-bar" aria-hidden="true"><div class="stat-fill warm" id="heroPackFill"></div></div>
         </div>
       </div>
@@ -1674,7 +1714,7 @@
           Shot List &amp; Poses <span class="tab-count tabular" id="tabPoseBadge">0/28</span>
         </button>
         <button type="button" class="tab-btn" role="tab" id="tab-packing" aria-controls="panel-packing" aria-selected="false" data-tab="packing">
-          Role Checklists <span class="tab-count tabular" id="tabPackBadge">0/32</span>
+          Role Checklists <span class="tab-count tabular" id="tabPackBadge">0/31</span>
         </button>
       </div>
 
@@ -1687,7 +1727,7 @@
         <div class="mini-metric">
           <span>Ready</span>
           <div class="mini-track" aria-hidden="true"><div class="mini-fill warm" id="headerPackFill"></div></div>
-          <strong class="tabular" id="headerPackCount">0 / 32</strong>
+          <strong class="tabular" id="headerPackCount">0 / 31</strong>
         </div>
       </div>
     </div>
@@ -1705,14 +1745,31 @@
         <span class="section-pill">Arrive dressed in Outfit 1</span>
       </div>
 
-      <div class="notice-grid" aria-label="Paid shoot logistics and drone rules">
+      <div class="notice-grid" aria-label="Paid shoot logistics and park snapshot">
         <div class="notice-card">
-          <div class="notice-kicker">Paid Shoot Access &amp; Ground Gear</div>
-          <p>Includes access to <strong>Sundar Nursery’s washrooms &amp; dedicated cloth-changing area</strong>, plus full clearance for ground photography &amp; lighting equipment — heavy-duty tripods, boom arm, gimbal, reflectors/diffusers, off-camera flash/LED softbox, rolling wagon, and picnic props.</p>
+          <div class="notice-kicker">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Paid Shoot Access &amp; Equipment
+          </div>
+          <p>Includes access to <strong>Sundar Nursery’s washrooms &amp; dedicated cloth-changing area</strong>, plus full clearance for photography &amp; lighting gear — tripods, overhead boom arm, gimbal, reflectors/diffusers, off-camera flash/LED softbox, rolling wagon, and picnic props.</p>
         </div>
-        <div class="notice-card danger">
-          <div class="notice-kicker">Strict Airspace Rule · Leave Drone at Home</div>
-          <p><strong>Drones are NOT allowed</strong> inside Sundar Nursery or Central Delhi airspace — even on paid shoots. Plan every wide establishing frame with a 24/35mm lens, gimbal, or high boom tripod.</p>
+        <div class="notice-card">
+          <div class="notice-kicker">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Shoot-Day Snapshot
+          </div>
+          <div class="snapshot-pills">
+            <span class="snap-chip tabular">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+              07:00 Gate Open
+            </span>
+            <span class="snap-chip tabular">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+              08:00 Carnatic Café
+            </span>
+            <span class="snap-chip tabular">10°–20°C Dec</span>
+            <span class="snap-chip">90 Acres on Foot</span>
+          </div>
         </div>
       </div>
 
@@ -1725,7 +1782,7 @@
       <div class="section-head">
         <div>
           <h2>28-Shot Pose &amp; Framing Board</h2>
-          <p>Viewfinder composition diagrams, exact outfit styling direction, rig/lighting tips, and curated Pinterest reference queries (zero drone shots).</p>
+          <p>Viewfinder composition diagrams, exact outfit styling direction, rig/lighting tips, and curated Pinterest reference queries.</p>
         </div>
         <span class="section-pill tabular" id="posesBoardSummary">0 of 28 captured</span>
       </div>
@@ -1757,9 +1814,9 @@
       <div class="section-head">
         <div>
           <h2>Checklist — Photographer, Bride, Groom &amp; Shared</h2>
-          <p>Share this exact list with the team before shoot morning: required ground equipment for the photographer (no drones), complete outfit kits, and picnic/changing-room essentials.</p>
+          <p>Share this exact list with the team before shoot morning: required equipment for the photographer, complete outfit kits, and picnic/changing-room essentials.</p>
         </div>
-        <span class="section-pill tabular" id="packBoardSummary">0 of 32 ready</span>
+        <span class="section-pill tabular" id="packBoardSummary">0 of 31 ready</span>
       </div>
 
       <div class="toolbar">
@@ -1768,9 +1825,9 @@
             <strong class="tabular" style="font-size: 13px; white-space: nowrap;" id="packPercentLabel">0% ready</strong>
             <div class="pack-track" aria-hidden="true"><div class="pack-fill" id="packOverallFill"></div></div>
           </div>
-          <div class="pill-row" id="roleFilterRow" role="group" aria-label="Filter checklist by role">
-            <button type="button" class="pill-btn active" data-pack-filter="all">All (32)</button>
-            <button type="button" class="pill-btn" data-pack-filter="photographer">Photographer (9)</button>
+          <div class="pill-row role-pills" id="roleFilterRow" role="group" aria-label="Filter checklist by role">
+            <button type="button" class="pill-btn active" data-pack-filter="all">All (31)</button>
+            <button type="button" class="pill-btn" data-pack-filter="photographer">Photographer (8)</button>
             <button type="button" class="pill-btn" data-pack-filter="bride">Bride (8)</button>
             <button type="button" class="pill-btn" data-pack-filter="groom">Groom (8)</button>
             <button type="button" class="pill-btn" data-pack-filter="shared">Shared &amp; Picnic (7)</button>
@@ -1807,7 +1864,7 @@
       <button type="button" class="mobile-tab" role="tab" aria-controls="panel-packing" aria-selected="false" data-tab="packing">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         <span>Checklist</span>
-        <small class="tabular" id="bottomPackCount">0 / 32</small>
+        <small class="tabular" id="bottomPackCount">0 / 31</small>
       </button>
     </div>
   </nav>
@@ -1837,7 +1894,7 @@
       const mapsUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
       /* =======================================================================
-         1. ANONYMOUS SHOOT DATA (4 ZONES, 4 OUTFITS, 28 POSES, 32 CHECK ITEMS)
+         1. ANONYMOUS SHOOT DATA (4 ZONES, 4 OUTFITS, 28 POSES, 31 CHECK ITEMS)
          ======================================================================= */
       const ZONES = [
         {
@@ -2012,7 +2069,7 @@
         {
           id: 'photographer',
           badge: 'Photographer Brief',
-          title: 'Gear to Bring (No Drones)',
+          title: 'Gear to Bring',
           subtitle: 'Share directly with the shoot team based on the 4-zone scope',
           items: [
             { id: 'ph-1', text: 'Dual camera bodies + lens kit: 24/35mm wide, 50mm prime, and 85mm/135mm telephoto', note: 'Covers canal symmetry (#02), arches (#11) & rose bokeh (#18)' },
@@ -2022,8 +2079,7 @@
             { id: 'ph-5', text: '5-in-1 collapsible reflector (gold/silver/white) + translucent silk diffuser / scrim', note: 'Sunrise bounce (#01–#05), glare control at lotus pond & midday picnic' },
             { id: 'ph-6', text: 'Circular polariser (CPL) & variable ND filter', note: 'Clean canal reflections (#02) & bright-day 1/15s slow shutters (#15, #28)' },
             { id: 'ph-7', text: 'Extra camera/gimbal batteries, dual chargers, backup SD cards & lens cloth', note: 'Full 6.5-hour shoot (07:30 – 14:00) with zero downtime' },
-            { id: 'ph-8', text: 'DO NOT bring a drone — drones are strictly prohibited at Sundar Nursery', note: 'No-drone zone even on paid shoots · Plan ground rigs only', warn: true },
-            { id: 'ph-9', text: 'On-ground assistant / spotter for reflector, light stand & boom sandbag', note: 'Keeps transitions fast & safe across the 90-acre park' }
+            { id: 'ph-8', text: 'On-ground assistant / spotter for reflector, light stand & boom sandbag', note: 'Keeps transitions fast & safe across the 90-acre park' }
           ]
         },
         {
@@ -2607,10 +2663,10 @@
         const stops = [
           { href: '#zone-1', time: '07:30', label: 'Sunder Burj' },
           { href: '#zone-2', time: '09:10', label: 'Sunderwala Mahal' },
-          { href: '#zone-3', time: '10:45', label: 'Rose Garden & Pond' },
+          { href: '#zone-3', time: '10:45', label: 'Rose Garden' },
           { href: '#picnic-prep', time: '12:00', label: 'Change & Coffee' },
           { href: '#zone-4', time: '12:25', label: 'Picnic Meadow' },
-          { href: '#zone-4', time: '14:00', label: 'Wrap & Lunch' }
+          { href: '#zone-4', time: '14:00', label: 'Lunch' }
         ];
         strip.innerHTML = stops.map((s, i) => `
           ${i > 0 ? '<span class="route-arrow" aria-hidden="true">→</span>' : ''}
@@ -2632,7 +2688,7 @@
                 <div class="zone-media">
                   <img src="${z.image}" alt="${escapeHtml(z.imageAlt)}" loading="lazy" />
                   <div class="zone-media-overlay">
-                    <span class="zone-badge tabular">ZONE ${z.num} · ${escapeHtml(z.time)}</span>
+                    <span class="zone-badge tabular">ZONE ${z.num}</span>
                     <span class="zone-caption">${escapeHtml(z.imageCaption)}</span>
                   </div>
                 </div>
@@ -2641,7 +2697,6 @@
                     <div class="zone-meta-row">
                       <span class="time-pill tabular">${escapeHtml(z.time)}</span>
                       <span class="rig-pill">${escapeHtml(z.rigSummary)}</span>
-                      <span class="nodrone-pill">No Drone</span>
                     </div>
                     <h3 class="zone-title">${escapeHtml(z.title)}</h3>
                     <p class="zone-theme">${escapeHtml(z.theme)}</p>
@@ -2833,7 +2888,7 @@
                   <input type="checkbox" class="check" data-pack-id="${i.id}" ${done ? 'checked' : ''} />
                   <span class="pack-row-text">
                     ${escapeHtml(i.text)}
-                    <span class="pack-row-note ${i.warn ? 'warn' : ''}">${escapeHtml(i.note)}</span>
+                    <span class="pack-row-note">${escapeHtml(i.note)}</span>
                   </span>
                 </label>
               </li>
@@ -2848,7 +2903,10 @@
                   <h3>${escapeHtml(cat.title)}</h3>
                   <p class="pack-card-sub">${escapeHtml(cat.subtitle)}</p>
                 </div>
-                <span class="pack-count tabular">${checked} / ${cat.items.length}</span>
+                <div class="pack-head-actions">
+                  ${cat.id === 'photographer' ? '<button type="button" class="copy-brief-btn" id="copyPhotoBriefBtn" title="Copy photographer gear checklist">Copy Brief</button>' : ''}
+                  <span class="pack-count tabular">${checked} / ${cat.items.length}</span>
+                </div>
               </div>
               <div class="stat-bar" aria-hidden="true"><div class="stat-fill" style="width:${pct}%;"></div></div>
               <ul class="pack-list">${rows}</ul>
@@ -2996,6 +3054,26 @@
           renderChecklist();
         });
 
+        document.getElementById('packingGrid').addEventListener('click', async (e) => {
+          const copyBtn = e.target.closest('#copyPhotoBriefBtn');
+          if (!copyBtn) return;
+          const cat = CHECKLIST.find((c) => c.id === 'photographer');
+          if (!cat) return;
+          const lines = [
+            'Sundar Nursery Pre-Wedding Shoot — Photographer Gear Brief',
+            'Schedule: 07:30 – 14:00 (4 Zones · Paid Shoot)',
+            '',
+            ...cat.items.map((item, idx) => `${idx + 1}. ${item.text} — ${item.note}`)
+          ];
+          const text = lines.join('\n');
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast(`Photographer brief copied (${cat.items.length} items)`);
+          } catch (_err) {
+            showToast('Copy unavailable — select items manually');
+          }
+        });
+
         document.getElementById('packingGrid').addEventListener('change', (e) => {
           const cb = e.target.closest('[data-pack-id]');
           if (!cb) return;
@@ -3063,6 +3141,17 @@
       updateCounters();
       setActiveTab(state.activeTab);
       bindEvents();
+
+      // Reveal compact sticky progress bars once hero scrolls out of view
+      const heroEl = document.querySelector('.hero');
+      const stickyNav = document.querySelector('.sticky-nav');
+      if (heroEl && stickyNav && 'IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(
+          ([entry]) => stickyNav.classList.toggle('is-scrolled', !entry.isIntersecting),
+          { threshold: 0.05 }
+        );
+        obs.observe(heroEl);
+      }
     })();
   </script>
 </body>
