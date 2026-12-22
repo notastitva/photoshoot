@@ -33,19 +33,25 @@ for (const rel of uniqueImgs) {
   }
 }
 
-// 3. Verify key storage key and no obsolete/personal photo leftovers
-const STORAGE_KEY = 'astitva_irya_sundar_nursery_2026_v2';
+// 3. Verify neutral storage key and zero stale/personal identifiers
+const STORAGE_KEY = 'sundar_nursery_shoot_planner_v3';
 if (!html.includes(STORAGE_KEY)) {
   console.error(`Missing required localStorage key ${STORAGE_KEY}`);
   process.exit(1);
 }
 
-const forbidden = ['Agrasen ki Baoli', 'Lodhi Art District', 'Mehrauli Archaeological', 'KALESHI AURAT', 'CALM AADMI', 'Fabcafe', 'outfit_1_', 'outfit_2_', 'outfit_3_', 'outfit_4_'];
+const forbidden = [
+  'astitva', 'irya', 'gupta',
+  'Agrasen ki Baoli', 'Lodhi Art District', 'Mehrauli Archaeological',
+  'KALESHI AURAT', 'CALM AADMI', 'Fabcafe',
+  'outfit_1_', 'outfit_2_', 'outfit_3_', 'outfit_4_'
+];
+const lower = html.toLowerCase();
 for (const term of forbidden) {
-  if (html.includes(term)) {
-    console.error(`Found disallowed/stale reference: "${term}"`);
+  if (lower.includes(term.toLowerCase())) {
+    console.error(`Found disallowed/personal reference: "${term}"`);
     process.exit(1);
   }
 }
 
-console.log(`Lint passed: ${scriptMatches.length} script block(s) valid, ${uniqueImgs.length} local zone images verified, 0 stale/personal-photo references.`);
+console.log(`Lint passed: ${scriptMatches.length} script block(s) valid, ${uniqueImgs.length} local zone images verified, 0 personal/stale references.`);
