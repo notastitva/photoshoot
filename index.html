@@ -1468,6 +1468,292 @@
     .empty-state p { font-size: 13.5px; color: var(--ink-secondary); margin-bottom: 16px; }
 
     /* =========================================================================
+       TAB 4: DELIVERABLES, SONG SHORTLIST & REELS
+       ========================================================================= */
+    .deliverables-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .deliv-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .deliv-num {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--brand);
+      line-height: 1.1;
+    }
+
+    .deliv-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .deliv-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .media-section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 26px 0 12px;
+    }
+
+    .media-section-title h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .media-section-title span {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .song-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .song-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
+    }
+
+    .song-card:hover {
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .song-card.is-picked {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .song-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .song-title {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .song-artist {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .song-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .song-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .song-tag.rec {
+      background: var(--warm-soft);
+      color: var(--warm);
+      border: 1px solid var(--warm-line);
+    }
+
+    .song-tag.alt {
+      background: var(--brand-soft);
+      color: var(--brand);
+      border: 1px solid var(--brand-line);
+    }
+
+    .song-why {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.48;
+    }
+
+    .song-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .song-card.is-picked .song-foot {
+      border-top-color: var(--brand-line);
+    }
+
+    .pick-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .pick-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .song-card.is-picked .pick-btn {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #FFFFFF;
+    }
+
+    .beat-arc {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .beat-step {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .beat-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--warm);
+    }
+
+    .beat-step h4 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .beat-step p {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .reel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .reel-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .reel-card.is-picked {
+      border-color: var(--warm);
+      background: var(--warm-soft);
+    }
+
+    .reel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .reel-card h4 {
+      font-size: 1.12rem;
+      font-weight: 600;
+    }
+
+    .reel-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .reel-card p {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .reel-card.is-picked .pick-btn {
+      background: var(--warm);
+      border-color: var(--warm);
+      color: #FFFFFF;
+    }
+
+    .reel-audio {
+      font-size: 12.5px;
+      color: var(--ink);
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-control);
+      padding: 8px 11px;
+    }
+
+    .reel-card.is-picked .reel-audio {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: var(--warm-line);
+    }
+
+    /* =========================================================================
        FOOTER
        ========================================================================= */
     .footer {
@@ -1503,8 +1789,8 @@
 
     .mobile-nav-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
     }
 
     .mobile-tab {
@@ -1599,6 +1885,7 @@
       .group-banner { grid-template-columns: 1fr; }
       .group-banner-img { height: 150px; }
       .group-banner-actions { align-items: flex-start; }
+      .beat-arc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 760px) {
@@ -1615,6 +1902,10 @@
       .outfit-grid { grid-template-columns: 1fr; }
       .pose-grid { grid-template-columns: 1fr; }
       .pack-grid { grid-template-columns: 1fr; }
+      .deliverables-row { grid-template-columns: 1fr; }
+      .song-grid { grid-template-columns: 1fr; }
+      .reel-grid { grid-template-columns: 1fr; }
+      .beat-arc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .pause-strip { flex-direction: column; align-items: flex-start; padding: 18px; }
       .pause-temp { text-align: left; }
       .zone-main { padding: 18px; }
@@ -1664,7 +1955,7 @@
             <span class="meta-tag">Sundar Nursery, New Delhi</span>
           </div>
           <h1 class="hero-title">Sundar Nursery Pre-Wedding Shoot Guide</h1>
-          <p class="hero-subtitle">Single-venue sunrise-to-midday production plan covering 4 park zones, 4 coordinated outfits, 28 framed shots, a winter picnic setup, and role-specific checklists for Photographer, Bride, and Groom.</p>
+          <p class="hero-subtitle">Single-venue sunrise-to-midday production plan covering 4 park zones, 4 coordinated outfits, 28 framed shots, a winter picnic setup, role-specific checklists for Photographer, Bride &amp; Groom, plus the 28 stills · 2 reels · 1 song brief.</p>
         </div>
 
         <div class="hero-actions">
@@ -1715,6 +2006,9 @@
         </button>
         <button type="button" class="tab-btn" role="tab" id="tab-packing" aria-controls="panel-packing" aria-selected="false" data-tab="packing">
           Role Checklists <span class="tab-count tabular" id="tabPackBadge">0/31</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-media" aria-controls="panel-media" aria-selected="false" data-tab="media">
+          Song &amp; Reels <span class="tab-count tabular">3</span>
         </button>
       </div>
 
@@ -1839,6 +2133,53 @@
 
       <div id="packingGrid" class="pack-grid"></div>
     </section>
+
+    <!-- TAB 4: DELIVERABLES, SONG THEME & REELS -->
+    <section id="panel-media" class="tab-panel" role="tabpanel" aria-labelledby="tab-media">
+      <div class="section-head">
+        <div>
+          <h2>Deliverables, Song Shortlist &amp; 2-Reel Plan</h2>
+          <p>Curated music options and reel concepts built around your 4 Sundar Nursery outfits and morning-to-picnic lighting arc. Tap to highlight your preferred picks.</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="copyMediaBriefBtn">Copy Creative Brief</button>
+      </div>
+
+      <div class="deliverables-row" aria-label="Photographer deliverables">
+        <div class="deliv-card">
+          <span class="deliv-num tabular">~28</span>
+          <span class="deliv-label">Edited Pictures</span>
+          <span class="deliv-sub">Maps 1-to-1 with the 28-shot framing list (#01–#28) across all 4 zones</span>
+        </div>
+        <div class="deliv-card">
+          <span class="deliv-num tabular">2</span>
+          <span class="deliv-label">Instagram Reels</span>
+          <span class="deliv-sub">For Save the Date or standalone post-as-is storytelling (select your 2 below)</span>
+        </div>
+        <div class="deliv-card">
+          <span class="deliv-num tabular">1</span>
+          <span class="deliv-label">Full Song Film</span>
+          <span class="deliv-sub">Follows the full 07:30 → 14:00 light progression from canal mist to picnic lawn</span>
+        </div>
+      </div>
+
+      <div class="media-section-title">
+        <h3>Full Song Shortlist</h3>
+        <span>Tap “Select” to lock a song · “Tumse Hi Din Hota Hai” included as an alternative</span>
+      </div>
+      <div class="song-grid" id="songGrid"></div>
+
+      <div class="media-section-title">
+        <h3>How Your 4 Zones Map to the Song</h3>
+        <span>Works seamlessly with any shortlisted track above</span>
+      </div>
+      <div class="beat-arc" id="beatArc"></div>
+
+      <div class="media-section-title">
+        <h3>Reel Concepts (Pick Any 2)</h3>
+        <span>Mix a Save the Date teaser with a post-as-is story reel</span>
+      </div>
+      <div class="reel-grid" id="reelGrid"></div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -1865,6 +2206,11 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         <span>Checklist</span>
         <small class="tabular" id="bottomPackCount">0 / 31</small>
+      </button>
+      <button type="button" class="mobile-tab" role="tab" aria-controls="panel-media" aria-selected="false" data-tab="media">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <span>Song</span>
+        <small class="tabular">2 reels</small>
       </button>
     </div>
   </nav>
@@ -2128,6 +2474,119 @@
             { id: 'sh-6', text: 'Folding utility wagon / rolling gear trolley + bungee cords', note: 'Hauls outfits, props & stands comfortably across 90 acres' },
             { id: 'sh-7', text: 'Paid-shoot permit confirmation (print + phone), entry tickets, 20,000mAh power bank, charging cables, water, tissues/wipes & light snacks', note: 'Smooth 07:30 gate check-in & all-day energy' }
           ]
+        }
+      ];
+
+      const SONGS = [
+        {
+          id: 'qaafirana',
+          title: 'Qaafirana',
+          artist: 'Arijit Singh & Nikhita Gandhi',
+          mood: 'Soft → Soaring Romance',
+          tag: 'Top Pick',
+          tagType: 'rec',
+          why: 'Gentle acoustic opening for the misty 07:30 canal, building smoothly into a lush emotional chorus for the rose garden and lotus pond.'
+        },
+        {
+          id: 'tumse_hi',
+          title: 'Tumse Hi Din Hota Hai (Tum Se Hi)',
+          artist: 'Mohit Chauhan · Jab We Met',
+          mood: 'Warm Nostalgic Classic',
+          tag: 'Alternative Song',
+          tagType: 'alt',
+          why: 'Opening lyric literally mirrors your morning-to-afternoon shoot arc — timeless warmth for saree drapes, lawn walks, coffee cheers, and candid laughs.'
+        },
+        {
+          id: 'kho_gaye',
+          title: 'Kho Gaye Hum Kahan',
+          artist: 'Jasleen Royal & Prateek Kuhad',
+          mood: 'Indie Winter-Date',
+          tag: 'Top Indie Pick',
+          tagType: 'rec',
+          why: 'Airy, unforced, effortlessly modern — ideal if you want the film to feel like an intimate Delhi winter morning date rather than heavy drama.'
+        },
+        {
+          id: 'kasoor',
+          title: 'Kasoor',
+          artist: 'Prateek Kuhad',
+          mood: 'Intimate Acoustic',
+          tag: 'Alternative',
+          tagType: 'alt',
+          why: 'Short, tender guitar ballad that shines on the Zone 4 picnic book laugh, blanket wrap, and close-up candids.'
+        },
+        {
+          id: 'iktara',
+          title: 'Iktara',
+          artist: 'Kavita Seth & Amitabh Bhattacharya',
+          mood: 'Poetic Morning Classic',
+          tag: 'Alternative',
+          tagType: 'alt',
+          why: 'Sunlit, poetic, evergreen — matches the calm Mughal symmetry of Sunder Burj and the soft dappled shade of the arboretum lawn.'
+        },
+        {
+          id: 'tere_bina',
+          title: 'Tere Bina',
+          artist: 'A.R. Rahman',
+          mood: 'Regal Heritage Editorial',
+          tag: 'Alternative',
+          tagType: 'alt',
+          why: 'Best if you plan to screen the song at a wedding or sangeet — elevates the canal reflections, burgundy satin, and vaulted arches.'
+        },
+        {
+          id: 'ilahi',
+          title: 'Ilahi',
+          artist: 'Arijit Singh',
+          mood: 'Carefree & Playful',
+          tag: 'Alternative',
+          tagType: 'alt',
+          why: 'Breezy, joyful movement — especially fun with the hedge peek, wicker basket walk, striped knit spin, and SF moto jacket look.'
+        },
+        {
+          id: 'bloom',
+          title: 'Bloom',
+          artist: 'The Paper Kites',
+          mood: 'Minimal English Indie',
+          tag: 'Alternative',
+          tagType: 'alt',
+          why: 'Whispered, cinematic acoustic vibe for golden mist at sunrise and soft diffused close-ups across the picnic meadow.'
+        }
+      ];
+
+      const BEAT_ARC = [
+        { part: 'Intro / Verse 1 · 07:30', title: 'Sunder Burj Canal', shots: '#01–#07', desc: 'Quiet mist, canal mirror reflections, backlit saree pallu, and gentle hand-holding along the fountains.' },
+        { part: 'Verse 2 · 09:10', title: 'Sunderwala Mahal', shots: '#08–#14', desc: 'Deeper contrast — slow step descents, burgundy satin stride, vaulted archway flash portraits, and jacket drape.' },
+        { part: 'Chorus · 10:45', title: 'Rose Garden & Pond', shots: '#15–#20', desc: 'Peak bloom & energy — slow-shutter floral organza twirl, gimbal walk, telephoto rose bokeh, and playful hedge peek.' },
+        { part: 'Bridge & Outro · 12:25', title: 'Picnic Meadow', shots: '#21–#28', desc: 'Warm midday exhale — 90° flat-lay, coffee cheers, hardcover book laugh, wool throw wrap, and final grass spin.' }
+      ];
+
+      const REELS = [
+        {
+          id: 'match_cut',
+          title: '4-Outfit Match-Cut',
+          meta: '18–22 sec · Save the Date or Post As-Is',
+          desc: 'Same walking step or spin repeated across all 4 zones, snapping cleanly on the beat: Blush Saree → Burgundy Satin → Floral Organza → Striped Knit & SF Moto, finishing on the 90° flat-lay.',
+          audio: 'Upbeat acoustic or beat-drop instrumental (100–115 BPM)'
+        },
+        {
+          id: 'winter_picnic',
+          title: 'One Slow Winter Picnic',
+          meta: '25–30 sec · Post As-Is (Zone 4 only)',
+          desc: 'Mini indie film vibe: opening the wicker basket → smoothing the cream blanket → kraft coffee cheers → hardcover book laugh → wool throw wrap → laughing grass spin.',
+          audio: 'Soft acoustic / “Kasoor” / “Tumse Hi Din Hota Hai” / “Bloom”'
+        },
+        {
+          id: 'mughal_teaser',
+          title: 'Mughal Morning Teaser',
+          meta: '15–18 sec · Save the Date (Zones 1 & 2)',
+          desc: 'Elevated classic reveal: canal mirror reflection → backlit saree forehead touch → dramatic arch lean → amphitheatre descent → minimal date card on clean stone.',
+          audio: 'Slow flute/cello intro or “Tere Bina” / “Iktara” instrumental'
+        },
+        {
+          id: 'time_diary',
+          title: '07:30 to 14:00 Visual Diary',
+          meta: '25–30 sec · Post As-Is (All 4 Zones)',
+          desc: 'Minimal tiny corner timestamps guiding each chapter (07:30 Canal → 09:10 Arches → 10:45 Roses → 12:25 Picnic), closing on a crisp 4-frame collage.',
+          audio: 'Warm mid-tempo cut of “Qaafirana” or “Kho Gaye Hum Kahan”'
         }
       ];
 
@@ -2603,6 +3062,8 @@
         hideCompleted: false,
         rigOnly: false,
         packFilter: 'all',
+        selectedSong: 'qaafirana',
+        selectedReels: new Set(['match_cut', 'winter_picnic']),
         loadedFromUrl: false
       };
 
@@ -2613,7 +3074,9 @@
             const parsed = JSON.parse(raw);
             if (Array.isArray(parsed.poses)) parsed.poses.forEach((id) => ALL_POSE_IDS.includes(id) && state.completedPoses.add(id));
             if (Array.isArray(parsed.pack)) parsed.pack.forEach((id) => ALL_PACK_IDS.includes(id) && state.packedItems.add(id));
-            if (['schedule', 'poses', 'packing'].includes(parsed.activeTab)) state.activeTab = parsed.activeTab;
+            if (['schedule', 'poses', 'packing', 'media'].includes(parsed.activeTab)) state.activeTab = parsed.activeTab;
+            if (typeof parsed.song === 'string' && SONGS.some((sg) => sg.id === parsed.song)) state.selectedSong = parsed.song;
+            if (Array.isArray(parsed.reels) && parsed.reels.length) { state.selectedReels = new Set(parsed.reels.filter((id) => REELS.some((r) => r.id === id)).slice(0, 2)); }
           }
         } catch (_err) {}
 
@@ -2623,6 +3086,8 @@
           state.packedItems.clear();
           if (params.has('poses')) params.get('poses').split(',').map((s) => s.trim()).forEach((id) => ALL_POSE_IDS.includes(id) && state.completedPoses.add(id));
           if (params.has('pack')) params.get('pack').split(',').map((s) => s.trim()).forEach((id) => ALL_PACK_IDS.includes(id) && state.packedItems.add(id));
+          if (params.has('song') && SONGS.some((sg) => sg.id === params.get('song'))) state.selectedSong = params.get('song');
+          if (params.has('reels')) { const rr = params.get('reels').split(',').map((x) => x.trim()).filter((id) => REELS.some((r) => r.id === id)).slice(0, 2); if (rr.length) state.selectedReels = new Set(rr); }
           state.loadedFromUrl = true;
           saveState();
         }
@@ -2633,7 +3098,9 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
             poses: [...state.completedPoses].sort(),
             pack: [...state.packedItems].sort(),
-            activeTab: state.activeTab
+            activeTab: state.activeTab,
+            song: state.selectedSong,
+            reels: [...state.selectedReels]
           }));
         } catch (_err) {}
       }
@@ -2644,6 +3111,8 @@
         url.hash = '';
         url.searchParams.set('poses', [...state.completedPoses].sort().join(','));
         url.searchParams.set('pack', [...state.packedItems].sort().join(','));
+        url.searchParams.set('song', state.selectedSong);
+        url.searchParams.set('reels', [...state.selectedReels].join(','));
         return url.toString();
       }
 
@@ -2917,6 +3386,55 @@
         grid.innerHTML = cards.join('');
       }
 
+      function renderMedia() {
+        const songGrid = document.getElementById('songGrid');
+        songGrid.innerHTML = SONGS.map((sg) => {
+          const picked = state.selectedSong === sg.id;
+          return `
+            <article class="song-card ${picked ? 'is-picked' : ''}">
+              <div class="song-top">
+                <div>
+                  <h4 class="song-title">${escapeHtml(sg.title)}</h4>
+                  <div class="song-artist">${escapeHtml(sg.artist)}</div>
+                </div>
+                <span class="song-tag ${sg.tagType}">${escapeHtml(sg.tag)}</span>
+              </div>
+              <p class="song-why">${escapeHtml(sg.why)}</p>
+              <div class="song-foot">
+                <span class="song-tag">${escapeHtml(sg.mood)}</span>
+                <button type="button" class="pick-btn" data-pick-song="${sg.id}" aria-pressed="${picked}">${picked ? '✓ Selected' : 'Select'}</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        document.getElementById('beatArc').innerHTML = BEAT_ARC.map((b) => `
+          <div class="beat-step">
+            <span class="beat-kicker tabular">${escapeHtml(b.part)}</span>
+            <h4>${escapeHtml(b.title)}</h4>
+            <p>${escapeHtml(b.desc)}</p>
+            <span class="song-tag tabular" style="align-self:flex-start;margin-top:auto;">Shots ${escapeHtml(b.shots)}</span>
+          </div>
+        `).join('');
+
+        document.getElementById('reelGrid').innerHTML = REELS.map((r) => {
+          const picked = state.selectedReels.has(r.id);
+          return `
+            <article class="reel-card ${picked ? 'is-picked' : ''}">
+              <div class="reel-head">
+                <div>
+                  <h4>${escapeHtml(r.title)}</h4>
+                  <div class="reel-meta tabular">${escapeHtml(r.meta)}</div>
+                </div>
+                <button type="button" class="pick-btn" data-pick-reel="${r.id}" aria-pressed="${picked}">${picked ? '✓ Picked' : 'Pick Reel'}</button>
+              </div>
+              <p>${escapeHtml(r.desc)}</p>
+              <div class="reel-audio"><strong>Audio vibe:</strong> ${escapeHtml(r.audio)}</div>
+            </article>
+          `;
+        }).join('');
+      }
+
       function updateCounters() {
         const pDone = state.completedPoses.size;
         const pTot = POSES.length;
@@ -3085,6 +3603,59 @@
           renderChecklist();
         });
 
+        document.getElementById('songGrid').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-pick-song]');
+          if (!btn) return;
+          state.selectedSong = btn.dataset.pickSong;
+          saveState();
+          renderMedia();
+          const sg = SONGS.find((x) => x.id === state.selectedSong);
+          if (sg) showToast(`Song selected: ${sg.title}`);
+        });
+
+        document.getElementById('reelGrid').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-pick-reel]');
+          if (!btn) return;
+          const id = btn.dataset.pickReel;
+          if (state.selectedReels.has(id)) {
+            if (state.selectedReels.size === 1) {
+              showToast('Keep at least 1 reel selected');
+              return;
+            }
+            state.selectedReels.delete(id);
+          } else {
+            if (state.selectedReels.size >= 2) {
+              const first = [...state.selectedReels][0];
+              state.selectedReels.delete(first);
+            }
+            state.selectedReels.add(id);
+          }
+          saveState();
+          renderMedia();
+        });
+
+        document.getElementById('copyMediaBriefBtn').addEventListener('click', async () => {
+          const sg = SONGS.find((x) => x.id === state.selectedSong) || SONGS[0];
+          const altPool = SONGS.filter((x) => x.id !== sg.id);
+          const alts = altPool.slice(0, 4).map((x) => x.title).join(', ');
+          const reels = REELS.filter((r) => state.selectedReels.has(r.id)).map((r, i) => `Reel ${i + 1}: ${r.title} (${r.meta}) — ${r.desc}`);
+          const text = [
+            'Sundar Nursery Pre-Wedding Shoot — Deliverables & Creative Brief',
+            'Deliverables: ~28 Edited Pictures · 2 Reels · 1 Full Song Film',
+            '',
+            `Preferred Song: ${sg.title} (${sg.artist})`,
+            `Alternative Songs: ${alts}`,
+            '',
+            ...reels
+          ].join('\n');
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast('Creative brief copied to clipboard');
+          } catch (_err) {
+            showToast('Copy unavailable — select text manually');
+          }
+        });
+
         document.getElementById('shareProgressBtn').addEventListener('click', async () => {
           const url = buildShareUrl();
           try {
@@ -3138,6 +3709,7 @@
       renderZoneFilterPills();
       renderPosesBoard();
       renderChecklist();
+      renderMedia();
       updateCounters();
       setActiveTab(state.activeTab);
       bindEvents();
