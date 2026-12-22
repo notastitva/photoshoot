@@ -21,8 +21,8 @@ for (let i = 0; i < scriptMatches.length; i++) {
 // 2. Verify all local image assets referenced in index.html exist
 const imgMatches = [...html.matchAll(/\.\/src\/assets\/images\/[a-zA-Z0-9_.-]+\.(?:jpg|jpeg|png|webp)/g)];
 const uniqueImgs = [...new Set(imgMatches.map((m) => m[0]))];
-if (uniqueImgs.length < 5) {
-  console.error(`Expected at least 5 location images, found ${uniqueImgs.length}`);
+if (uniqueImgs.length !== 4) {
+  console.error(`Expected 4 Sundar Nursery zone images (no personal outfit photos), found ${uniqueImgs.length}`);
   process.exit(1);
 }
 for (const rel of uniqueImgs) {
@@ -33,10 +33,19 @@ for (const rel of uniqueImgs) {
   }
 }
 
-// 3. Verify key data counts and storage key
-if (!html.includes('astitva_irya_prewedding_2026_v1')) {
-  console.error('Missing required localStorage key astitva_irya_prewedding_2026_v1');
+// 3. Verify key storage key and no obsolete/personal photo leftovers
+const STORAGE_KEY = 'astitva_irya_sundar_nursery_2026_v2';
+if (!html.includes(STORAGE_KEY)) {
+  console.error(`Missing required localStorage key ${STORAGE_KEY}`);
   process.exit(1);
 }
 
-console.log(`Lint passed: ${scriptMatches.length} script block(s) valid, ${uniqueImgs.length} local images verified.`);
+const forbidden = ['Agrasen ki Baoli', 'Lodhi Art District', 'Mehrauli Archaeological', 'KALESHI AURAT', 'CALM AADMI', 'Fabcafe', 'outfit_1_', 'outfit_2_', 'outfit_3_', 'outfit_4_'];
+for (const term of forbidden) {
+  if (html.includes(term)) {
+    console.error(`Found disallowed/stale reference: "${term}"`);
+    process.exit(1);
+  }
+}
+
+console.log(`Lint passed: ${scriptMatches.length} script block(s) valid, ${uniqueImgs.length} local zone images verified, 0 stale/personal-photo references.`);
