@@ -9,6 +9,10 @@
   <meta property="og:description" content="4-zone Sundar Nursery itinerary (07:30 AM – 02:00 PM), 4 outfits, 28-shot pose board, and 31-item checklist for Photographer, Bride &amp; Groom." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#1E4D3B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Shoot Guide" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E4D3B'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23F6F7F5' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23D68C6B'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1922,17 +1926,220 @@
     }
 
     /* =========================================================================
+       LIVE SHOOT-DAY STATUS, FALLBACKS, TAB 4 INTERACTIVITY & TOAST UNDO
+       ========================================================================= */
+    .meta-tag.live {
+      background: var(--warm-soft);
+      color: var(--warm);
+      border: 1px solid var(--warm-line);
+    }
+
+    .meta-tag.live.active-now {
+      background: var(--brand);
+      color: #FFFFFF;
+      border-color: var(--brand);
+    }
+
+    .route-chip.is-live {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .zone-card.is-live {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 2px var(--brand-soft), var(--shadow-hover);
+    }
+
+    .zone-media.img-error,
+    .group-banner-img.img-error {
+      background: linear-gradient(135deg, var(--brand-soft) 0%, var(--surface-muted) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .zone-media.img-error img,
+    .group-banner-img.img-error img {
+      display: none;
+    }
+
+    .song-listen-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .listen-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 28px;
+      padding: 0 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: border-color 140ms var(--ease), color 140ms var(--ease), background-color 140ms var(--ease);
+    }
+
+    .listen-chip:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .song-foot-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    button.beat-step {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease), transform 160ms var(--ease);
+    }
+
+    button.beat-step:hover {
+      border-color: var(--brand-line);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-1px);
+    }
+
+    button.beat-step:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .beat-foot {
+      margin-top: auto;
+      padding-top: 6px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .beat-jump {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--brand);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 600px) {
+      .beat-arc { grid-template-columns: 1fr; }
+    }
+
+    .reel-shots-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .reel-shots-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .reel-shots-label strong {
+      color: var(--brand);
+    }
+
+    .reel-shots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .shot-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      min-height: 26px;
+      padding: 0 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+    }
+
+    .shot-chip:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .shot-chip.is-done {
+      background: var(--brand-soft);
+      border-color: var(--brand-line);
+      color: var(--brand);
+    }
+
+    .toast.show {
+      pointer-events: auto;
+    }
+
+    .toast-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toast-action {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .toast-action:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* =========================================================================
        PRINT / PDF STYLESHEET
        ========================================================================= */
     @media print {
       body { background: #FFFFFF; font-size: 11px; }
-      .sticky-nav, .mobile-nav, .hero-actions, .toolbar, .sync-banner, .toast, .modal-backdrop, .route-strip { display: none !important; }
+      .sticky-nav, .mobile-nav, .hero-actions, .toolbar, .sync-banner, .toast, .modal-backdrop, .route-strip,
+      .pick-btn, .copy-brief-btn, #copyMediaBriefBtn, .song-listen-links, .action-btn, .beat-jump { display: none !important; }
       .tab-panel { display: block !important; page-break-before: always; }
       .tab-panel:first-child { page-break-before: auto; }
-      .zone-card, .pose-card, .pack-card { box-shadow: none; break-inside: avoid; }
+      .zone-card, .pose-card, .pack-card, .deliv-card, .song-card, .beat-step, .reel-card { box-shadow: none; break-inside: avoid; }
+      .song-card.is-picked, .reel-card.is-picked { border: 2px solid #1E4D3B !important; }
       .zone-hero { grid-template-columns: 220px 1fr; }
       .pose-grid { grid-template-columns: repeat(2, 1fr); }
       .pack-grid { grid-template-columns: repeat(2, 1fr); }
+      .deliverables-row { grid-template-columns: repeat(3, 1fr); }
+      .song-grid { grid-template-columns: repeat(2, 1fr); }
+      .beat-arc { grid-template-columns: repeat(4, 1fr); }
+      .reel-grid { grid-template-columns: repeat(2, 1fr); }
+      .shot-chip { border-color: #C3CCC2; }
     }
   </style>
 </head>
@@ -1953,6 +2160,7 @@
           <div class="hero-meta">
             <span class="meta-tag forest">Paid Shoot · Changing Room Access</span>
             <span class="meta-tag">Sundar Nursery, New Delhi</span>
+            <span class="meta-tag live tabular" id="liveShootStatus">Starts 07:30 · Sunder Burj</span>
           </div>
           <h1 class="hero-title">Sundar Nursery Pre-Wedding Shoot Guide</h1>
           <p class="hero-subtitle">Single-venue sunrise-to-midday production plan covering 4 park zones, 4 coordinated outfits, 28 framed shots, a winter picnic setup, role-specific checklists for Photographer, Bride &amp; Groom, plus the 28 stills · 2 reels · 1 song brief.</p>
@@ -2164,19 +2372,19 @@
 
       <div class="media-section-title">
         <h3>Full Song Shortlist</h3>
-        <span>Tap “Select” to lock a song · “Tumse Hi Din Hota Hai” included as an alternative</span>
+        <span>Preview on Spotify or YouTube · “Tumse Hi Din Hota Hai” included as an alternative</span>
       </div>
       <div class="song-grid" id="songGrid"></div>
 
       <div class="media-section-title">
         <h3>How Your 4 Zones Map to the Song</h3>
-        <span>Works seamlessly with any shortlisted track above</span>
+        <span>Tap any chapter to jump straight to that zone’s shots</span>
       </div>
       <div class="beat-arc" id="beatArc"></div>
 
       <div class="media-section-title">
         <h3>Reel Concepts (Pick Any 2)</h3>
-        <span>Mix a Save the Date teaser with a post-as-is story reel</span>
+        <span>Track captured reel shots or tap any shot chip to inspect it</span>
       </div>
       <div class="reel-grid" id="reelGrid"></div>
     </section>
@@ -2553,10 +2761,10 @@
       ];
 
       const BEAT_ARC = [
-        { part: 'Intro / Verse 1 · 07:30', title: 'Sunder Burj Canal', shots: '#01–#07', desc: 'Quiet mist, canal mirror reflections, backlit saree pallu, and gentle hand-holding along the fountains.' },
-        { part: 'Verse 2 · 09:10', title: 'Sunderwala Mahal', shots: '#08–#14', desc: 'Deeper contrast — slow step descents, burgundy satin stride, vaulted archway flash portraits, and jacket drape.' },
-        { part: 'Chorus · 10:45', title: 'Rose Garden & Pond', shots: '#15–#20', desc: 'Peak bloom & energy — slow-shutter floral organza twirl, gimbal walk, telephoto rose bokeh, and playful hedge peek.' },
-        { part: 'Bridge & Outro · 12:25', title: 'Picnic Meadow', shots: '#21–#28', desc: 'Warm midday exhale — 90° flat-lay, coffee cheers, hardcover book laugh, wool throw wrap, and final grass spin.' }
+        { zoneId: 'sunder_burj', part: 'Intro / Verse 1 · 07:30', title: 'Sunder Burj Canal', shots: '#01–#07', desc: 'Quiet mist, canal mirror reflections, backlit saree pallu, and gentle hand-holding along the fountains.' },
+        { zoneId: 'sunderwala_mahal', part: 'Verse 2 · 09:10', title: 'Sunderwala Mahal', shots: '#08–#14', desc: 'Deeper contrast — slow step descents, burgundy satin stride, vaulted archway flash portraits, and jacket drape.' },
+        { zoneId: 'rose_pond', part: 'Chorus · 10:45', title: 'Rose Garden & Pond', shots: '#15–#20', desc: 'Peak bloom & energy — slow-shutter floral organza twirl, gimbal walk, telephoto rose bokeh, and playful hedge peek.' },
+        { zoneId: 'picnic_meadow', part: 'Bridge & Outro · 12:25', title: 'Picnic Meadow', shots: '#21–#28', desc: 'Warm midday exhale — 90° flat-lay, coffee cheers, hardcover book laugh, wool throw wrap, and final grass spin.' }
       ];
 
       const REELS = [
@@ -2565,28 +2773,32 @@
           title: '4-Outfit Match-Cut',
           meta: '18–22 sec · Save the Date or Post As-Is',
           desc: 'Same walking step or spin repeated across all 4 zones, snapping cleanly on the beat: Blush Saree → Burgundy Satin → Floral Organza → Striped Knit & SF Moto, finishing on the 90° flat-lay.',
-          audio: 'Upbeat acoustic or beat-drop instrumental (100–115 BPM)'
+          audio: 'Upbeat acoustic or beat-drop instrumental (100–115 BPM)',
+          shotIds: ['01', '09', '15', '28', '21']
         },
         {
           id: 'winter_picnic',
           title: 'One Slow Winter Picnic',
           meta: '25–30 sec · Post As-Is (Zone 4 only)',
           desc: 'Mini indie film vibe: opening the wicker basket → smoothing the cream blanket → kraft coffee cheers → hardcover book laugh → wool throw wrap → laughing grass spin.',
-          audio: 'Soft acoustic / “Kasoor” / “Tumse Hi Din Hota Hai” / “Bloom”'
+          audio: 'Soft acoustic / “Kasoor” / “Tumse Hi Din Hota Hai” / “Bloom”',
+          shotIds: ['21', '22', '23', '24', '25', '28']
         },
         {
           id: 'mughal_teaser',
           title: 'Mughal Morning Teaser',
           meta: '15–18 sec · Save the Date (Zones 1 & 2)',
           desc: 'Elevated classic reveal: canal mirror reflection → backlit saree forehead touch → dramatic arch lean → amphitheatre descent → minimal date card on clean stone.',
-          audio: 'Slow flute/cello intro or “Tere Bina” / “Iktara” instrumental'
+          audio: 'Slow flute/cello intro or “Tere Bina” / “Iktara” instrumental',
+          shotIds: ['02', '03', '10', '08', '11']
         },
         {
           id: 'time_diary',
           title: '07:30 to 14:00 Visual Diary',
           meta: '25–30 sec · Post As-Is (All 4 Zones)',
           desc: 'Minimal tiny corner timestamps guiding each chapter (07:30 Canal → 09:10 Arches → 10:45 Roses → 12:25 Picnic), closing on a crisp 4-frame collage.',
-          audio: 'Warm mid-tempo cut of “Qaafirana” or “Kho Gaye Hum Kahan”'
+          audio: 'Warm mid-tempo cut of “Qaafirana” or “Kho Gaye Hum Kahan”',
+          shotIds: ['01', '05', '12', '16', '18', '23', '27']
         }
       ];
 
@@ -3081,13 +3293,24 @@
         } catch (_err) {}
 
         const params = new URLSearchParams(window.location.search);
-        if (params.has('poses') || params.has('pack')) {
-          state.completedPoses.clear();
-          state.packedItems.clear();
-          if (params.has('poses')) params.get('poses').split(',').map((s) => s.trim()).forEach((id) => ALL_POSE_IDS.includes(id) && state.completedPoses.add(id));
-          if (params.has('pack')) params.get('pack').split(',').map((s) => s.trim()).forEach((id) => ALL_PACK_IDS.includes(id) && state.packedItems.add(id));
-          if (params.has('song') && SONGS.some((sg) => sg.id === params.get('song'))) state.selectedSong = params.get('song');
-          if (params.has('reels')) { const rr = params.get('reels').split(',').map((x) => x.trim()).filter((id) => REELS.some((r) => r.id === id)).slice(0, 2); if (rr.length) state.selectedReels = new Set(rr); }
+        const hasPoses = params.has('poses');
+        const hasPack = params.has('pack');
+        const hasSong = params.has('song') && SONGS.some((sg) => sg.id === params.get('song'));
+        const hasReels = params.has('reels');
+        if (hasPoses || hasPack || hasSong || hasReels) {
+          if (hasPoses) {
+            state.completedPoses.clear();
+            params.get('poses').split(',').map((s) => s.trim()).forEach((id) => ALL_POSE_IDS.includes(id) && state.completedPoses.add(id));
+          }
+          if (hasPack) {
+            state.packedItems.clear();
+            params.get('pack').split(',').map((s) => s.trim()).forEach((id) => ALL_PACK_IDS.includes(id) && state.packedItems.add(id));
+          }
+          if (hasSong) state.selectedSong = params.get('song');
+          if (hasReels) {
+            const rr = params.get('reels').split(',').map((x) => x.trim()).filter((id) => REELS.some((r) => r.id === id)).slice(0, 2);
+            if (rr.length) state.selectedReels = new Set(rr);
+          }
           state.loadedFromUrl = true;
           saveState();
         }
@@ -3130,16 +3353,16 @@
       function renderRouteStrip() {
         const strip = document.getElementById('routeStrip');
         const stops = [
-          { href: '#zone-1', time: '07:30', label: 'Sunder Burj' },
-          { href: '#zone-2', time: '09:10', label: 'Sunderwala Mahal' },
-          { href: '#zone-3', time: '10:45', label: 'Rose Garden' },
-          { href: '#picnic-prep', time: '12:00', label: 'Change & Coffee' },
-          { href: '#zone-4', time: '12:25', label: 'Picnic Meadow' },
-          { href: '#zone-4', time: '14:00', label: 'Lunch' }
+          { key: 'zone-1', href: '#zone-1', time: '07:30', label: 'Sunder Burj' },
+          { key: 'zone-2', href: '#zone-2', time: '09:10', label: 'Sunderwala Mahal' },
+          { key: 'zone-3', href: '#zone-3', time: '10:45', label: 'Rose Garden' },
+          { key: 'picnic-prep', href: '#picnic-prep', time: '12:00', label: 'Change & Coffee' },
+          { key: 'zone-4', href: '#zone-4', time: '12:25', label: 'Picnic Meadow' },
+          { key: 'wrap', href: '#zone-4', time: '14:00', label: 'Lunch' }
         ];
         strip.innerHTML = stops.map((s, i) => `
           ${i > 0 ? '<span class="route-arrow" aria-hidden="true">→</span>' : ''}
-          <a href="${s.href}" class="route-chip"><span class="t tabular">${s.time}</span>${escapeHtml(s.label)}</a>
+          <a href="${s.href}" class="route-chip" data-route-key="${s.key}"><span class="t tabular">${s.time}</span>${escapeHtml(s.label)}</a>
         `).join('');
       }
 
@@ -3373,7 +3596,7 @@
                   <p class="pack-card-sub">${escapeHtml(cat.subtitle)}</p>
                 </div>
                 <div class="pack-head-actions">
-                  ${cat.id === 'photographer' ? '<button type="button" class="copy-brief-btn" id="copyPhotoBriefBtn" title="Copy photographer gear checklist">Copy Brief</button>' : ''}
+                  <button type="button" class="copy-brief-btn" data-copy-role="${cat.id}" title="Copy ${escapeHtml(cat.badge)} checklist">${cat.id === 'photographer' ? 'Copy Brief' : 'Copy List'}</button>
                   <span class="pack-count tabular">${checked} / ${cat.items.length}</span>
                 </div>
               </div>
@@ -3390,6 +3613,9 @@
         const songGrid = document.getElementById('songGrid');
         songGrid.innerHTML = SONGS.map((sg) => {
           const picked = state.selectedSong === sg.id;
+          const q = encodeURIComponent(`${sg.title} ${sg.artist.split('·')[0].trim()}`);
+          const ytUrl = `https://www.youtube.com/results?search_query=${q}`;
+          const spUrl = `https://open.spotify.com/search/${q}`;
           return `
             <article class="song-card ${picked ? 'is-picked' : ''}">
               <div class="song-top">
@@ -3400,25 +3626,41 @@
                 <span class="song-tag ${sg.tagType}">${escapeHtml(sg.tag)}</span>
               </div>
               <p class="song-why">${escapeHtml(sg.why)}</p>
+              <div class="song-listen-links">
+                <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="listen-chip">YouTube ↗</a>
+                <a href="${spUrl}" target="_blank" rel="noopener noreferrer" class="listen-chip">Spotify ↗</a>
+              </div>
               <div class="song-foot">
                 <span class="song-tag">${escapeHtml(sg.mood)}</span>
-                <button type="button" class="pick-btn" data-pick-song="${sg.id}" aria-pressed="${picked}">${picked ? '✓ Selected' : 'Select'}</button>
+                <div class="song-foot-actions">
+                  <button type="button" class="pick-btn" data-pick-song="${sg.id}" aria-pressed="${picked}">${picked ? '✓ Selected' : 'Select'}</button>
+                </div>
               </div>
             </article>
           `;
         }).join('');
 
         document.getElementById('beatArc').innerHTML = BEAT_ARC.map((b) => `
-          <div class="beat-step">
+          <button type="button" class="beat-step" data-arc-zone="${b.zoneId}">
             <span class="beat-kicker tabular">${escapeHtml(b.part)}</span>
             <h4>${escapeHtml(b.title)}</h4>
             <p>${escapeHtml(b.desc)}</p>
-            <span class="song-tag tabular" style="align-self:flex-start;margin-top:auto;">Shots ${escapeHtml(b.shots)}</span>
-          </div>
+            <div class="beat-foot">
+              <span class="song-tag tabular">Shots ${escapeHtml(b.shots)}</span>
+              <span class="beat-jump">View shots →</span>
+            </div>
+          </button>
         `).join('');
 
         document.getElementById('reelGrid').innerHTML = REELS.map((r) => {
           const picked = state.selectedReels.has(r.id);
+          const ids = r.shotIds || [];
+          const doneCount = ids.filter((id) => state.completedPoses.has(id)).length;
+          const chips = ids.map((id) => {
+            const done = state.completedPoses.has(id);
+            const p = POSES.find((x) => x.id === id);
+            return `<button type="button" class="shot-chip tabular ${done ? 'is-done' : ''}" data-jump-shot="${id}" title="${p ? escapeHtml(p.title) : `Shot #${id}`}">${done ? '✓ ' : ''}#${id}</button>`;
+          }).join('');
           return `
             <article class="reel-card ${picked ? 'is-picked' : ''}">
               <div class="reel-head">
@@ -3429,6 +3671,13 @@
                 <button type="button" class="pick-btn" data-pick-reel="${r.id}" aria-pressed="${picked}">${picked ? '✓ Picked' : 'Pick Reel'}</button>
               </div>
               <p>${escapeHtml(r.desc)}</p>
+              <div class="reel-shots-wrap">
+                <div class="reel-shots-label">
+                  <span>Key shots for this reel</span>
+                  <strong class="tabular">${doneCount} / ${ids.length} captured</strong>
+                </div>
+                <div class="reel-shots">${chips}</div>
+              </div>
               <div class="reel-audio"><strong>Audio vibe:</strong> ${escapeHtml(r.audio)}</div>
             </article>
           `;
@@ -3468,7 +3717,9 @@
         state.activeTab = name;
         saveState();
         document.querySelectorAll('.tab-btn, .mobile-tab').forEach((b) => {
-          b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false');
+          const active = b.dataset.tab === name;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.setAttribute('tabindex', active ? '0' : '-1');
         });
         document.querySelectorAll('.tab-panel').forEach((p) => {
           p.classList.toggle('active', p.id === `panel-${name}`);
@@ -3477,12 +3728,89 @@
       }
 
       let toastTimer = null;
-      function showToast(msg) {
+      function showToast(msg, options = {}) {
+        const { actionLabel = null, onAction = null, duration = 3200 } = options;
         const el = document.getElementById('toast');
-        el.textContent = msg;
-        el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+        if (actionLabel && typeof onAction === 'function') {
+          el.innerHTML = `<div class="toast-inner"><span>${escapeHtml(msg)}</span><button type="button" class="toast-action">${escapeHtml(actionLabel)}</button></div>`;
+          const actionBtn = el.querySelector('.toast-action');
+          actionBtn.addEventListener('click', () => {
+            clearTimeout(toastTimer);
+            el.classList.remove('show');
+            onAction();
+          }, { once: true });
+        } else {
+          el.textContent = msg;
+        }
+        el.classList.add('show');
+        toastTimer = setTimeout(() => el.classList.remove('show'), duration);
+      }
+
+      async function copyText(text, successMsg, fallbackMsg = 'Copy unavailable — select text manually') {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(successMsg);
+            return true;
+          }
+        } catch (_err) {}
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) {
+            showToast(successMsg);
+            return true;
+          }
+        } catch (_err) {}
+        showToast(fallbackMsg);
+        return false;
+      }
+
+      function updateLiveShootStatus() {
+        const badge = document.getElementById('liveShootStatus');
+        if (!badge) return;
+        const now = new Date();
+        const mins = now.getHours() * 60 + now.getMinutes();
+        const slots = [
+          { start: 7 * 60 + 30, end: 8 * 60 + 45, key: 'zone-1', zoneId: 'zone-1', text: 'Live Now · Zone 1: Sunder Burj' },
+          { start: 8 * 60 + 45, end: 9 * 60 + 10, key: 'zone-1', zoneId: 'zone-1', text: 'Break · Outfit 2 Change & Coffee' },
+          { start: 9 * 60 + 10, end: 10 * 60 + 25, key: 'zone-2', zoneId: 'zone-2', text: 'Live Now · Zone 2: Sunderwala Mahal' },
+          { start: 10 * 60 + 25, end: 10 * 60 + 45, key: 'zone-2', zoneId: 'zone-2', text: 'Break · Outfit 3 Change' },
+          { start: 10 * 60 + 45, end: 12 * 60, key: 'zone-3', zoneId: 'zone-3', text: 'Live Now · Zone 3: Rose Garden' },
+          { start: 12 * 60, end: 12 * 60 + 25, key: 'picnic-prep', zoneId: null, text: 'Break · Outfit 4 & Picnic Setup' },
+          { start: 12 * 60 + 25, end: 14 * 60, key: 'zone-4', zoneId: 'zone-4', text: 'Live Now · Zone 4: Picnic Meadow' }
+        ];
+        const active = slots.find((s) => mins >= s.start && mins < s.end);
+        document.querySelectorAll('.route-chip').forEach((c) => c.classList.remove('is-live'));
+        document.querySelectorAll('.zone-card').forEach((z) => z.classList.remove('is-live'));
+        badge.classList.remove('active-now');
+
+        if (active) {
+          badge.textContent = active.text;
+          badge.classList.add('active-now');
+          const chip = document.querySelector(`.route-chip[data-route-key="${active.key}"]`);
+          if (chip) chip.classList.add('is-live');
+          if (active.zoneId) {
+            const card = document.getElementById(active.zoneId);
+            if (card) card.classList.add('is-live');
+          }
+        } else if (mins < 7 * 60 + 30) {
+          badge.textContent = 'Starts 07:30 · Sunder Burj';
+        } else {
+          badge.textContent = 'Wrap complete · Lunch & coffee';
+          const wrapChip = document.querySelector('.route-chip[data-route-key="wrap"]');
+          if (wrapChip) wrapChip.classList.add('is-live');
+        }
       }
 
       /* =======================================================================
@@ -3491,6 +3819,40 @@
       function bindEvents() {
         document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => setActiveTab(b.dataset.tab)));
         document.querySelectorAll('.mobile-tab').forEach((b) => b.addEventListener('click', () => setActiveTab(b.dataset.tab, true)));
+
+        // Keyboard roving tabindex navigation on desktop & mobile tablists
+        document.querySelectorAll('[role="tablist"]').forEach((list) => {
+          list.addEventListener('keydown', (e) => {
+            const tabs = [...list.querySelectorAll('[role="tab"]')];
+            const idx = tabs.indexOf(document.activeElement);
+            if (idx === -1) return;
+            let nextIdx = -1;
+            if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+            else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+            else if (e.key === 'Home') nextIdx = 0;
+            else if (e.key === 'End') nextIdx = tabs.length - 1;
+            if (nextIdx === -1) return;
+            e.preventDefault();
+            const target = tabs[nextIdx];
+            setActiveTab(target.dataset.tab, list.classList.contains('mobile-nav-grid'));
+            target.focus();
+          });
+        });
+
+        // Graceful fallback for slow/failed local images
+        document.addEventListener('error', (e) => {
+          const img = e.target;
+          if (!(img instanceof HTMLImageElement)) return;
+          const wrap = img.closest('.zone-media, .group-banner-img');
+          if (!wrap || wrap.classList.contains('img-error')) return;
+          wrap.classList.add('img-error');
+          if (!wrap.querySelector('.img-fallback-label')) {
+            const label = document.createElement('span');
+            label.className = 'img-fallback-label';
+            label.textContent = 'Sundar Nursery preview unavailable offline';
+            wrap.appendChild(label);
+          }
+        }, true);
 
         document.getElementById('timelineContainer').addEventListener('click', (e) => {
           const btn = e.target.closest('[data-jump-zone]');
@@ -3547,6 +3909,7 @@
           updateCounters();
           renderTimeline();
           renderPosesBoard();
+          renderMedia();
         });
 
         document.getElementById('poseGroupsContainer').addEventListener('click', (e) => {
@@ -3573,23 +3936,19 @@
         });
 
         document.getElementById('packingGrid').addEventListener('click', async (e) => {
-          const copyBtn = e.target.closest('#copyPhotoBriefBtn');
+          const copyBtn = e.target.closest('[data-copy-role]');
           if (!copyBtn) return;
-          const cat = CHECKLIST.find((c) => c.id === 'photographer');
+          const roleId = copyBtn.dataset.copyRole;
+          const cat = CHECKLIST.find((c) => c.id === roleId);
           if (!cat) return;
           const lines = [
-            'Sundar Nursery Pre-Wedding Shoot — Photographer Gear Brief',
+            `Sundar Nursery Pre-Wedding Shoot — ${cat.title}`,
             'Schedule: 07:30 – 14:00 (4 Zones · Paid Shoot)',
             '',
-            ...cat.items.map((item, idx) => `${idx + 1}. ${item.text} — ${item.note}`)
+            ...cat.items.map((item, idx) => `${state.packedItems.has(item.id) ? '[x]' : '[ ]'} ${idx + 1}. ${item.text} — ${item.note}`)
           ];
-          const text = lines.join('\n');
-          try {
-            await navigator.clipboard.writeText(text);
-            showToast(`Photographer brief copied (${cat.items.length} items)`);
-          } catch (_err) {
-            showToast('Copy unavailable — select items manually');
-          }
+          const label = cat.id === 'photographer' ? cat.badge : `${cat.badge} list`;
+          await copyText(lines.join('\n'), `${label} copied (${cat.items.length} items)`);
         });
 
         document.getElementById('packingGrid').addEventListener('change', (e) => {
@@ -3613,7 +3972,34 @@
           if (sg) showToast(`Song selected: ${sg.title}`);
         });
 
+        document.getElementById('beatArc').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-arc-zone]');
+          if (!btn) return;
+          state.zoneFilter = btn.dataset.arcZone;
+          renderZoneFilterPills();
+          renderPosesBoard();
+          setActiveTab('poses', true);
+        });
+
         document.getElementById('reelGrid').addEventListener('click', (e) => {
+          const shotBtn = e.target.closest('[data-jump-shot]');
+          if (shotBtn) {
+            const id = shotBtn.dataset.jumpShot;
+            state.zoneFilter = 'all';
+            state.hideCompleted = false;
+            state.rigOnly = false;
+            state.poseSearch = `#${id}`;
+            searchInput.value = `#${id}`;
+            searchClear.classList.add('show');
+            document.getElementById('hideCompletedToggle').checked = false;
+            rigBtn.classList.remove('rig-active');
+            rigBtn.setAttribute('aria-pressed', 'false');
+            renderZoneFilterPills();
+            renderPosesBoard();
+            setActiveTab('poses', true);
+            showToast(`Filtered to Shot #${id}`);
+            return;
+          }
           const btn = e.target.closest('[data-pick-reel]');
           if (!btn) return;
           const id = btn.dataset.pickReel;
@@ -3638,7 +4024,7 @@
           const sg = SONGS.find((x) => x.id === state.selectedSong) || SONGS[0];
           const altPool = SONGS.filter((x) => x.id !== sg.id);
           const alts = altPool.slice(0, 4).map((x) => x.title).join(', ');
-          const reels = REELS.filter((r) => state.selectedReels.has(r.id)).map((r, i) => `Reel ${i + 1}: ${r.title} (${r.meta}) — ${r.desc}`);
+          const reels = REELS.filter((r) => state.selectedReels.has(r.id)).map((r, i) => `Reel ${i + 1}: ${r.title} (${r.meta}) — ${r.desc} [Shots: ${r.shotIds.map((id) => `#${id}`).join(', ')}]`);
           const text = [
             'Sundar Nursery Pre-Wedding Shoot — Deliverables & Creative Brief',
             'Deliverables: ~28 Edited Pictures · 2 Reels · 1 Full Song Film',
@@ -3648,40 +4034,65 @@
             '',
             ...reels
           ].join('\n');
-          try {
-            await navigator.clipboard.writeText(text);
-            showToast('Creative brief copied to clipboard');
-          } catch (_err) {
-            showToast('Copy unavailable — select text manually');
-          }
+          await copyText(text, 'Creative brief copied to clipboard');
         });
 
         document.getElementById('shareProgressBtn').addEventListener('click', async () => {
           const url = buildShareUrl();
-          try {
-            await navigator.clipboard.writeText(url);
-            showToast(`Link copied (${state.completedPoses.size}/${POSES.length} shots, ${state.packedItems.size}/${ALL_PACK_IDS.length} ready)`);
-          } catch (_err) {
-            window.history.replaceState({}, '', url);
-            showToast('URL updated — copy from the address bar to share');
-          }
+          const copied = await copyText(
+            url,
+            `Link copied (${state.completedPoses.size}/${POSES.length} shots, ${state.packedItems.size}/${ALL_PACK_IDS.length} ready)`,
+            'URL updated — copy from the address bar to share'
+          );
+          if (!copied) window.history.replaceState({}, '', url);
         });
 
         document.getElementById('printBtn').addEventListener('click', () => window.print());
 
         const modal = document.getElementById('resetModal');
-        const closeModal = () => modal.classList.remove('open');
-        document.getElementById('resetBtn').addEventListener('click', () => {
+        const resetTrigger = document.getElementById('resetBtn');
+        const closeModal = (restoreFocus = true) => {
+          modal.classList.remove('open');
+          if (restoreFocus && resetTrigger) resetTrigger.focus();
+        };
+        resetTrigger.addEventListener('click', () => {
           modal.classList.add('open');
           document.getElementById('cancelResetBtn').focus();
         });
-        document.getElementById('cancelResetBtn').addEventListener('click', closeModal);
-        modal.addEventListener('click', (e) => e.target === modal && closeModal());
-        document.addEventListener('keydown', (e) => e.key === 'Escape' && modal.classList.contains('open') && closeModal());
+        document.getElementById('cancelResetBtn').addEventListener('click', () => closeModal(true));
+        modal.addEventListener('click', (e) => e.target === modal && closeModal(true));
+        document.addEventListener('keydown', (e) => {
+          if (!modal.classList.contains('open')) return;
+          if (e.key === 'Escape') {
+            closeModal(true);
+            return;
+          }
+          if (e.key === 'Tab') {
+            const focusables = [...modal.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])')];
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        });
 
         document.getElementById('confirmResetBtn').addEventListener('click', () => {
+          const snapshot = {
+            poses: new Set(state.completedPoses),
+            pack: new Set(state.packedItems),
+            song: state.selectedSong,
+            reels: new Set(state.selectedReels)
+          };
           state.completedPoses.clear();
           state.packedItems.clear();
+          state.selectedSong = 'qaafirana';
+          state.selectedReels = new Set(['match_cut', 'winter_picnic']);
           saveState();
           if (window.location.search) {
             const clean = new URL(window.location.href);
@@ -3693,8 +4104,27 @@
           renderTimeline();
           renderPosesBoard();
           renderChecklist();
-          closeModal();
-          showToast('All progress cleared');
+          renderMedia();
+          updateLiveShootStatus();
+          closeModal(true);
+          showToast('All progress & media picks reset', {
+            actionLabel: 'Undo',
+            duration: 6000,
+            onAction: () => {
+              state.completedPoses = snapshot.poses;
+              state.packedItems = snapshot.pack;
+              state.selectedSong = snapshot.song;
+              state.selectedReels = snapshot.reels;
+              saveState();
+              updateCounters();
+              renderTimeline();
+              renderPosesBoard();
+              renderChecklist();
+              renderMedia();
+              updateLiveShootStatus();
+              showToast('Previous progress restored');
+            }
+          });
         });
 
         document.getElementById('dismissSyncBanner').addEventListener('click', () => {
@@ -3711,6 +4141,8 @@
       renderChecklist();
       renderMedia();
       updateCounters();
+      updateLiveShootStatus();
+      setInterval(updateLiveShootStatus, 60000);
       setActiveTab(state.activeTab);
       bindEvents();
 
@@ -3723,6 +4155,13 @@
           { threshold: 0.05 }
         );
         obs.observe(heroEl);
+      }
+
+      // Register offline service worker when served over HTTPS or localhost
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
       }
     })();
   </script>

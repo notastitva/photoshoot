@@ -1,0 +1,25 @@
+{
+  "name": "Sundar Nursery Pre-Wedding Shoot Guide",
+  "short_name": "Shoot Guide",
+  "description": "4-zone Sundar Nursery pre-wedding shoot planner (07:30 – 14:00) with outfits, 28 framed shots, role checklists, and song/reel brief.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F5F6F3",
+  "theme_color": "#1E4D3B",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
